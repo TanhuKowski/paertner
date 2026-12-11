@@ -7,6 +7,10 @@ export default function ThemeToggle() {
   const [light, setLight] = useState(false);
   useEffect(() => {
     const read = () => setLight(document.documentElement.dataset.theme === "light");
+    // The page's first script normally applies the saved choice; a page React draws in the browser (the 404) needs it here.
+    try {
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
     read();
     addEventListener("themechange", read);
     return () => removeEventListener("themechange", read);

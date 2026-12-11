@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CalendarCheck, ChatsCircle, Check, Code, Cpu, Lightning, MagnifyingGlass, Plus, Sparkle, Target, VideoCamera, Wrench, X } from "@phosphor-icons/react";
 import Select from "@/components/Select";
 import ArrowIcon from "@/components/ArrowIcon";
 import { estimate, estimateLines, formatUsd, questionsFor, quotePayload, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
@@ -20,19 +21,50 @@ function zoneName(tz: string) {
   return new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value ?? tz;
 }
 
+/** One picture per group of packages, so the first choice reads at a glance. */
+const GROUP_ICONS: Record<string, typeof Sparkle> = {
+  "shoot-day": VideoCamera,
+  "monthly-plans": CalendarCheck,
+  "social-media": ChatsCircle,
+  seo: MagnifyingGlass,
+  "crm-automation": Lightning,
+  "paid-ads": Target,
+  websites: Code,
+  "care-plan": Wrench,
+  "custom-software": Cpu,
+};
+
+/** "from $699" or "from $999 / mo": the lowest price of a group. */
+function fromPrice(packages: QuotePackage[]) {
+  const priced = packages.filter((p) => p.priceCents != null).sort((a, b) => a.priceCents! - b.priceCents!);
+  const low = priced[0];
+  return low ? `from ${formatUsd(low.priceCents!)}${low.billing === "monthly" ? " / mo" : ""}` : "Priced in our call";
+}
+
+function hourOf(iso: string, tz: string) {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
+}
+
 function PackageCard({ p, chosen, onToggle, addons, onAddon }: { p: QuotePackage; chosen: boolean; onToggle: () => void; addons: Record<string, number> | undefined; onAddon: (slug: string, qty: number) => void }) {
   return (
-    <div className={"quote-package" + (chosen ? " is-chosen" : "") + (p.featured ? " is-featured" : "")} id={"package-" + p.slug}>
-      <button type="button" className="quote-package-pick" aria-pressed={chosen} onClick={onToggle}>
-        <span className="quote-package-name">{p.name}</span>
-        <span className="quote-package-price">{p.priceText}</span>
-        {p.compareNote && <span className="quote-package-note">{p.compareNote}</span>}
-        {p.gain && <span className="quote-package-gain">{p.gain}</span>}
-        {p.priceNote && <span className="quote-package-note">{p.priceNote}</span>}
-        <span className="quote-package-check" aria-hidden>{chosen ? "Chosen" : "Choose"}</span>
+    <div className={"qf-plan" + (chosen ? " is-chosen" : "") + (p.featured ? " is-featured" : "")} id={"package-" + p.slug}>
+      <button type="button" className="qf-plan-pick" aria-pressed={chosen} onClick={onToggle}>
+        <span className="qf-plan-tick" aria-hidden>
+          {chosen ? <Check size={20} weight="bold" /> : <Plus size={20} weight="bold" />}
+        </span>
+        <span className="qf-plan-main">
+          <span className="qf-plan-name">{p.name}</span>
+          {p.gain && <span className="qf-plan-gain">{p.gain}</span>}
+          {p.priceNote && <span className="qf-plan-note">{p.priceNote}</span>}
+        </span>
+        <span className="qf-plan-price">
+          <strong>{p.priceText}</strong>
+          {p.compareNote && <small>{p.compareNote}</small>}
+          <span className="qf-plan-state">{chosen ? "In your plan" : "Add to plan"}</span>
+        </span>
       </button>
       {p.details.length > 0 && (
-        <details className="quote-package-details">
+        <details className="quote-package-details qf-plan-details">
           <summary>What is included</summary>
           <dl>
             {p.details.map((d, i) => (
@@ -259,22 +291,26 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
 
   return (
     <div className="quote">
-      <ol className="quote-steps" aria-label="Steps">
-        {STEPS.map((s, i) => (
-          <li key={s} className={i === step ? "is-current" : i < step ? "is-done" : ""} aria-current={i === step ? "step" : undefined}>
-            {i < step ? (
-              <button type="button" onClick={() => go(i)}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {s}
-              </button>
-            ) : (
-              <span>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {s}
-              </span>
-            )}
-          </li>
-        ))}
+      <ol className="qf-steps" aria-label="Steps" style={{ "--done": step / (STEPS.length - 1) } as React.CSSProperties}>
+        {STEPS.map((s, i) => {
+          const inner = (
+            <>
+              <span className="qf-step-dot">{i < step ? <Check size={16} weight="bold" aria-hidden /> : i + 1}</span>
+              <span className="qf-step-name">{s}</span>
+            </>
+          );
+          return (
+            <li key={s} className={i === step ? "is-current" : i < step ? "is-done" : ""} aria-current={i === step ? "step" : undefined}>
+              {i < step ? (
+                <button type="button" onClick={() => go(i)} aria-label={`Back to step ${i + 1}: ${s}`}>
+                  {inner}
+                </button>
+              ) : (
+                <span>{inner}</span>
+              )}
+            </li>
+          );
+        })}
       </ol>
 
       <div className="quote-layout">
@@ -286,27 +322,33 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           {step === 0 && (
             <div className="quote-groups">
               <p className="quote-lead">Choose one or more packages, or a custom plan. The estimate updates as you go; the final plan and price are agreed in a free 30-minute call.</p>
-              <div className="quote-tabs" role="tablist" aria-label="What are you looking for?">
+              <div className="qf-goals" role="tablist" aria-label="What are you looking for?">
                 {groups.map((g) => {
                   const count = g.packages.filter((p) => p.slug in choice).length;
+                  const Icon = GROUP_ICONS[g.slug] ?? Sparkle;
                   return (
-                    <button key={g.slug} type="button" role="tab" id={"tab-" + g.slug} aria-selected={active === g.slug} aria-controls={"group-" + g.slug} className={active === g.slug ? "is-on" : ""} onClick={() => setActive(g.slug)}>
-                      {g.name}
-                      {count > 0 && <span className="quote-tab-count" aria-label={`${count} chosen`}>{count}</span>}
+                    <button key={g.slug} type="button" role="tab" id={"tab-" + g.slug} aria-selected={active === g.slug} aria-controls={"group-" + g.slug} className={(active === g.slug ? "is-on" : "") + (count > 0 ? " has-choice" : "")} onClick={() => setActive(g.slug)}>
+                      <Icon size={24} aria-hidden />
+                      <span className="qf-goal-name">{g.name}</span>
+                      <span className="qf-goal-from">{fromPrice(g.packages)}</span>
+                      {count > 0 && <span className="qf-goal-count" aria-label={`${count} chosen`}>{count}</span>}
                     </button>
                   );
                 })}
-                <button type="button" role="tab" id="tab-custom" aria-selected={active === "custom"} aria-controls="group-custom" className={active === "custom" ? "is-on" : ""} onClick={() => setActive("custom")}>
-                  Something else
-                  {custom && <span className="quote-tab-count" aria-label="chosen">1</span>}
+                <button type="button" role="tab" id="tab-custom" aria-selected={active === "custom"} aria-controls="group-custom" className={(active === "custom" ? "is-on" : "") + (custom ? " has-choice" : "")} onClick={() => setActive("custom")}>
+                  <Sparkle size={24} aria-hidden />
+                  <span className="qf-goal-name">Something else</span>
+                  <span className="qf-goal-from">A custom plan</span>
+                  {custom && <span className="qf-goal-count" aria-label="chosen">1</span>}
                 </button>
               </div>
               {groups.filter((g) => g.slug === active).map((g) => (
                 <section key={g.slug} id={"group-" + g.slug} role="tabpanel" className="quote-group" aria-labelledby={"tab-" + g.slug}>
-                  {g.eyebrow && <p className="section-label">{g.eyebrow}</p>}
-                  <h3 id={"group-title-" + g.slug}>{g.name}</h3>
-                  {g.description && <p className="quote-group-desc">{g.description}</p>}
-                  <div className="quote-packages">
+                  <div className="qf-group-head">
+                    <h3 id={"group-title-" + g.slug}>{g.name}</h3>
+                    {(g.description || g.eyebrow) && <p className="quote-group-desc">{g.description || g.eyebrow}</p>}
+                  </div>
+                  <div className="qf-plans">
                     {g.packages.map((p) => (
                       <PackageCard
                         key={p.slug}
@@ -336,15 +378,24 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
               ))}
               {active === "custom" && (
               <section className="quote-group" id="group-custom" role="tabpanel" aria-labelledby="tab-custom">
-                <h3>Something else</h3>
-                <p className="quote-group-desc">Not sure which package fits, or need a mix of services? Choose the custom plan and tell us about it in the next step.</p>
-                <div className="quote-packages">
-                  <div className={"quote-package" + (custom ? " is-chosen" : "")}>
-                    <button type="button" className="quote-package-pick" aria-pressed={custom} onClick={() => setCustom((v) => !v)}>
-                      <span className="quote-package-name">Custom plan</span>
-                      <span className="quote-package-price">Priced in our call</span>
-                      <span className="quote-package-gain">Tell us what you need and we put the right mix together with you.</span>
-                      <span className="quote-package-check" aria-hidden>{custom ? "Chosen" : "Choose"}</span>
+                <div className="qf-group-head">
+                  <h3>Something else</h3>
+                  <p className="quote-group-desc">Not sure which package fits, or need a mix of services? Add the custom plan and tell us about it in the next step.</p>
+                </div>
+                <div className="qf-plans">
+                  <div className={"qf-plan" + (custom ? " is-chosen" : "")}>
+                    <button type="button" className="qf-plan-pick" aria-pressed={custom} onClick={() => setCustom((v) => !v)}>
+                      <span className="qf-plan-tick" aria-hidden>
+                        {custom ? <Check size={20} weight="bold" /> : <Plus size={20} weight="bold" />}
+                      </span>
+                      <span className="qf-plan-main">
+                        <span className="qf-plan-name">Custom plan</span>
+                        <span className="qf-plan-gain">Tell us what you need and we put the right mix together with you.</span>
+                      </span>
+                      <span className="qf-plan-price">
+                        <strong>Priced in our call</strong>
+                        <span className="qf-plan-state">{custom ? "In your plan" : "Add to plan"}</span>
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -409,14 +460,34 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                       );
                     })}
                   </div>
-                  <div className="quote-times" role="listbox" aria-label="Time">
-                    {(day ? (byDay.get(day) ?? []) : []).map((s) => (
-                      <button key={s} type="button" role="option" aria-selected={slot === s} className={slot === s ? "is-on" : ""} onClick={() => setSlot(s)}>
-                        <strong>{timeText(s, EASTERN)} ET</strong>
-                        {otherZone && <span>{timeText(s, tz)} your time</span>}
-                      </button>
-                    ))}
-                  </div>
+                  {(
+                    [
+                      ["Morning", (h: number) => h < 12],
+                      ["Afternoon", (h: number) => h >= 12 && h < 17],
+                      ["Evening", (h: number) => h >= 17],
+                    ] as const
+                  ).map(([label, fits]) => {
+                    const list = (day ? (byDay.get(day) ?? []) : []).filter((s) => fits(hourOf(s, EASTERN)));
+                    if (list.length === 0) return null;
+                    return (
+                      <div key={label} className="qf-daypart">
+                        <p>{label}</p>
+                        <div className="quote-times" role="listbox" aria-label={`${label} times`}>
+                          {list.map((s) => (
+                            <button key={s} type="button" role="option" aria-selected={slot === s} className={slot === s ? "is-on" : ""} onClick={() => setSlot(s)}>
+                              <strong>{timeText(s, EASTERN)} ET</strong>
+                              {otherZone && <span>{timeText(s, tz)} your time</span>}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {slot && (
+                    <p className="qf-picked" role="status">
+                      <Check size={18} weight="bold" aria-hidden /> {longWhen(slot, EASTERN)} Eastern
+                    </p>
+                  )}
                 </>
               )}
             </div>
@@ -481,6 +552,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                 Back
               </button>
             )}
+            {!canNext && <p className="qf-hint">{["Add at least one package to continue.", "Add your business name to continue.", "Pick a day and a time to continue.", "Add your name, email and agreement to send."][step]}</p>}
             {step < 3 ? (
               <button type="button" className="form-submit" disabled={!canNext} onClick={() => go(step + 1)}>
                 <span>Continue</span>
@@ -499,16 +571,24 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           </div>
         </div>
 
-        <aside className="quote-summary" aria-label="Your request">
-          <p className="section-label">Your request</p>
+        <aside className="qf-summary" aria-label="Your plan">
+          <div className="qf-total">
+            <span>Your estimate</span>
+            {estimateLines(est).map((l) => (
+              <strong key={l}>{l}</strong>
+            ))}
+          </div>
           {chosenPackages.length === 0 && !custom ? (
-            <p className="quote-summary-empty">Nothing chosen yet.</p>
+            <p className="qf-empty">Nothing in your plan yet. Add a package and the estimate appears here.</p>
           ) : (
-            <ul>
+            <ul className="qf-items">
               {chosenPackages.map((p) => (
                 <li key={p.slug}>
-                  <span>{p.name}</span>
-                  <span>{p.priceText}</span>
+                  <span className="qf-item-name">{p.name}</span>
+                  <span className="qf-item-price">{p.priceText}</span>
+                  <button type="button" aria-label={`Remove ${p.name}`} title="Remove" onClick={() => setChoice((c) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== p.slug)))}>
+                    <X size={16} weight="bold" aria-hidden />
+                  </button>
                   {p.addons
                     .filter((a) => choice[p.slug]?.[a.slug])
                     .map((a) => (
@@ -522,18 +602,15 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
               ))}
               {custom && (
                 <li>
-                  <span>Custom plan</span>
-                  <span>Priced in our call</span>
+                  <span className="qf-item-name">Custom plan</span>
+                  <span className="qf-item-price">Priced in our call</span>
+                  <button type="button" aria-label="Remove Custom plan" title="Remove" onClick={() => setCustom(false)}>
+                    <X size={16} weight="bold" aria-hidden />
+                  </button>
                 </li>
               )}
             </ul>
           )}
-          <div className="quote-estimate">
-            <span>Estimate</span>
-            {estimateLines(est).map((l) => (
-              <strong key={l}>{l}</strong>
-            ))}
-          </div>
           {slot && <p className="quote-summary-time">Call: {longWhen(slot, EASTERN)} ET</p>}
           <p className="form-note">From our published prices. The final plan and price are agreed in the call; nothing is charged before that.</p>
           <div className="quote-next">

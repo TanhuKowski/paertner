@@ -1,7 +1,8 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
-import { Breadcrumb, Button } from "@/components/ui";
+import { Check, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { Breadcrumb, Button, Marked } from "@/components/ui";
 import { getQuoteCatalog, quoteConfigured } from "@/lib/dashboard-quote";
 import { getSite } from "@/lib/cms";
 import { breadcrumbLd, meta, webPageLd } from "@/lib/seo";
@@ -29,12 +30,21 @@ export default async function Quote({ searchParams }: { searchParams: Promise<{ 
         <Breadcrumb items={[{ label: "Get a quote" }]} />
         <div className="quote-top-row">
           <div>
-            <h1>Get a free quote</h1>
-            <p className="page-lede">Choose what you need, see the estimate, and pick a time for a free 30 minute call.</p>
+            <h1>
+              <Marked text="Build your plan, get a *free quote*" />
+            </h1>
+            <p className="page-lede">Add what you need, watch the estimate change, and pick a time for a free 30 minute call.</p>
+            <ul className="qf-facts">
+              {["Free 30 minute call", "Price agreed before work starts", "Reply within one business day"].map((f) => (
+                <li key={f}>
+                  <Check size={14} weight="bold" aria-hidden /> {f}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="quote-top-alt">
-            Prefer to write? <a href={"mailto:" + email}>{email}</a>
-          </p>
+          <a className="pill-link" href={"mailto:" + email}>
+            <EnvelopeSimple size={20} aria-hidden /> {email}
+          </a>
         </div>
       </section>
       <section className="wrap quote-section">

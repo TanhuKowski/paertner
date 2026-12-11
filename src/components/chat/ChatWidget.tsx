@@ -235,21 +235,36 @@ export default function ChatWidget({ email }: { email: string; services: string[
     }
   }
 
+  /** Back to the first screen: the greeting and the suggested questions. The conversation so far is cleared. */
+  function startOver() {
+    request.current?.abort();
+    request.current = null;
+    setStreaming(false);
+    setMessages([]);
+    setInput("");
+    requestAnimationFrame(() => field.current?.focus());
+  }
+
   const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content || "";
   const waiting = streaming && !messages[messages.length - 1]?.content;
 
   return (
     <div className="chat-root">
-      <button ref={launcher} type="button" className="chat-launcher" hidden={open} aria-haspopup="dialog" aria-expanded={open} aria-label="Chat with us" onClick={() => setOpen(true)}>
+      <button ref={launcher} type="button" className="chat-launcher" hidden={open} aria-haspopup="dialog" aria-expanded={open} aria-label="AI chat" onClick={() => setOpen(true)}>
         <ChatCircleDots size={24} weight="fill" aria-hidden="true" />
-        <span className="chat-launcher-label">Chat with us</span>
+        <span className="chat-launcher-label">AI chat</span>
       </button>
 
       {open && (
-        <section className="chat-panel" role="dialog" aria-label="Paertner assistant">
+        <section className="chat-panel" role="dialog" aria-label="AI chat">
           <header className="chat-header">
+            {view === "chat" && messages.length > 0 && (
+              <button type="button" className="chat-icon-button" aria-label="Back to the start of the chat" title="Back to start" onClick={startOver}>
+                <ArrowLeft size={20} weight="bold" aria-hidden="true" />
+              </button>
+            )}
             <div className="chat-header-text">
-              <h2 className="chat-title">Paertner assistant</h2>
+              <h2 className="chat-title">AI chat</h2>
               <p className="chat-disclaimer">Answers are written by AI. Please do not share sensitive details.</p>
             </div>
             <button type="button" className="chat-icon-button" aria-label="Close chat" onClick={close}>
