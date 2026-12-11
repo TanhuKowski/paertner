@@ -12,7 +12,7 @@ const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Cl
 export async function GET() {
   const site = await getSite();
   const rules = site.allowIndexing
-    ? ["Content-Signal: search=yes, ai-input=yes, ai-train=yes", "Allow: /", "Disallow: /admin", "Disallow: /api/"]
+    ? ["Content-Signal: search=yes, ai-input=yes, ai-train=yes", "Allow: /", "Disallow: /admin", "Allow: /api/media/file/", "Disallow: /api/"]
     : ["Disallow: /"];
   const text = ["User-Agent: *", ...rules, "", ...AI_CRAWLERS.map((name) => `User-Agent: ${name}`), ...rules, "", `Sitemap: ${origin}/sitemap.xml`, ""].join("\n");
   return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
