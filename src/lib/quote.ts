@@ -90,6 +90,50 @@ export const SERVICE_GROUP: Record<string, string> = {
   "digital-marketing": "monthly-plans",
 };
 
+/** Groups whose packages are sizes of the same thing: one of them at a time. */
+export const ONE_PER_GROUP = new Set(["shoot-day", "monthly-plans", "social-media", "seo", "websites"]);
+
+/** A group whose packages already hold what other groups sell alone: both at once would be paid twice. */
+export const COVERS: Record<string, string[]> = { "monthly-plans": ["social-media", "seo"] };
+
+const groupOf = (groups: QuoteGroup[], slug: string) => groups.find((g) => g.packages.some((p) => p.slug === slug));
+
+/** Groups that cannot be combined with this one, in either direction. */
+export function clashesWith(group: string): string[] {
+  return [...(COVERS[group] ?? []), ...Object.keys(COVERS).filter((k) => COVERS[k]!.includes(group))];
+}
+
+/**
+ * Adds or removes a package, keeping the plan sound: one package in a one-per-group group, and never a monthly plan
+ * together with the single services it covers. Says what it took out, so the form can tell the visitor.
+ */
+export function togglePackage(groups: QuoteGroup[], choice: Choice, slug: string): { choice: Choice; note: string } {
+  const next = { ...choice };
+  if (slug in next) {
+    delete next[slug];
+    return { choice: next, note: "" };
+  }
+  const group = groupOf(groups, slug);
+  const name = (s: string) => groups.flatMap((g) => g.packages).find((p) => p.slug === s)?.name ?? s;
+  const replaced: string[] = [];
+  const covered: string[] = [];
+  if (group) {
+    const clashes = clashesWith(group.slug);
+    for (const other of Object.keys(next)) {
+      const g = groupOf(groups, other);
+      if (!g) continue;
+      if (g.slug === group.slug && ONE_PER_GROUP.has(group.slug)) (replaced.push(name(other)), delete next[other]);
+      else if (clashes.includes(g.slug)) (covered.push(name(other)), delete next[other]);
+    }
+  }
+  next[slug] = {};
+  const list = (a: string[]) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : (a[0] ?? ""));
+  const notes: string[] = [];
+  if (replaced.length) notes.push(`${name(slug)} replaced ${list(replaced)}: one ${group!.name} package at a time.`);
+  if (covered.length) notes.push(group && COVERS[group.slug] ? `${list(covered)} removed: ${name(slug)} already covers ${covered.length > 1 ? "them" : "it"}.` : `${list(covered)} removed: it already covers ${name(slug)}.`);
+  return { choice: next, note: notes.join(" ") };
+}
+
 /** The questions for what is chosen, once each, in group order. */
 export function questionsFor(groups: QuoteGroup[], choice: Choice, custom: boolean): Question[] {
   const out: Question[] = [];
