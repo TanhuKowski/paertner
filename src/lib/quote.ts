@@ -90,8 +90,8 @@ export const SERVICE_GROUP: Record<string, string> = {
   "digital-marketing": "monthly-plans",
 };
 
-/** Groups whose packages are sizes of the same thing: one of them at a time. */
-export const ONE_PER_GROUP = new Set(["shoot-day", "monthly-plans", "social-media", "seo", "websites"]);
+/** Groups where only one package may be chosen. None now: the owner wants every group multi-select (2026-12-12). */
+export const ONE_PER_GROUP = new Set<string>();
 
 /** A group whose packages already hold what other groups sell alone: both at once would be paid twice. */
 export const COVERS: Record<string, string[]> = { "monthly-plans": ["social-media", "seo"] };
