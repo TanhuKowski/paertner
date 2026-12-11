@@ -147,7 +147,6 @@ export default async function Home() {
             </article>
           ))}
         </div>
-        <LinkArrow href="/studio">About the studio</LinkArrow>
       </section>
 
       {posts.length > 0 && (

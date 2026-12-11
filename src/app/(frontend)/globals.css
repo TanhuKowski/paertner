@@ -10,6 +10,7 @@
   --surface-2: #242424;
   --line: #2e2e2e;
   --line-strong: #4a4a4a;
+  --outline: #717171;
   --text: #ffffff;
   --muted: #bcbcbc;
   --ink: #141414;
@@ -26,8 +27,8 @@
   --chosen: #171c0a;
   --glass: rgba(20, 20, 20, 0.35);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --radius: 22px;
-  --radius-sm: 14px;
+  --radius: 30px;
+  --radius-sm: 20px;
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --gutter: clamp(20px, 4vw, 56px);
   --header: 76px;
@@ -40,6 +41,7 @@ html[data-theme="light"] {
   --surface-2: #ecece5;
   --line: #deded5;
   --line-strong: #b4b4a8;
+  --outline: #85857c;
   --text: #141414;
   --muted: #55554e;
   --lime-soft: rgba(118, 160, 0, 0.16);
@@ -62,6 +64,7 @@ html[data-theme="light"] :is(.hero, .cta-section, .footer) {
   --surface-2: #242424;
   --line: #2e2e2e;
   --line-strong: #4a4a4a;
+  --outline: #717171;
   --text: #ffffff;
   --muted: #bcbcbc;
   --lime-soft: rgba(188, 247, 14, 0.1);
@@ -229,13 +232,14 @@ main {
 
 /* Shared pieces */
 .hl {
-  /* The lime sits behind the letters only, not the whole line box. */
-  background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 62% / 100% 74%;
+  /* A rounded lime box that hugs the letters, not the whole line box. */
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.06;
+  background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 0 / 100% 100%;
   color: var(--ink);
-  padding: 0 0.1em;
-  border-radius: 0.12em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  padding: 0.02em 0.14em 0.06em;
+  border-radius: 0.22em;
 }
 .section-label {
   display: block;
@@ -494,7 +498,7 @@ main {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--lime-soft);
   color: var(--accent);
   font-weight: 800;
@@ -593,7 +597,7 @@ main {
   gap: 12px;
   min-height: 46px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 16px;
   font-weight: 600;
 }
 .services-dropdown-panel a span {
@@ -607,7 +611,7 @@ main {
 .services-dropdown-panel .services-overview {
   color: var(--accent);
   border-bottom: 1px solid var(--line);
-  border-radius: 12px 12px 0 0;
+  border-radius: 16px 16px 0 0;
   margin-bottom: 6px;
 }
 .menu-toggle {
@@ -1652,12 +1656,17 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 14px;
   margin-top: 20px;
-  align-items: start;
+  /* Every card in a row is as tall as the tallest one. */
+  align-items: stretch;
 }
 .quote-package {
+  display: flex;
+  flex-direction: column;
+  /* The same height on every tab, whatever the package says. */
+  min-height: 272px;
   background: var(--canvas);
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-radius: 24px;
   transition: border-color 0.2s;
 }
 .quote-package.is-featured {
@@ -1671,12 +1680,14 @@ main {
   background: var(--chosen);
 }
 .quote-package-pick {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   gap: 6px;
   width: 100%;
   padding: 20px;
   text-align: left;
-  border-radius: 16px;
+  border-radius: 21px;
 }
 .quote-package-name {
   color: var(--accent);
@@ -1698,14 +1709,18 @@ main {
   color: var(--muted);
   font-size: 15px;
 }
+.quote-package-pick > :nth-last-child(2) {
+  margin-bottom: 10px;
+}
 .quote-package-check {
-  justify-self: start;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 40px;
   padding: 0 16px;
-  margin-top: 10px;
+  /* Sits at the foot of the card, so the buttons of a row line up. */
+  margin-top: auto;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   font-size: 15px;
@@ -2329,8 +2344,8 @@ html.reveal-on [data-reveal="stagger"][data-settled] > * {
   to { transform: none; }
 }
 @keyframes hl-wipe {
-  from { background-size: 0% 74%; color: var(--text); }
-  to { background-size: 100% 74%; color: var(--ink); }
+  from { background-size: 0% 100%; color: var(--text); }
+  to { background-size: 100% 100%; color: var(--ink); }
 }
 @keyframes sheen {
   to { transform: translateX(120%); }
@@ -2639,7 +2654,7 @@ html.reveal-on [data-reveal="stagger"][data-settled] > * {
   gap: 10px;
   min-height: 44px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: 14px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -2669,7 +2684,7 @@ html.reveal-on [data-reveal="stagger"][data-settled] > * {
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: 15px;
   background: var(--lime-soft);
   color: var(--accent);
   font-style: normal;
@@ -2681,7 +2696,7 @@ html.reveal-on [data-reveal="stagger"][data-settled] > * {
 .service-icon--lg {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: 21px;
   margin-bottom: 16px;
 }
 a:hover > .service-icon {
@@ -2701,7 +2716,7 @@ a:hover > .service-icon {
   bottom: 14px;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: 19px;
   display: grid;
   place-items: center;
   background: var(--lime);
@@ -2779,7 +2794,7 @@ a:hover > .service-icon {
   left: calc(50% - 23px);
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: 19px;
   display: grid;
   place-items: center;
   background: var(--surface);
@@ -2822,7 +2837,8 @@ a:hover > .service-icon {
   line-height: 1;
   color: var(--canvas);
   paint-order: stroke fill;
-  -webkit-text-stroke: 3px var(--line-strong);
+  /* Strong enough to read as large text against the page. */
+  -webkit-text-stroke: 3px var(--outline);
   white-space: nowrap;
 }
 .word-band span:nth-child(3n + 1) {
@@ -2846,42 +2862,6 @@ a:hover > .service-icon {
 [data-revealed] > li::before,
 html:not(.reveal-on) .steps li::before {
   transform: scaleX(1);
-}
-
-/* Ring that follows the pointer on desktop */
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    opacity 0.3s,
-    width 0.25s var(--ease),
-    height 0.25s var(--ease),
-    margin 0.25s var(--ease),
-    background 0.25s;
-  will-change: transform;
-}
-.cursor-ring[data-on] {
-  opacity: 1;
-}
-.cursor-ring[data-over] {
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
-  background: rgba(188, 247, 14, 0.18);
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor-ring {
-    display: none;
-  }
 }
 
 @media (max-width: 900px) {

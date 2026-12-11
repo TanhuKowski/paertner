@@ -10,14 +10,13 @@ to WebP with sharp. No generated images are used on the site.
 | intro-team.webp | https://unsplash.com/photos/QckxruozjRg |
 | intro-studio.webp | https://unsplash.com/photos/-AUK3gKpV6U |
 | intro-meeting.webp | https://unsplash.com/photos/05gac-Qn0k4 |
-| studio.webp | https://unsplash.com/photos/1vsqeq3EAMg |
 | cta.webp | https://unsplash.com/photos/JBwcenOuRCg |
 | book.webp | https://unsplash.com/photos/lbO1iCnbTW0 |
 | service-business-analysis.webp | https://unsplash.com/photos/MDu-53qRVr4 |
 | service-digital-marketing.webp | https://unsplash.com/photos/xNMveo-61Us |
-| service-websites-web-apps.webp | https://unsplash.com/photos/VUQnH1fo_Wk |
-| service-seo.webp | https://unsplash.com/photos/JKUTrJ4vK00 |
-| service-social-media.webp | https://unsplash.com/photos/AJRZMx9XV7M |
+| service-websites-web-apps.webp | https://unsplash.com/photos/iEiUITs149M |
+| service-seo.webp | https://unsplash.com/photos/KqiykWgHBtQ |
+| service-social-media.webp | https://unsplash.com/photos/Aqc7znjxROM |
 | service-paid-media.webp | https://unsplash.com/photos/tR0jvlsmCuQ |
 | service-brand-content.webp | https://unsplash.com/photos/KieCLNzKoBo |
 | post-connected-plan.webp | https://unsplash.com/photos/Ax8IA8GAjVg |

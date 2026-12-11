@@ -23,6 +23,13 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark light" };
 
+/** The Studio page is gone; Contact takes its place in the menu, whatever the saved menu says. */
+function mainNav(nav: { label: string; href: string }[]) {
+  const out = nav.map((n) => (n.href === "/studio" ? { label: "Contact", href: "/book" } : n));
+  if (!out.some((n) => n.href === "/book")) out.splice(1, 0, { label: "Contact", href: "/book" });
+  return out;
+}
+
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const [site, services] = await Promise.all([getSite(), getServices()]);
   const serviceLinks = services.map(({ slug, title }) => ({ href: "/services/" + slug, label: title }));
@@ -36,7 +43,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       {/* Browser extensions may add body attributes before React hydrates. */}
       <body id="top" suppressHydrationWarning>
         <div className="scroll-progress" aria-hidden />
-        <Header nav={site.nav} services={serviceLinks} />
+        <Header nav={mainNav(site.nav)} services={serviceLinks} />
         <noscript>
           <nav className="nojs-nav wrap" aria-label="Site navigation">
             {site.nav.map((n) => (
