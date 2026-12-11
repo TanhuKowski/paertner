@@ -3,7 +3,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
-import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo } from "@/components/ui";
+import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo, Ticker } from "@/components/ui";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { chatConfigured } from "@/lib/chat/config";
 import { faqLd, meta, plain, webPageLd } from "@/lib/seo";
@@ -23,9 +23,10 @@ export default async function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <Photo picture={picture(site.heroPoster, stock.hero)} sizes="100vw" priority className="hero-photo" />
         <div className="hero-scrim" aria-hidden />
+        <span className="glow glow--a" aria-hidden />
+        <span className="glow glow--b" aria-hidden />
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="hero-eyebrow">{site.tagline}</p>
             <h1 id="hero-title">
               <Marked text={site.heroTitle} />
             </h1>
@@ -57,6 +58,8 @@ export default async function Home() {
         </div>
       </section>
 
+      <Ticker items={services.map((s) => ({ label: s.title, href: "/services/" + s.slug }))} />
+
       <section className="intro wrap">
         <div className="intro-photos" data-reveal>
           {stock.intro.map((photo, i) => (
@@ -66,7 +69,6 @@ export default async function Home() {
           ))}
         </div>
         <div className="intro-copy" data-reveal>
-          <span className="section-label">The Paertner perspective</span>
           <h2>{site.introTitle}</h2>
           <p>{site.introBody}</p>
           <Button href="/services" tone="outline">
@@ -77,11 +79,10 @@ export default async function Home() {
 
       <section id="services" className="section wrap" aria-labelledby="services-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">Services</span>
           <h2 id="services-title">Digital marketing and web services</h2>
           <p>Choose a single service or bring the whole picture together. Every plan starts with a free call.</p>
         </div>
-        <div className="service-grid" data-reveal>
+        <div className="service-grid" data-reveal="stagger">
           {services.map((s) => (
             <a className="service-card card" key={s.slug} href={"/services/" + s.slug}>
               <span className="service-card-photo">
@@ -110,10 +111,9 @@ export default async function Home() {
 
       <section className="section wrap" aria-labelledby="method-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">How it works</span>
           <h2 id="method-title">{site.methodTitle}</h2>
         </div>
-        <ol className="steps" data-reveal>
+        <ol className="steps" data-reveal="stagger">
           {site.methodSteps.map((step, i) => (
             <li className="card" key={step.title}>
               <span className="step-number">{i + 1}</span>
@@ -128,11 +128,10 @@ export default async function Home() {
 
       <section className="section wrap" aria-labelledby="why-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">Why Paertner</span>
           <h2 id="why-title">A partner, not a vendor</h2>
           <p>{site.studioBody}</p>
         </div>
-        <div className="why-grid" data-reveal>
+        <div className="why-grid" data-reveal="stagger">
           {site.principles.map((v) => (
             <article className="card" key={v.title}>
               <CheckCircle size={28} weight="fill" aria-hidden />
@@ -148,12 +147,11 @@ export default async function Home() {
         <section className="section wrap" aria-labelledby="posts-title">
           <div className="section-head section-head--row" data-reveal>
             <div>
-              <span className="section-label">Blog</span>
               <h2 id="posts-title">Ideas and insights</h2>
             </div>
             <LinkArrow href="/blog">All articles</LinkArrow>
           </div>
-          <div className="post-grid" data-reveal>
+          <div className="post-grid" data-reveal="stagger">
             {posts.slice(0, 3).map((post) => (
               <a className="post-card card" key={post.id} href={"/blog/" + post.slug}>
                 <span className="post-card-photo">

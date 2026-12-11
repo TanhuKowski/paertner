@@ -28,7 +28,6 @@ export default async function Services() {
               <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 45vw" priority={i === 0} />
             </a>
             <div className="service-feature-copy">
-              <span className="section-label">{s.short}</span>
               <h2>
                 <a href={"/services/" + s.slug}>{seoFor(s).heading}</a>
               </h2>

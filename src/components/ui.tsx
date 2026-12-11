@@ -38,6 +38,31 @@ export function Photo({ picture, sizes, priority, className = "" }: { picture: P
   return <SceneImage src={picture.src} alt={picture.alt} sizes={sizes} priority={priority} className={className} />;
 }
 
+/** A slow moving line of the services under the hero. The list is written twice so the loop has no seam. */
+export function Ticker({ items }: { items: { label: string; href: string }[] }) {
+  if (!items.length) return null;
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <a href={item.href} tabIndex={hidden ? -1 : undefined}>
+            {item.label}
+          </a>
+          <span className="ticker-dot" aria-hidden />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <nav className="ticker" aria-label="Services at a glance">
+      <div className="ticker-track">
+        {row(false)}
+        {row(true)}
+      </div>
+    </nav>
+  );
+}
+
 /** *Marked* words of a headline get the lime highlight. */
 export function Marked({ text }: { text: string }) {
   return (
@@ -102,7 +127,6 @@ export function FaqList({ faqs, title = "Questions, answered", id = "faq" }: { f
   return (
     <section className="faq-section wrap" aria-labelledby={id + "-title"}>
       <div className="section-head" data-reveal>
-        <span className="section-label">FAQ</span>
         <h2 id={id + "-title"}>{title}</h2>
       </div>
       <div className="faq-list" data-reveal>
@@ -192,7 +216,6 @@ export function PageHeader({ crumbs, label, title, intro, children }: { crumbs: 
   return (
     <section className="page-hero wrap">
       <Breadcrumb items={crumbs} />
-      {label && <p className="section-label">{label}</p>}
       <h1>{title}</h1>
       {intro && <p className="page-lede">{intro}</p>}
       {children && <div className="btn-row">{children}</div>}
