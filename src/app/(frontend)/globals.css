@@ -235,10 +235,11 @@ main {
   /* A rounded lime box that hugs the letters, not the whole line box. */
   display: inline-block;
   max-width: 100%;
-  line-height: 1.06;
+  line-height: 1.1;
   background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 0 / 100% 100%;
   color: var(--ink);
-  padding: 0.02em 0.14em 0.06em;
+  /* Room below the baseline, so a y or g stays inside the box. */
+  padding: 0 0.14em 0.16em;
   border-radius: 0.22em;
 }
 .section-label {
@@ -3517,5 +3518,45 @@ html:not(.reveal-on) .steps li::before {
   }
   .svc-photo img {
     filter: none;
+  }
+}
+
+/* Questions use the whole width: the heading on the left, the list on the right */
+.faq-section:not(.faq-section--stack) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr);
+  gap: 24px clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+.faq-section:not(.faq-section--stack) .section-head {
+  position: sticky;
+  top: 110px;
+  margin: 0;
+}
+.faq-list {
+  max-width: none;
+}
+.faq-section--stack {
+  padding: clamp(36px, 4vw, 56px) 0 0;
+}
+.faq-section--stack .section-head h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+/* Services index: one short line per service */
+.svc-intro {
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.svc-row {
+  padding-block: clamp(22px, 2.4vw, 32px);
+}
+.svc-photo {
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 980px) {
+  .faq-section:not(.faq-section--stack) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq-section:not(.faq-section--stack) .section-head {
+    position: static;
   }
 }

@@ -25,9 +25,7 @@ export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark li
 
 /** The Studio page is gone; Contact takes its place in the menu, whatever the saved menu says. */
 function mainNav(nav: { label: string; href: string }[]) {
-  const out = nav.map((n) => (n.href === "/studio" ? { label: "Contact", href: "/book" } : n));
-  if (!out.some((n) => n.href === "/book")) out.splice(1, 0, { label: "Contact", href: "/book" });
-  return out;
+  return [...nav.filter((n) => n.href !== "/studio" && n.href !== "/book"), { label: "Contact", href: "/book" }];
 }
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

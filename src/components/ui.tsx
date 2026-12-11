@@ -170,10 +170,10 @@ export function CtaBand({ title = "Not sure where to start?", body = "Tell us ab
   );
 }
 
-export function FaqList({ faqs, title = "Questions, answered", id = "faq" }: { faqs: { question: string; answer: string }[]; title?: string; id?: string }) {
+export function FaqList({ faqs, title = "Questions, answered", id = "faq", stack = false }: { faqs: { question: string; answer: string }[]; title?: string; id?: string; stack?: boolean }) {
   if (!faqs.length) return null;
   return (
-    <section className="faq-section wrap" aria-labelledby={id + "-title"}>
+    <section className={stack ? "faq-section faq-section--stack" : "faq-section wrap"} aria-labelledby={id + "-title"}>
       <div className="section-head" data-reveal>
         <h2 id={id + "-title"}>{title}</h2>
       </div>

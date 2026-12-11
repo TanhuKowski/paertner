@@ -30,12 +30,7 @@ export default async function Services() {
             </span>
             <span className="svc-main">
               <h2>{seoFor(s).heading}</h2>
-              <span className="svc-intro">{s.intro}</span>
-              <span className="svc-tags">
-                {s.deliverables.slice(0, 4).map((d) => (
-                  <span key={d.label}>{d.label}</span>
-                ))}
-              </span>
+              <span className="svc-intro">{s.short}</span>
             </span>
             <span className="svc-photo">
               <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 340px" priority={i === 0} />
