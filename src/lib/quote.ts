@@ -130,7 +130,7 @@ export function togglePackage(groups: QuoteGroup[], choice: Choice, slug: string
   const list = (a: string[]) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : (a[0] ?? ""));
   const notes: string[] = [];
   if (replaced.length) notes.push(`${name(slug)} replaced ${list(replaced)}: one ${group!.name} package at a time.`);
-  if (covered.length) notes.push(group && COVERS[group.slug] ? `${list(covered)} removed: ${name(slug)} already covers ${covered.length > 1 ? "them" : "it"}.` : `${list(covered)} removed: it already covers ${name(slug)}.`);
+  if (covered.length) notes.push(group && COVERS[group.slug] ? `${list(covered)} removed: ${name(slug)} already covers ${covered.length > 1 ? "them" : "it"}.` : `${list(covered)} removed: ${covered.length > 1 ? "they already cover" : "it already covers"} ${name(slug)}.`);
   return { choice: next, note: notes.join(" ") };
 }
 
