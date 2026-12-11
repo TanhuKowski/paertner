@@ -1,4 +1,5 @@
 import ArrowIcon from "@/components/ArrowIcon";
+import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { serviceGuides } from "@/lib/service-guides";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -107,6 +108,9 @@ export default async function Service({ params }: Props) {
             .filter((t) => t.slug !== s.slug)
             .map((t) => (
               <a className="row-link card" href={"/services/" + t.slug} key={t.id}>
+                <i className="service-icon" aria-hidden>
+                  <ServiceIcon service={t.slug} size={20} />
+                </i>
                 <h3>{seoFor(t).heading}</h3>
                 <span>{t.short}</span>
                 <span className="row-arrow" aria-hidden>

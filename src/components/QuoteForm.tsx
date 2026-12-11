@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Select from "@/components/Select";
 import ArrowIcon from "@/components/ArrowIcon";
 import { estimate, estimateLines, formatUsd, questionsFor, quotePayload, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
 
@@ -103,12 +104,7 @@ function QuestionField({ q, value, onChange }: { q: Question; value: string; onC
     <label>
       {q.label}
       {q.kind === "select" ? (
-        <select value={value} onChange={(e) => onChange(e.target.value)}>
-          <option value="">Choose</option>
-          {q.options.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
-        </select>
+        <Select label={q.label} value={value} onChange={onChange} options={[{ value: "", label: "Choose" }, ...q.options.map((o) => ({ value: o, label: o }))]} />
       ) : q.kind === "textarea" ? (
         <textarea rows={3} maxLength={2000} value={value} placeholder={q.placeholder} onChange={(e) => onChange(e.target.value)} />
       ) : (
@@ -445,12 +441,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                 </label>
                 <label>
                   How did you hear about us?
-                  <select value={contact.heard} onChange={(e) => setContact({ ...contact, heard: e.target.value })}>
-                    <option value="">Choose</option>
-                    {["Google search", "Social media", "A referral", "An event", "Something else"].map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </select>
+                  <Select label="How did you hear about us?" value={contact.heard} onChange={(heard) => setContact({ ...contact, heard })} options={[{ value: "", label: "Choose" }, ...["Google search", "Social media", "A referral", "An event", "Something else"].map((o) => ({ value: o, label: o }))]} />
                 </label>
               </div>
               {catalog.terms && (

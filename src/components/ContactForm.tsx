@@ -1,6 +1,8 @@
 "use client";
 import ArrowIcon from "@/components/ArrowIcon";
 import { useState } from "react";
+import Select from "@/components/Select";
+import ServiceIcon from "@/components/ServiceIcon";
 export default function ContactForm({
   services,
   selected = "",
@@ -92,17 +94,13 @@ export default function ContactForm({
       )}
       <label>
         What do you need?
-        <select
+        <Select
           name="service"
+          label="What do you need?"
           defaultValue={services.includes(selected) ? selected : ""}
-        >
-          <option value="">Not sure yet</option>
-          {services.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+          placeholder="Not sure yet"
+          options={[{ value: "", label: "Not sure yet" }, ...services.map((s) => ({ value: s, label: s, icon: <ServiceIcon service={s} size={20} /> }))]}
+        />
       </label>
       <label>
         About your project *

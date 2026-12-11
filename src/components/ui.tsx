@@ -1,4 +1,5 @@
 import ArrowIcon from "@/components/ArrowIcon";
+import ServiceIcon from "@/components/ServiceIcon";
 import Image from "next/image";
 import type { Site } from "@/lib/content";
 import { stock, type Picture } from "@/lib/stock";
@@ -39,16 +40,18 @@ export function Photo({ picture, sizes, priority, className = "" }: { picture: P
 }
 
 /** A slow moving line of the services under the hero. The list is written twice so the loop has no seam. */
-export function Ticker({ items }: { items: { label: string; href: string }[] }) {
+export function Ticker({ items }: { items: { label: string; href: string; slug: string }[] }) {
   if (!items.length) return null;
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined}>
       {items.map((item) => (
         <li key={item.href}>
           <a href={item.href} tabIndex={hidden ? -1 : undefined}>
+            <i className="service-icon" aria-hidden>
+              <ServiceIcon service={item.slug} size={20} />
+            </i>
             {item.label}
           </a>
-          <span className="ticker-dot" aria-hidden />
         </li>
       ))}
     </ul>
@@ -60,6 +63,51 @@ export function Ticker({ items }: { items: { label: string; href: string }[] }) 
         {row(true)}
       </div>
     </nav>
+  );
+}
+
+/** Large outlined words that move the other way: decoration only, hidden from screen readers. */
+export function WordBand({ words }: { words: string[] }) {
+  const row = () => (
+    <div className="word-band-row">
+      {words.map((word) => (
+        <span key={word}>{word}</span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="word-band" aria-hidden>
+      <div className="word-band-track">
+        {row()}
+        {row()}
+      </div>
+    </div>
+  );
+}
+
+/** The services circling the Paertner mark: decoration for wide screens, hidden from screen readers. */
+export function Orbit({ services }: { services: string[] }) {
+  const inner = services.slice(0, 3);
+  const outer = services.slice(3, 7);
+  const ring = (items: string[], name: string) => (
+    <div className={"orbit-ring orbit-ring--" + name}>
+      {items.map((slug, i) => (
+        <span className="orbit-item" key={slug} style={{ "--angle": (360 / items.length) * i + "deg" } as React.CSSProperties}>
+          <i>
+            <ServiceIcon service={slug} size={22} />
+          </i>
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="orbit" aria-hidden data-reveal>
+      {ring(outer, "outer")}
+      {ring(inner, "inner")}
+      <span className="orbit-core">
+        <img src="/identity/mark.svg" alt="" width="64" height="64" loading="lazy" />
+      </span>
+    </div>
   );
 }
 

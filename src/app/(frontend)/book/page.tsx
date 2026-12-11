@@ -8,7 +8,7 @@ import { breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { picture, stock } from "@/lib/stock";
 
 const DESCRIPTION = "Contact Paertner about digital marketing, SEO, a website or a web application. Send a message and our team replies by email, or get a quote online.";
-export const generateMetadata = () => meta("Contact Paertner", DESCRIPTION, "/book");
+export const generateMetadata = () => meta("Contact Paertner: talk to our marketing and web team", DESCRIPTION, "/book");
 
 export default async function Book({ searchParams }: { searchParams: Promise<{ service?: string; sent?: string; error?: string }> }) {
   const [site, services, query, page] = await Promise.all([getSite(), getServices(), searchParams, getPage("book")]);
