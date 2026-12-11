@@ -112,7 +112,7 @@
 .chat-bubble ul { margin: 0; padding: 0 0 0 18px; list-style: disc; }
 .chat-bubble li { margin: 2px 0; font-size: inherit; color: inherit; }
 .chat-bubble strong { font-weight: 800; }
-.chat-bubble-assistant a { color: var(--accent, #bcf70e); text-decoration: underline; text-underline-offset: 3px; }
+.chat-bubble-assistant a { color: var(--accent, #bcf70e); font-weight: 700; background: linear-gradient(var(--lime-soft), var(--lime-soft)) no-repeat 0 100% / 100% 42%; border-radius: 4px; padding-inline: 2px; }
 .chat-notice { border: 1px solid var(--line, #2e2e2e); background: var(--surface, #1c1c1c); }
 
 .chat-typing { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
@@ -191,16 +191,15 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 8px;
-  border: 0;
+  padding: 0 16px;
   border-radius: 999px;
   background: transparent;
+  border: 1px solid var(--line, #2e2e2e);
   color: var(--muted, #bcbcbc);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
   cursor: pointer;
 }
 .chat-action:hover { color: var(--accent, #bcf70e); }
@@ -244,7 +243,7 @@
 .chat-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .chat-consent { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.5; color: var(--muted, #bcbcbc); cursor: pointer; }
 .chat-consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--lime, #bcf70e); }
-.chat-consent a { color: var(--text, #fff); text-decoration: underline; text-underline-offset: 3px; }
+.chat-consent a { color: var(--accent, #bcf70e); font-weight: 700; }
 .chat-submit {
   min-height: 48px;
   padding: 0 22px;
@@ -299,3 +298,7 @@
   .chat-launcher { transition: none; }
   .chat-launcher:hover { transform: none; }
 }
+
+/* The header with the back-to-start button on the left */
+.chat-header-text { flex: 1; min-width: 0; }
+.chat-header:has(> .chat-icon-button:first-child) { padding-left: 12px; }

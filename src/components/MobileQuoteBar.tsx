@@ -43,7 +43,7 @@ export default function MobileQuoteBar({ email, chat }: { email: string; chat: b
           <EnvelopeSimple size={22} aria-hidden />
         </a>
         {chat && (
-          <button type="button" className="btn btn--outline btn--icon" aria-label="Chat with us" onClick={() => window.dispatchEvent(new Event("paertner:open-chat"))}>
+          <button type="button" className="btn btn--outline btn--icon" aria-label="AI chat" onClick={() => window.dispatchEvent(new Event("paertner:open-chat"))}>
             <ChatCircleDots size={22} aria-hidden />
           </button>
         )}

@@ -147,7 +147,7 @@ export function CtaSection({ site, title, body, chat = false }: { site: Site; ti
             Email {site.email}
           </Button>
           {chat && (
-            <OpenChatButton className="btn btn--outline btn--lg">Chat with us</OpenChatButton>
+            <OpenChatButton className="btn btn--outline btn--lg">AI chat</OpenChatButton>
           )}
         </div>
       </div>
