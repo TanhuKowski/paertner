@@ -21,14 +21,18 @@ export const metadata: Metadata = {
   icons: { icon: "/identity/favicon.svg", apple: "/identity/apple-touch-icon.png" },
   formatDetection: { telephone: false },
 };
-export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark light" };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const [site, services] = await Promise.all([getSite(), getServices()]);
   const serviceLinks = services.map(({ slug, title }) => ({ href: "/services/" + slug, label: title }));
   const chat = chatConfigured();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* The visitor's saved choice is applied before the first paint, so a light page never flashes dark. */}
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}' }} />
+      </head>
       {/* Browser extensions may add body attributes before React hydrates. */}
       <body id="top" suppressHydrationWarning>
         <div className="scroll-progress" aria-hidden />

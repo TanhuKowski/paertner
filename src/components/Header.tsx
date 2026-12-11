@@ -3,6 +3,8 @@ import ArrowIcon from "@/components/ArrowIcon";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { CaretDown, List, X } from "@phosphor-icons/react";
+import ServiceIcon from "@/components/ServiceIcon";
+import ThemeToggle from "@/components/ThemeToggle";
 export function Arrow({ size = 20 }: { size?: number }) {
   return <ArrowIcon size={size} />;
 }
@@ -85,13 +87,8 @@ export default function Header({
       </a>
       <header ref={header} className="header">
         <a href="/" aria-label="Paertner home" className="brand">
-          <img
-            src="/identity/wordmark-light.svg"
-            alt="Paertner"
-            width="172"
-            height="40"
-            fetchPriority="high"
-          />
+          <img className="logo-on-dark" src="/identity/wordmark-light.svg" alt="Paertner" width="172" height="40" fetchPriority="high" />
+          <img className="logo-on-light" src="/identity/wordmark.svg" alt="" width="172" height="40" />
         </a>
         <nav aria-label="Main navigation" className="desktop-nav">
           {nav.map((n) => n.href === "/services" ? (
@@ -99,7 +96,7 @@ export default function Header({
               <summary onClick={summaryClick}>Services <CaretDown size={12} aria-hidden="true" /></summary>
               <div className="services-dropdown-panel">
                 <a href="/services" className="services-overview">Explore all services <span aria-hidden="true"><ArrowIcon /></span></a>
-                {services.map(service => <a key={service.href} href={service.href} aria-current={pathname === service.href ? "page" : undefined}>{service.label}<span aria-hidden="true"><ArrowIcon /></span></a>)}
+                {services.map(service => <a key={service.href} href={service.href} aria-current={pathname === service.href ? "page" : undefined}><i className="service-icon" aria-hidden="true"><ServiceIcon service={service.href} size={18} /></i>{service.label}<span aria-hidden="true"><ArrowIcon /></span></a>)}
               </div>
             </details>
           ) : (
@@ -112,6 +109,7 @@ export default function Header({
             </a>
           ))}
         </nav>
+        <ThemeToggle />
         <a href="/quote" className="btn btn--main btn--md header-cta">
           Get a quote <Arrow size={18} />
         </a>
@@ -135,12 +133,9 @@ export default function Header({
         }}
       >
         <div className="menu-top">
-          <img
-            src="/identity/wordmark-light.svg"
-            alt="Paertner"
-            width="172"
-            height="40"
-          />
+          <img className="logo-on-dark" src="/identity/wordmark-light.svg" alt="Paertner" width="172" height="40" />
+          <img className="logo-on-light" src="/identity/wordmark.svg" alt="" width="172" height="40" />
+          <ThemeToggle />
           <button
             aria-label="Close navigation"
             onClick={() => dialog.current?.close()}
@@ -154,7 +149,7 @@ export default function Header({
               <summary><span>0{i + 1}</span>Services <span aria-hidden="true"><CaretDown size={20} /></span></summary>
               <div className="mobile-services-links">
                 <a href="/services">All services</a>
-                {services.map(service => <a key={service.href} href={service.href}>{service.label}</a>)}
+                {services.map(service => <a key={service.href} href={service.href}><ServiceIcon service={service.href} size={20} /> {service.label}</a>)}
               </div>
             </details>
           ) : (

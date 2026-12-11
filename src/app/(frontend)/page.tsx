@@ -3,7 +3,8 @@ import ArrowIcon from "@/components/ArrowIcon";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
-import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo, Ticker } from "@/components/ui";
+import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo, Orbit, Ticker, WordBand } from "@/components/ui";
+import ServiceIcon from "@/components/ServiceIcon";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { chatConfigured } from "@/lib/chat/config";
 import { faqLd, meta, plain, webPageLd } from "@/lib/seo";
@@ -58,7 +59,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <Ticker items={services.map((s) => ({ label: s.title, href: "/services/" + s.slug }))} />
+      <Ticker items={services.map((s) => ({ label: s.title, href: "/services/" + s.slug, slug: s.slug }))} />
 
       <section className="intro wrap">
         <div className="intro-photos" data-reveal>
@@ -87,6 +88,9 @@ export default async function Home() {
             <a className="service-card card" key={s.slug} href={"/services/" + s.slug}>
               <span className="service-card-photo">
                 <Photo picture={servicePicture(s)} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <i className="service-badge" aria-hidden>
+                  <ServiceIcon service={s.slug} size={22} />
+                </i>
               </span>
               <span className="service-card-body">
                 <h3>{s.title}</h3>
@@ -127,9 +131,12 @@ export default async function Home() {
       <CtaBand />
 
       <section className="section wrap" aria-labelledby="why-title">
-        <div className="section-head" data-reveal>
-          <h2 id="why-title">A partner, not a vendor</h2>
-          <p>{site.studioBody}</p>
+        <div className="why-top">
+          <div className="section-head" data-reveal>
+            <h2 id="why-title">A partner, not a vendor</h2>
+            <p>{site.studioBody}</p>
+          </div>
+          <Orbit services={services.map((s) => s.slug)} />
         </div>
         <div className="why-grid" data-reveal="stagger">
           {site.principles.map((v) => (
@@ -166,6 +173,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <WordBand words={["Strategy", "Design", "Content", "Development", "Growth"]} />
 
       <FaqList faqs={site.faqs} title="Before we begin" />
       {chat && (

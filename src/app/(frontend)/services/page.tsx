@@ -1,4 +1,5 @@
 import ArrowIcon from "@/components/ArrowIcon";
+import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { Button, CtaBand, CtaSection, LinkArrow, PageHeader, Photo } from "@/components/ui";
 import { getServices, getSite, getPage } from "@/lib/cms";
@@ -28,6 +29,9 @@ export default async function Services() {
               <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 45vw" priority={i === 0} />
             </a>
             <div className="service-feature-copy">
+              <i className="service-icon service-icon--lg" aria-hidden>
+                <ServiceIcon service={s.slug} size={26} />
+              </i>
               <h2>
                 <a href={"/services/" + s.slug}>{seoFor(s).heading}</a>
               </h2>

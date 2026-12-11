@@ -27,6 +27,37 @@ export default function Motion() {
       card.style.setProperty("--mx", e.clientX - box.left + "px");
       card.style.setProperty("--my", e.clientY - box.top + "px");
     };
+    // A ring trails the pointer on desktop and grows over anything that can be clicked.
+    let ring: HTMLElement | null = null;
+    let raf = 0;
+    const at = { x: 0, y: 0, tx: 0, ty: 0 };
+    const follow = () => {
+      at.x += (at.tx - at.x) * 0.2;
+      at.y += (at.ty - at.y) * 0.2;
+      if (ring) ring.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`;
+      raf = Math.abs(at.tx - at.x) + Math.abs(at.ty - at.y) > 0.3 ? requestAnimationFrame(follow) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!ring || e.pointerType !== "mouse") return;
+      at.tx = e.clientX;
+      at.ty = e.clientY;
+      if (!ring.hasAttribute("data-on")) {
+        at.x = at.tx;
+        at.y = at.ty;
+        ring.setAttribute("data-on", "");
+      }
+      ring.toggleAttribute("data-over", Boolean((e.target as Element | null)?.closest?.("a, button, summary, [role='option'], label")));
+      if (!raf) raf = requestAnimationFrame(follow);
+    };
+    const onLeave = () => ring?.removeAttribute("data-on");
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ring = document.createElement("div");
+      ring.className = "cursor-ring";
+      ring.setAttribute("aria-hidden", "true");
+      document.body.appendChild(ring);
+      document.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    }
     progress();
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
@@ -36,6 +67,10 @@ export default function Motion() {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
       document.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(raf);
+      ring?.remove();
     };
   }, [pathname]);
   useEffect(() => {
