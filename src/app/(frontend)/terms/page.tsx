@@ -1,3 +1,4 @@
+import { withoutEffectiveDate } from "@/lib/legal";
 import { getSite } from "@/lib/cms";
 import { meta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui";
@@ -11,7 +12,7 @@ export default async function Terms() {
     <main id="main">
       <PageHeader crumbs={[{ label: "Terms of use" }]} title="Terms of use" />
       <article className="legal wrap">
-        <ArticleBody body={s.terms} />
+        <ArticleBody body={withoutEffectiveDate(s.terms)} />
       </article>
     </main>
   );
