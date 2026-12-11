@@ -31,6 +31,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang="en">
       {/* Browser extensions may add body attributes before React hydrates. */}
       <body id="top" suppressHydrationWarning>
+        <div className="scroll-progress" aria-hidden />
         <Header nav={site.nav} services={serviceLinks} />
         <noscript>
           <nav className="nojs-nav wrap" aria-label="Site navigation">

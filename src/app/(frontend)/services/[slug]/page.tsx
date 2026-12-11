@@ -80,10 +80,9 @@ export default async function Service({ params }: Props) {
       {guide && (
         <section className="section wrap" aria-labelledby="service-process-title">
           <div className="section-head" data-reveal>
-            <span className="section-label">Process</span>
-            <h2 id="service-process-title">How the work runs</h2>
+              <h2 id="service-process-title">How the work runs</h2>
           </div>
-          <ol className="steps" data-reveal>
+          <ol className="steps" data-reveal="stagger">
             {guide.steps.map((step, index) => (
               <li className="card" key={step.title}>
                 <span className="step-number">{index + 1}</span>
@@ -101,10 +100,9 @@ export default async function Service({ params }: Props) {
       <FaqList faqs={seo.faqs} title={`Questions about ${name}`} />
       <section className="section wrap" aria-labelledby="related-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">Part of a bigger picture</span>
           <h2 id="related-title">Related services</h2>
         </div>
-        <div className="row-list" data-reveal>
+        <div className="row-list" data-reveal="stagger">
           {services
             .filter((t) => t.slug !== s.slug)
             .map((t) => (

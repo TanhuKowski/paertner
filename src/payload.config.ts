@@ -585,5 +585,15 @@ export default buildConfig({
         ...(!existing.heroDescription || existing.heroDescription === OLD_HERO.description ? { heroDescription: HERO_DESCRIPTION } : {}),
       } });
     }
+    // 2026-12-11: the first posts were all created in the same minute, so they showed one date. They are spread out
+    // once, oldest first; a post whose date an editor already changed is left alone.
+    if (!existing.contentVersion || existing.contentVersion < 7) {
+      const dates = ["2026-09-11", "2026-09-24", "2026-10-08", "2026-10-27", "2026-11-12", "2026-12-02"];
+      const posts = await payload.find({ collection: "posts", sort: "publishedAt", limit: 50, depth: 0, where: { publishedAt: { greater_than_equal: "2026-09-11T00:00:00.000Z", less_than: "2026-09-12T00:00:00.000Z" } } });
+      if (posts.docs.length > 1)
+        for (const [i, post] of posts.docs.slice(0, dates.length).entries())
+          await payload.update({ collection: "posts", id: post.id, data: { publishedAt: dates[i] + "T14:00:00.000Z" } });
+      await payload.updateGlobal({ slug: "site", data: { contentVersion: 7 } });
+    }
   },
 });

@@ -28,10 +28,9 @@ export default async function Studio() {
       </div>
       <section className="section wrap" aria-labelledby="principles-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">The way we see it</span>
           <h2 id="principles-title">What we believe in</h2>
         </div>
-        <div className="why-grid" data-reveal>
+        <div className="why-grid" data-reveal="stagger">
           {site.principles.map((v) => (
             <article className="card" key={v.title}>
               <CheckCircle size={28} weight="fill" aria-hidden />
@@ -43,10 +42,9 @@ export default async function Studio() {
       </section>
       <section className="section wrap" aria-labelledby="studio-method-title">
         <div className="section-head" data-reveal>
-          <span className="section-label">How we get there</span>
           <h2 id="studio-method-title">{site.methodTitle}</h2>
         </div>
-        <ol className="steps" data-reveal>
+        <ol className="steps" data-reveal="stagger">
           {site.methodSteps.map((step, i) => (
             <li className="card" key={step.title}>
               <span className="step-number">{i + 1}</span>
