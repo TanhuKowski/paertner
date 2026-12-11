@@ -11,7 +11,6 @@ const p = (name: string, alt: string): Picture => ({ src: `/images/stock/${name}
 export const stock = {
   hero: p("hero", "A marketing team planning a campaign around a table in a studio office"),
   cta: p("cta", "A business owner smiling while reviewing a plan on a tablet"),
-  studio: p("studio", "The team at work in a studio with warm wooden shelves"),
   book: p("book", "Notes being written in a notebook beside a laptop"),
   intro: [
     p("intro-team", "Four colleagues working on laptops at a shared wooden table"),
@@ -21,9 +20,9 @@ export const stock = {
   services: {
     "business-analysis": p("service-business-analysis", "A team mapping a process with sticky notes on a table"),
     "digital-marketing": p("service-digital-marketing", "Two marketers planning a strategy on a chalkboard"),
-    "websites-web-apps": p("service-websites-web-apps", "A laptop showing website code on a desk"),
-    seo: p("service-seo", "A screen with search and traffic charts"),
-    "social-media": p("service-social-media", "A phone on a tripod recording content for social media"),
+    "websites-web-apps": p("service-websites-web-apps", "A web designer building a website on two screens"),
+    seo: p("service-seo", "A person searching on Google on a laptop"),
+    "social-media": p("service-social-media", "Hands scrolling a social media feed on a phone beside a laptop"),
     "paid-media": p("service-paid-media", "A laptop showing an advertising performance dashboard"),
     "brand-content": p("service-brand-content", "A camera filming an interview for brand content"),
   } as Record<string, Picture>,

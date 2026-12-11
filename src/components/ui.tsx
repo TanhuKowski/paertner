@@ -32,7 +32,7 @@ export function SceneImage({ src, alt = "", className = "", priority = false, si
     const url = new URL(src);
     if (url.origin === origin) src = url.pathname + url.search;
   }
-  return <Image src={src} alt={alt} fill className={className} sizes={sizes} priority={priority} quality={75} />;
+  return <Image src={src} alt={alt} fill className={className} sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} quality={75} />;
 }
 
 export function Photo({ picture, sizes, priority, className = "" }: { picture: Picture; sizes?: string; priority?: boolean; className?: string }) {
@@ -179,7 +179,7 @@ export function FaqList({ faqs, title = "Questions, answered", id = "faq" }: { f
       </div>
       <div className="faq-list" data-reveal>
         {faqs.map((q, i) => (
-          <details key={i} className="card">
+          <details key={i}>
             <summary>
               <h3>{q.question}</h3>
             </summary>
@@ -216,7 +216,6 @@ export function Footer({ site, services }: { site: Site; services: { label: stri
           <nav aria-label="Footer company">
             <p className="footer-heading">Company</p>
             <a href="/services">All services</a>
-            <a href="/studio">Studio</a>
             <a href="/blog">Blog</a>
             <a href="/quote">Get a quote</a>
             <a href="/book">Contact</a>

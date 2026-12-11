@@ -1,7 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
-import { Button, CtaBand, CtaSection, LinkArrow, PageHeader, Photo } from "@/components/ui";
+import { Button, CtaBand, CtaSection, PageHeader, Photo } from "@/components/ui";
 import { getServices, getSite, getPage } from "@/lib/cms";
 import { abs, breadcrumbLd, meta, webPageLd } from "@/lib/seo";
 import { seoFor } from "@/lib/service-seo";
@@ -22,28 +22,31 @@ export default async function Services() {
           Ask a question
         </Button>
       </PageHeader>
-      <section className="service-index wrap" aria-label="Our services">
+      <section className="svc-list wrap" aria-label="Our services">
         {services.map((s, i) => (
-          <article className={"service-feature card" + (i % 2 ? " service-feature--flip" : "")} key={s.id} data-reveal>
-            <a href={"/services/" + s.slug} className="service-feature-media" tabIndex={-1} aria-hidden>
-              <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 45vw" priority={i === 0} />
-            </a>
-            <div className="service-feature-copy">
-              <i className="service-icon service-icon--lg" aria-hidden>
-                <ServiceIcon service={s.slug} size={26} />
-              </i>
-              <h2>
-                <a href={"/services/" + s.slug}>{seoFor(s).heading}</a>
-              </h2>
-              <p>{s.intro}</p>
-              <ul className="check-list">
-                {s.deliverables.map((d) => (
-                  <li key={d.label}>{d.label}</li>
+          <a className="svc-row" href={"/services/" + s.slug} key={s.id} data-reveal>
+            <span className="svc-num" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="svc-main">
+              <h2>{seoFor(s).heading}</h2>
+              <span className="svc-intro">{s.intro}</span>
+              <span className="svc-tags">
+                {s.deliverables.slice(0, 4).map((d) => (
+                  <span key={d.label}>{d.label}</span>
                 ))}
-              </ul>
-              <LinkArrow href={"/services/" + s.slug}>More about {s.title.toLowerCase() === "seo" ? "SEO" : s.title.toLowerCase()}</LinkArrow>
-            </div>
-          </article>
+              </span>
+            </span>
+            <span className="svc-photo">
+              <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 340px" priority={i === 0} />
+              <i className="service-badge" aria-hidden>
+                <ServiceIcon service={s.slug} size={22} />
+              </i>
+            </span>
+            <span className="svc-go" aria-hidden>
+              <ArrowIcon />
+            </span>
+          </a>
         ))}
       </section>
       <CtaBand title="One service or the whole plan" body="Pick a package, see the estimate and book a free 30 minute call." />

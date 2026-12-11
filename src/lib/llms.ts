@@ -27,7 +27,6 @@ export async function llmsText(full: boolean) {
     "",
     `- [Get a quote](${origin}/quote): packages, add-ons, an instant estimate and a free 30 minute call`,
     `- [All services](${origin}/services): every service with what it includes`,
-    `- [About Paertner](${origin}/studio): how the team works and what it believes in`,
     `- [Contact](${origin}/book): send a message to the team`,
     `- [Blog](${origin}/blog): practical notes on websites, SEO, social media and campaigns`,
     "",
