@@ -81,7 +81,7 @@ export default async function Service({ params }: Props) {
         <section className="section wrap" aria-labelledby="service-process-title">
           <div className="section-head" data-reveal>
             <span className="section-label">Process</span>
-            <h2 id="service-process-title">How {name === "SEO" ? "an SEO" : `a ${name}`} project runs</h2>
+            <h2 id="service-process-title">How the work runs</h2>
           </div>
           <ol className="steps" data-reveal>
             {guide.steps.map((step, index) => (
@@ -98,7 +98,7 @@ export default async function Service({ params }: Props) {
           </div>
         </section>
       )}
-      <FaqList faqs={seo.faqs} title={`${s.title === "SEO" ? "SEO" : s.title} questions`} />
+      <FaqList faqs={seo.faqs} title={`Questions about ${name}`} />
       <section className="section wrap" aria-labelledby="related-title">
         <div className="section-head" data-reveal>
           <span className="section-label">Part of a bigger picture</span>

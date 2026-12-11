@@ -938,7 +938,10 @@ main {
 
 /* FAQ */
 .faq-section {
-  padding-block: clamp(56px, 7vw, 104px) 0;
+  padding-block: clamp(24px, 3vw, 40px) 0;
+}
+.legal .blog-body {
+  margin-top: 2.4em;
 }
 .faq-list {
   display: grid;
@@ -1140,13 +1143,16 @@ main {
 .breadcrumb > span {
   display: inline-flex;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 .breadcrumb a:hover {
   color: var(--text);
 }
 .breadcrumb [aria-current] {
   color: var(--text);
-  max-width: 44ch;
+  min-width: 0;
+  max-width: min(44ch, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1186,6 +1192,7 @@ main {
 }
 .book-aside {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .book-contact {
@@ -1195,6 +1202,7 @@ main {
   font-weight: 600;
 }
 .book-contact :is(a, p) {
+  min-height: 36px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2164,6 +2172,9 @@ html.reveal-on [data-reveal][data-revealed] {
   }
   .quote-back {
     margin-right: 0;
+  }
+  .blog-article .breadcrumb > span:last-child {
+    display: none;
   }
   body:has(.quote-bar[data-show]) .chat-launcher {
     display: none;
