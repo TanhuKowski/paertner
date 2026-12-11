@@ -124,6 +124,8 @@ function QuestionField({ q, value, onChange }: { q: Question; value: string; onC
  */
 export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCatalog; initialGroup?: string }) {
   const [step, setStep] = useState(0);
+  // One group of packages on screen at a time ("custom" is the custom plan), so the first step is a choice, not a scroll.
+  const [active, setActive] = useState<string>(initialGroup && catalog.groups.some((g) => g.slug === initialGroup) ? initialGroup : (catalog.groups[0]?.slug ?? "custom"));
   const [choice, setChoice] = useState<Choice>({});
   const [custom, setCustom] = useState(false);
   const [about, setAbout] = useState({ business_name: "", website: "", industry: "", city: "" });
@@ -147,13 +149,6 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
       setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || EASTERN);
     } catch {}
   }, []);
-
-  useEffect(() => {
-    if (!initialGroup) return;
-    // Instant: the page's smooth scrolling would be cut short while the page settles.
-    const frame = requestAnimationFrame(() => document.getElementById("group-" + initialGroup)?.scrollIntoView({ block: "start", behavior: "instant" }));
-    return () => cancelAnimationFrame(frame);
-  }, [initialGroup]);
 
   const groups = catalog.groups;
   const est = useMemo(() => estimate(groups, choice, custom), [groups, choice, custom]);
@@ -189,7 +184,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
     setStep(n);
     requestAnimationFrame(() => {
       heading.current?.focus();
-      heading.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      heading.current?.closest(".quote")?.scrollIntoView({ block: "start", behavior: "smooth" });
     });
   };
 
@@ -252,7 +247,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
     return (
       <section className="quote-done" aria-live="polite">
         <h2 ref={heading} tabIndex={-1}>
-          Request received.
+          Request received
         </h2>
         <p>
           Thank you. Your request <strong>{done.number}</strong> is with our team, and your call on <strong>{done.startsAt ? `${longWhen(done.startsAt, EASTERN)} Eastern` : "the time you chose"}</strong> is held for you.
@@ -295,8 +290,23 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           {step === 0 && (
             <div className="quote-groups">
               <p className="quote-lead">Choose one or more packages, or a custom plan. The estimate updates as you go; the final plan and price are agreed in a free 30-minute call.</p>
-              {groups.map((g) => (
-                <section key={g.slug} id={"group-" + g.slug} className="quote-group" aria-labelledby={"group-title-" + g.slug}>
+              <div className="quote-tabs" role="tablist" aria-label="What are you looking for?">
+                {groups.map((g) => {
+                  const count = g.packages.filter((p) => p.slug in choice).length;
+                  return (
+                    <button key={g.slug} type="button" role="tab" id={"tab-" + g.slug} aria-selected={active === g.slug} aria-controls={"group-" + g.slug} className={active === g.slug ? "is-on" : ""} onClick={() => setActive(g.slug)}>
+                      {g.name}
+                      {count > 0 && <span className="quote-tab-count" aria-label={`${count} chosen`}>{count}</span>}
+                    </button>
+                  );
+                })}
+                <button type="button" role="tab" id="tab-custom" aria-selected={active === "custom"} aria-controls="group-custom" className={active === "custom" ? "is-on" : ""} onClick={() => setActive("custom")}>
+                  Something else
+                  {custom && <span className="quote-tab-count" aria-label="chosen">1</span>}
+                </button>
+              </div>
+              {groups.filter((g) => g.slug === active).map((g) => (
+                <section key={g.slug} id={"group-" + g.slug} role="tabpanel" className="quote-group" aria-labelledby={"tab-" + g.slug}>
                   {g.eyebrow && <p className="section-label">{g.eyebrow}</p>}
                   <h3 id={"group-title-" + g.slug}>{g.name}</h3>
                   {g.description && <p className="quote-group-desc">{g.description}</p>}
@@ -328,8 +338,10 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                   </div>
                 </section>
               ))}
-              <section className="quote-group">
+              {active === "custom" && (
+              <section className="quote-group" id="group-custom" role="tabpanel" aria-labelledby="tab-custom">
                 <h3>Something else</h3>
+                <p className="quote-group-desc">Not sure which package fits, or need a mix of services? Choose the custom plan and tell us about it in the next step.</p>
                 <div className="quote-packages">
                   <div className={"quote-package" + (custom ? " is-chosen" : "")}>
                     <button type="button" className="quote-package-pick" aria-pressed={custom} onClick={() => setCustom((v) => !v)}>
@@ -341,6 +353,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                   </div>
                 </div>
               </section>
+              )}
             </div>
           )}
 
@@ -382,7 +395,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                 A 30-minute call, online. Times are shown in Eastern time{otherZone ? `, with your time (${zoneName(tz)}) beside them` : ""}. We confirm within one business day.
               </p>
               {slots === null ? (
-                <p className="form-note">Loading free times…</p>
+                <p className="form-note">Loading free times...</p>
               ) : slots.length === 0 ? (
                 <div className="form-status error" role="alert">
                   {slotsError || "There are no free times in the coming weeks."} Write to <a href="mailto:hello@paertner.com">hello@paertner.com</a> and we find one with you.
@@ -468,6 +481,10 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           )}
 
           <div className="quote-nav">
+            <p className="quote-nav-estimate" aria-hidden>
+              <span>Estimate</span>
+              <strong>{estimateLines(est).join(" + ")}</strong>
+            </p>
             {step > 0 && (
               <button type="button" className="quote-back" onClick={() => go(step - 1)}>
                 Back
@@ -482,7 +499,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
               </button>
             ) : (
               <button type="button" className="form-submit" disabled={!canNext || busy} onClick={submit}>
-                <span>{busy ? "Sending your request…" : "Send request"}</span>
+                <span>{busy ? "Sending your request..." : "Send request"}</span>
                 <span aria-hidden>
                   <ArrowIcon />
                 </span>
@@ -528,6 +545,29 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           </div>
           {slot && <p className="quote-summary-time">Call: {longWhen(slot, EASTERN)} ET</p>}
           <p className="form-note">From our published prices. The final plan and price are agreed in the call; nothing is charged before that.</p>
+          <div className="quote-next">
+            <p className="section-label">What happens next</p>
+            <ol className="next-steps">
+              <li>
+                <span>1</span>
+                <p>
+                  <strong>You send the request.</strong> Packages, a few details and a time for the call.
+                </p>
+              </li>
+              <li>
+                <span>2</span>
+                <p>
+                  <strong>We confirm the call.</strong> Within one business day, with a calendar invite.
+                </p>
+              </li>
+              <li>
+                <span>3</span>
+                <p>
+                  <strong>We agree the plan.</strong> Nothing is charged before you approve it.
+                </p>
+              </li>
+            </ol>
+          </div>
         </aside>
       </div>
     </div>

@@ -1,165 +1,201 @@
 import ArrowIcon from "@/components/ArrowIcon";
-import ParticleMark from "@/components/ParticleMark";
 import Image from "next/image";
-import type { Project, Site } from "@/lib/content";
-import { asset } from "@/lib/cms";
+import type { Site } from "@/lib/content";
+import { stock, type Picture } from "@/lib/stock";
+import { OpenChatButton } from "@/components/chat/OpenChatButton";
+import { origin } from "@/lib/seo";
 
-export function LinkArrow({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
+export function LinkArrow({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <a href={href} className={"text-link " + className}>
       <span>{children}</span>
-      <span aria-hidden><ArrowIcon /></span>
+      <span aria-hidden>
+        <ArrowIcon />
+      </span>
     </a>
   );
 }
-export function SceneImage({
-  src,
-  alt = "",
-  className = "",
-  priority = false,
-  sizes = "100vw",
-  unoptimized = false,
-}: {
-  src: string;
-  alt?: string;
-  className?: string;
-  priority?: boolean;
-  sizes?: string;
-  unoptimized?: boolean;
-}) {
+
+/** The main action everywhere: a round lime button. `tone` light is the white outline beside it. */
+export function Button({ href, children, tone = "main", size = "lg", className = "" }: { href: string; children: React.ReactNode; tone?: "main" | "outline" | "ghost"; size?: "md" | "lg"; className?: string }) {
+  return (
+    <a href={href} className={`btn btn--${tone} btn--${size} ${className}`}>
+      {children}
+    </a>
+  );
+}
+
+export function SceneImage({ src, alt = "", className = "", priority = false, sizes = "100vw" }: { src: string; alt?: string; className?: string; priority?: boolean; sizes?: string }) {
   if (!src) return null;
   if (/^https?:\/\//.test(src)) {
     const url = new URL(src);
-    if (url.origin === new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000").origin) src = url.pathname + url.search;
+    if (url.origin === origin) src = url.pathname + url.search;
   }
+  return <Image src={src} alt={alt} fill className={className} sizes={sizes} priority={priority} quality={75} />;
+}
+
+export function Photo({ picture, sizes, priority, className = "" }: { picture: Picture; sizes?: string; priority?: boolean; className?: string }) {
+  return <SceneImage src={picture.src} alt={picture.alt} sizes={sizes} priority={priority} className={className} />;
+}
+
+/** *Marked* words of a headline get the lime highlight. */
+export function Marked({ text }: { text: string }) {
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      className={className}
-      sizes={sizes}
-      priority={priority}
-      quality={85}
-      unoptimized={unoptimized}
-    />
+    <>
+      {text.split(/\*([^*]+)\*/).map((part, i) =>
+        i % 2 ? (
+          <mark key={i} className="hl">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }
-export function ProjectTile({
-  project,
-  index = 0,
-}: {
-  project: Project;
-  index?: number;
-}) {
+
+/** Closing call to action above the footer: a headline over a photo, the quote button, email and chat. */
+export function CtaSection({ site, title, body, chat = false }: { site: Site; title?: string; body?: string; chat?: boolean }) {
   return (
-    <article className={"project-tile tone-" + project.tone}>
-      <a
-        href={"/work/" + project.slug}
-        className={
-          "project-art project-art--photographic" +
-          (!project.concept ? " project-art--nova" : "")
-        }
-      >
-        <span className="sr-only">View {project.title} project</span>
-        <SceneImage src={asset(project)} alt={project.image?.alt || project.title + " website and campaign concept presentation"} sizes="(max-width: 760px) 100vw, 65vw" />
-        <span className="project-art-title">{project.title}</span>
-        <span className="project-art-note">
-          {project.sector}
-          <br />
-          {project.year}
-        </span>
-        <span className="project-go" aria-hidden>
-          <ArrowIcon />
-        </span>
-      </a>
-      <div className="project-caption">
-        <div>
-          <h3>
-            <a href={"/work/" + project.slug}>{project.title}</a>
-          </h3>
-          <p>{project.descriptor}</p>
+    <section className="cta-section" aria-labelledby="cta-title">
+      <Photo picture={stock.cta} sizes="100vw" className="cta-photo" />
+      <div className="cta-scrim" aria-hidden />
+      <div className="wrap cta-inner" data-reveal>
+        <h2 id="cta-title">
+          <Marked text={title || "Get a free quote for *your next move*"} />
+        </h2>
+        <p>{body || site.ctaBody}</p>
+        <div className="btn-row">
+          <Button href="/quote">
+            Get a quote <ArrowIcon />
+          </Button>
+          <Button href={"mailto:" + site.email} tone="outline">
+            Email {site.email}
+          </Button>
+          {chat && (
+            <OpenChatButton className="btn btn--outline btn--lg">Chat with us</OpenChatButton>
+          )}
         </div>
-        <span className="meta">
-          {project.concept ? "Independent concept" : project.sector}
-        </span>
       </div>
-    </article>
-  );
-}
-export function Closing({ site, sparkMark = false }: { site: Site; sparkMark?: boolean }) {
-  return (
-    <section className="closing wrap" data-sc-act="flow">
-      {sparkMark && <a className="closing-mark" href="/book" aria-label="Start a conversation with Paertner"><ParticleMark /></a>}
-      <div className="closing-top">
-        <span className="section-label">The next opening</span>
-        <p>{site.ctaBody}</p>
-      </div>
-      <h2>{site.ctaTitle}</h2>
-      <a className="closing-link" href="/book">
-        <span>Book a call</span>
-        <span aria-hidden><ArrowIcon /></span>
-      </a>
     </section>
   );
 }
+
+/** A slim band between sections: one line and the button. */
+export function CtaBand({ title = "Not sure where to start?", body = "Tell us about your business and we will suggest a plan.", href = "/quote", label = "Get a quote" }: { title?: string; body?: string; href?: string; label?: string }) {
+  return (
+    <section className="cta-band wrap" data-reveal>
+      <div>
+        <p className="cta-band-title">{title}</p>
+        <p>{body}</p>
+      </div>
+      <Button href={href}>
+        {label} <ArrowIcon />
+      </Button>
+    </section>
+  );
+}
+
+export function FaqList({ faqs, title = "Questions, answered", id = "faq" }: { faqs: { question: string; answer: string }[]; title?: string; id?: string }) {
+  if (!faqs.length) return null;
+  return (
+    <section className="faq-section wrap" aria-labelledby={id + "-title"}>
+      <div className="section-head" data-reveal>
+        <span className="section-label">FAQ</span>
+        <h2 id={id + "-title"}>{title}</h2>
+      </div>
+      <div className="faq-list" data-reveal>
+        {faqs.map((q, i) => (
+          <details key={i} className="card">
+            <summary>
+              <h3>{q.question}</h3>
+            </summary>
+            <p>{q.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Footer({ site, services }: { site: Site; services: { label: string; href: string }[] }) {
   return (
-    <footer className="footer wrap">
-      <div className="footer-top">
-        <a href="/" aria-label="Paertner home">
-          <img
-            src="/identity/wordmark-light.svg"
-            alt="Paertner"
-            width="240"
-            height="56"
-          />
-        </a>
-        <p>{site.tagline}</p>
-        <a href={"mailto:" + site.email}>{site.email}</a>
-      </div>
-      <nav className="footer-services" aria-label="Footer services">
-        <a href="/services" className="footer-services-heading">Our services</a>
-        <div>{services.map(service => <a href={service.href} key={service.href}>{service.label}<span aria-hidden="true"><ArrowIcon /></span></a>)}</div>
-      </nav>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Paertner</span>
-        <span>Based in the US. Built for what’s next.</span>
-        <nav aria-label="Legal">
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-        </nav>
-        <a href="#top">Back to top <ArrowIcon direction="up" /></a>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a href="/" aria-label="Paertner home">
+              <img src="/identity/wordmark-light.svg" alt="Paertner" width="200" height="47" loading="lazy" />
+            </a>
+            <p>{site.tagline} A digital marketing and web development agency in Arlington, Virginia.</p>
+            <Button href="/quote" size="md">
+              Get a quote <ArrowIcon />
+            </Button>
+          </div>
+          <nav aria-label="Footer services">
+            <p className="footer-heading">Services</p>
+            {services.map((service) => (
+              <a href={service.href} key={service.href}>
+                {service.label}
+              </a>
+            ))}
+          </nav>
+          <nav aria-label="Footer company">
+            <p className="footer-heading">Company</p>
+            <a href="/services">All services</a>
+            <a href="/studio">Studio</a>
+            <a href="/blog">Blog</a>
+            <a href="/quote">Get a quote</a>
+            <a href="/book">Contact</a>
+          </nav>
+          <div>
+            <p className="footer-heading">Contact</p>
+            <a href={"mailto:" + site.email}>{site.email}</a>
+            <p>Arlington, Virginia</p>
+            <p>Working with businesses across the United States</p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Paertner LLC
+          </span>
+          <nav aria-label="Legal">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+          </nav>
+          <a href="#top">
+            Back to top <ArrowIcon direction="up" />
+          </a>
+        </div>
       </div>
     </footer>
   );
 }
-export function Breadcrumb({
-  items,
-}: {
-  items: { label: string; href?: string }[];
-}) {
+
+export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
       {items.map((i, n) => (
         <span key={n}>
           <span aria-hidden>/</span>
-          {i.href ? (
-            <a href={i.href}>{i.label}</a>
-          ) : (
-            <span aria-current="page">{i.label}</span>
-          )}
+          {i.href ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}
         </span>
       ))}
     </nav>
+  );
+}
+
+/** The top of every inner page: breadcrumb, label, title, intro and the main button. */
+export function PageHeader({ crumbs, label, title, intro, children }: { crumbs: { label: string; href?: string }[]; label?: string; title: React.ReactNode; intro?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <section className="page-hero wrap">
+      <Breadcrumb items={crumbs} />
+      {label && <p className="section-label">{label}</p>}
+      <h1>{title}</h1>
+      {intro && <p className="page-lede">{intro}</p>}
+      {children && <div className="btn-row">{children}</div>}
+    </section>
   );
 }

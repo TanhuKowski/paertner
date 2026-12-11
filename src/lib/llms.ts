@@ -1,0 +1,71 @@
+import "server-only";
+import { getPosts, getServices, getSite } from "@/lib/cms";
+import { getQuoteCatalog, quoteConfigured } from "@/lib/dashboard-quote";
+import { COMPANY, origin } from "@/lib/seo";
+import { seoFor } from "@/lib/service-seo";
+import { serviceGuides } from "@/lib/service-guides";
+
+/**
+ * llms.txt (llmstxt.org): a plain Markdown summary of the site for AI assistants, built from the same content the
+ * pages show. `full` adds each service in detail, the packages with prices, and the common questions.
+ */
+export async function llmsText(full: boolean) {
+  const [site, services, posts] = await Promise.all([getSite(), getServices(), getPosts()]);
+  const email = site.email || "hello@paertner.com";
+  const out: string[] = [
+    "# Paertner",
+    "",
+    `> Paertner (${COMPANY.legalName}) is a digital marketing and web development agency in ${COMPANY.locality}, Virginia, United States. One team for SEO, social media, paid advertising, brand and content production, websites, web applications and business analysis. Quotes are free: visitors choose a package at ${origin}/quote, see an estimate, and book a free 30 minute call. The plan and the price are agreed before any work starts.`,
+    "",
+    `Contact: ${email}. Website: ${origin}/. Paertner does not publish a phone number; the quote form and email are the ways to reach the team.`,
+    "",
+    "## Services",
+    "",
+    ...services.map((s) => `- [${seoFor(s).heading}](${origin}/services/${s.slug}): ${s.intro}`),
+    "",
+    "## Key pages",
+    "",
+    `- [Get a quote](${origin}/quote): packages, add-ons, an instant estimate and a free 30 minute call`,
+    `- [All services](${origin}/services): every service with what it includes`,
+    `- [About Paertner](${origin}/studio): how the team works and what it believes in`,
+    `- [Contact](${origin}/book): send a message to the team`,
+    `- [Blog](${origin}/blog): practical notes on websites, SEO, social media and campaigns`,
+    "",
+  ];
+  if (posts.length) out.push("## Articles", "", ...posts.map((p) => `- [${p.title}](${origin}/blog/${p.slug}): ${p.excerpt}`), "");
+  if (!full) {
+    out.push("## More", "", `- [Full details for AI assistants](${origin}/llms-full.txt): services in depth, packages with prices, and common questions`, "");
+    return out.join("\n");
+  }
+
+  out.push("## Services in detail", "");
+  for (const s of services) {
+    const seo = seoFor(s);
+    const guide = serviceGuides[s.slug];
+    out.push(`### ${seo.heading}`, "", `URL: ${origin}/services/${s.slug}`, "", s.intro, "", "What is included:", ...s.deliverables.map((d) => `- ${d.label}`), "", `Approach: ${s.approach}`, "", `Outcome: ${s.outcome}`, "");
+    if (guide) out.push(`Good fit: ${guide.fit}`, "", "Process:", ...guide.steps.map((step, i) => `${i + 1}. ${step.title}. ${step.body}`), "");
+    for (const f of seo.faqs) out.push(`Q: ${f.question}`, `A: ${f.answer}`, "");
+  }
+
+  if (quoteConfigured()) {
+    try {
+      const catalog = await getQuoteCatalog();
+      out.push("## Packages and prices", "", `Prices are in US dollars and come from the live quote form at ${origin}/quote. "From" prices are starting points; the final price is agreed in the free call.`, "");
+      for (const g of catalog.groups) {
+        out.push(`### ${g.name}`, "");
+        if (g.description) out.push(g.description, "");
+        for (const p of g.packages) out.push(`- ${p.name}: ${p.priceText}${p.priceNote ? ` (${p.priceNote})` : ""}${p.gain ? `. ${p.gain}` : ""}`);
+        out.push("");
+      }
+    } catch {
+      // The quote form is the source for prices; without it this section is left out.
+    }
+  }
+
+  if (site.faqs.length) {
+    out.push("## Common questions", "");
+    for (const f of site.faqs) out.push(`Q: ${f.question}`, `A: ${f.answer}`, "");
+  }
+  out.push("## How Paertner works", "", ...site.methodSteps.map((step, i) => `${i + 1}. ${step.title} ${step.body}`), "");
+  return out.join("\n");
+}

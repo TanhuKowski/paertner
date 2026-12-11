@@ -12,13 +12,14 @@ import { s3Storage } from "@payloadcms/storage-s3";
 import sharp from "sharp";
 import path from "node:path";
 import fs from "node:fs";
-import { portfolioCatalog } from "./lib/portfolio.ts";
 import { privacyPolicy, websiteTerms } from "./lib/legal.ts";
 import {
   serviceSeeds,
-  projectSeeds,
   siteSeed,
   pageSeeds,
+  HERO_TITLE,
+  HERO_DESCRIPTION,
+  OLD_HERO,
 } from "./lib/content.ts";
 fs.mkdirSync(path.resolve("data"), { recursive: true });
 const siteURL = new URL(
@@ -88,8 +89,9 @@ const Projects: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["title", "sector", "_status", "updatedAt"],
   },
+  // The work pages left the public site on 2026-12-11. The collection keeps its history, closed to the public API.
   access: {
-    read: ({ req }) => (req.user ? true : { _status: { equals: "published" } }),
+    read: auth,
     create: auth,
     update: auth,
     delete: auth,
@@ -513,11 +515,6 @@ export default buildConfig({
     if (!existing.heroTitle) {
       await payload.updateGlobal({ slug: "site", data: siteSeed as any });
     }
-    const p = await payload.count({ collection: "projects" });
-    if (fresh && p.totalDocs === 0) {
-      for (const project of projectSeeds)
-        await payload.create({ collection: "projects", data: project as any });
-    }
     if (!existing.contentVersion || existing.contentVersion < 2) {
       for (const page of pageSeeds) {
         const found = await payload.count({
@@ -527,7 +524,7 @@ export default buildConfig({
         if (!found.totalDocs)
           await payload.create({
             collection: "pages",
-            data: { ...page, slug: page.slug as "work" | "services" | "book" },
+            data: { ...page, slug: page.slug as "services" | "book" },
           });
       }
       await payload.updateGlobal({
@@ -568,30 +565,24 @@ export default buildConfig({
       }
       await payload.updateGlobal({ slug: "site", data: { contentVersion: 3 } });
     }
-    // One-time content import. Existing CMS edits and later deletions remain authoritative.
-    if (!existing.contentVersion || existing.contentVersion < 4) {
-      for (const { project } of portfolioCatalog) {
-        const found = await payload.count({ collection: "projects", where: { slug: { equals: project.slug } } });
-        if (!found.totalDocs) {
-          await payload.create({ collection: "projects", data: project as any });
-        }
-      }
-      const previousIntro = "Selected client work across strategy, design, and digital experiences.";
-      const workPage = await payload.find({ collection: "pages", where: { slug: { equals: "work" } }, limit: 1 });
-      if (workPage.docs[0]?.intro === previousIntro) {
-        await payload.update({ collection: "pages", id: workPage.docs[0].id, data: { intro: siteSeed.workDescription } });
-      }
-      await payload.updateGlobal({ slug: "site", data: {
-        contentVersion: 4,
-        ...(existing.workDescription === previousIntro ? { workDescription: siteSeed.workDescription } : {}),
-      } });
-    }
     // Publish the approved company policies once; later CMS edits stay authoritative.
     if (!existing.contentVersion || existing.contentVersion < 5) {
       await payload.updateGlobal({ slug: "site", data: {
         contentVersion: 5,
         privacy: privacyPolicy,
         terms: websiteTerms,
+      } });
+    }
+    // 2026-12-11: the site opens to search engines, the Work link leaves the menu, and the home headline names what
+    // Paertner does. Copy an editor already changed is left alone.
+    if (!existing.contentVersion || existing.contentVersion < 6) {
+      const nav = (existing.nav || []).filter((item) => !item.href.startsWith("/work")).map(({ label, href }) => ({ label: label === "Blogs" ? "Blog" : label, href }));
+      await payload.updateGlobal({ slug: "site", data: {
+        contentVersion: 6,
+        allowIndexing: true,
+        ...(nav.length ? { nav } : {}),
+        ...(!existing.heroTitle || existing.heroTitle === OLD_HERO.title ? { heroTitle: HERO_TITLE } : {}),
+        ...(!existing.heroDescription || existing.heroDescription === OLD_HERO.description ? { heroDescription: HERO_DESCRIPTION } : {}),
       } });
     }
   },

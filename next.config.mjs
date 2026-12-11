@@ -11,7 +11,7 @@ export default withPayload({
       "./.env*",
     ],
   },
-  images: { qualities: [75, 85], formats: ["image/webp"] },
+  images: { qualities: [75, 85], formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 },
   // The website is managed in paertner Dashboard; Payload's own admin screens are closed. The REST API under /api
   // stays, since the dashboard edits content through it.
   async redirects() {
@@ -19,6 +19,9 @@ export default withPayload({
     return [
       { source: "/admin", destination: dashboard + "/app/website", permanent: false },
       { source: "/admin/:path*", destination: dashboard + "/app/website", permanent: false },
+      // The work pages were removed on 2026-12-11; old links land on the services.
+      { source: "/work", destination: "/services", permanent: true },
+      { source: "/work/:path*", destination: "/services", permanent: true },
     ];
   },
   async headers() {
@@ -35,6 +38,9 @@ export default withPayload({
           },
         ],
       },
+      // Photos and brand files never change under the same name.
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/identity/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
     ];
   },
 });

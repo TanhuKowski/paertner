@@ -1,9 +1,43 @@
-import ArrowIcon from "@/components/ArrowIcon";
-import { getPosts, getPage } from "@/lib/cms";
-import { meta } from "@/lib/seo";
-import { Breadcrumb, SceneImage } from "@/components/ui";
-export const generateMetadata = () => meta("Ideas & insights", "Notes on websites, marketing and building what comes next.", "/blog");
+import JsonLd from "@/components/JsonLd";
+import { CtaSection, PageHeader, Photo } from "@/components/ui";
+import { getPosts, getPage, getSite } from "@/lib/cms";
+import { abs, breadcrumbLd, meta, webPageLd } from "@/lib/seo";
+import { postPicture } from "@/lib/stock";
+
+const DESCRIPTION = "Practical notes from Paertner on websites, SEO, social media, paid campaigns and brand content for growing businesses.";
+export const generateMetadata = () => meta("Blog: marketing and website advice", DESCRIPTION, "/blog");
+
 export default async function Blog() {
- const [posts, page] = await Promise.all([getPosts(), getPage("blog")]);
- return <main id="main"><section className="page-hero wrap"><Breadcrumb items={[{ label: "Blog" }]} /><h1>{page?.title || "Ideas & insights."}</h1><div className="page-intro"><p>{page?.intro || "Notes on websites, marketing and building what comes next."}</p></div></section><section className="wrap blog-grid" aria-label="Articles">{posts.length ? posts.map(post => <article key={post.id}><a href={"/blog/" + post.slug}>{typeof post.image === "object" && post.image?.url && <div className="blog-cover"><SceneImage src={post.image.url} alt={post.image.alt || post.title} sizes="(max-width: 760px) 100vw, 50vw" /></div>}<h2>{post.title}</h2><p>{post.excerpt}</p><span className="text-link">Read article <ArrowIcon /></span></a></article>) : <p>New perspectives are on the way. Check back for our first article.</p>}</section></main>;
+  const [posts, page, site] = await Promise.all([getPosts(), getPage("blog"), getSite()]);
+  return (
+    <main id="main">
+      <PageHeader crumbs={[{ label: "Blog" }]} label="Blog" title={page?.title || "Ideas and insights"} intro={page?.intro || DESCRIPTION} />
+      <section className="wrap post-grid post-grid--page" aria-label="Articles">
+        {posts.length ? (
+          posts.map((post, i) => (
+            <a className="post-card card" key={post.id} href={"/blog/" + post.slug}>
+              <span className="post-card-photo">
+                <Photo picture={postPicture(post)} sizes="(max-width: 760px) 100vw, 33vw" priority={i < 3} />
+              </span>
+              <span className="post-card-body">
+                <time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+                <h2>{post.title}</h2>
+                <span>{post.excerpt}</span>
+              </span>
+            </a>
+          ))
+        ) : (
+          <p>New articles are on the way.</p>
+        )}
+      </section>
+      <CtaSection site={site} />
+      <JsonLd
+        nodes={[
+          webPageLd("/blog", "Paertner blog", DESCRIPTION, "CollectionPage"),
+          breadcrumbLd([{ label: "Blog", href: "/blog" }]),
+          { "@type": "Blog", "@id": abs("/blog") + "#blog", url: abs("/blog"), name: "Paertner blog", blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: abs("/blog/" + p.slug), datePublished: p.publishedAt })) },
+        ]}
+      />
+    </main>
+  );
 }

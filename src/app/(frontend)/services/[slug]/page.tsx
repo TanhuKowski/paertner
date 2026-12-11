@@ -1,118 +1,116 @@
 import ArrowIcon from "@/components/ArrowIcon";
+import JsonLd from "@/components/JsonLd";
 import { serviceGuides } from "@/lib/service-guides";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getServices, getSite, cms, asset } from "@/lib/cms";
-import { meta, origin } from "@/lib/seo";
-import { Breadcrumb, SceneImage, LinkArrow, Closing } from "@/components/ui";
+import { getServices, getSite, cms } from "@/lib/cms";
+import { breadcrumbLd, faqLd, meta, serviceLd, webPageLd } from "@/lib/seo";
+import { Button, CtaSection, FaqList, PageHeader, Photo } from "@/components/ui";
 import { SERVICE_GROUP } from "@/lib/quote";
+import { seoFor } from "@/lib/service-seo";
+import { servicePicture } from "@/lib/stock";
+
 type Props = { params: Promise<{ slug: string }> };
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const s = (await getServices()).find((s) => s.slug === slug);
-  return s
-    ? meta(
-        s.seoTitle || s.title,
-        s.seoDescription || s.intro,
-        "/services/" + s.slug,
-        asset(s),
-        s,
-      )
-    : meta("Service not found", "This service is not available.");
+  if (!s) return meta("Service not found", "This service is not available.");
+  const seo = seoFor(s);
+  return meta(seo.title, seo.description, "/services/" + s.slug, servicePicture(s).src, s);
 }
+
 export default async function Service({ params }: Props) {
   const { slug } = await params;
   const [services, site] = await Promise.all([getServices(), getSite()]);
   const s = services.find((s) => s.slug === slug);
   if (!s) {
-    const r = await (
-      await cms()
-    ).find({
-      collection: "redirects",
-      where: { from: { equals: "/services/" + slug } },
-      limit: 1,
-    });
+    const r = await (await cms()).find({ collection: "redirects", where: { from: { equals: "/services/" + slug } }, limit: 1 });
     if (r.docs[0]?.to) permanentRedirect(r.docs[0].to);
     notFound();
   }
+  const seo = seoFor(s);
+  const guide = serviceGuides[s.slug];
+  const picture = servicePicture(s);
+  const quote = SERVICE_GROUP[s.slug] ? "/quote?group=" + SERVICE_GROUP[s.slug] : "/quote";
+  const name = s.title.toLowerCase() === "seo" ? "SEO" : s.title.toLowerCase();
   return (
     <main id="main">
-      <section className="page-hero wrap">
-        <Breadcrumb
-          items={[{ label: "Services", href: "/services" }, { label: s.title }]}
-        />
-        <p className="section-label" style={{ marginBottom: 22 }}>
-          {s.title}
-        </p>
-        <h1>{s.short}</h1>
-        <div className="page-intro">
-          <p>{s.intro}</p>
-          <LinkArrow href={SERVICE_GROUP[s.slug] ? "/quote?group=" + SERVICE_GROUP[s.slug] : "/quote"}>
-            Get a quote
-          </LinkArrow>
+      <PageHeader crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} label={s.short} title={seo.heading} intro={s.intro}>
+        <Button href={quote}>
+          Get a quote <ArrowIcon />
+        </Button>
+        <Button href={"/book?service=" + encodeURIComponent(s.title)} tone="outline">
+          Ask about {name}
+        </Button>
+      </PageHeader>
+      <div className="wrap">
+        <div className="page-photo">
+          <Photo picture={picture} priority sizes="(max-width: 1400px) 100vw, 1320px" />
         </div>
-      </section>
-      <div className="service-detail-image">
-        <SceneImage
-          src={asset(s)}
-          alt={s.image?.alt || s.title + " visual world"}
-          priority
-        />
       </div>
-      <section className="service-detail-body wrap">
-        <div>
-          <h2>What we bring.</h2>
-          <ul className="deliverables">
+      <section className="section wrap service-detail">
+        <div className="card service-included" data-reveal>
+          <h2>What is included</h2>
+          <ul className="check-list">
             {s.deliverables.map((d, i) => (
-              <li key={i}>
-                {d.label}
-              </li>
+              <li key={i}>{d.label}</li>
             ))}
           </ul>
+          <Button href={quote} size="md">
+            See packages and prices <ArrowIcon />
+          </Button>
         </div>
-        <div className="service-explanation">
+        <div className="service-explanation" data-reveal>
           <article>
-            <h2>A considered approach.</h2>
+            <h2>How we approach {name}</h2>
             <p>{s.approach}</p>
           </article>
           <article>
-            <h2>What moves forward.</h2>
+            <h2>What you get</h2>
             <p>{s.outcome}</p>
           </article>
-          <LinkArrow href={"/book?service=" + encodeURIComponent(s.title)}>
-            Let’s talk about {s.title.toLowerCase()}
-          </LinkArrow>
+          {guide && (
+            <article>
+              <h2>Who it is for</h2>
+              <p>{guide.fit}</p>
+            </article>
+          )}
         </div>
       </section>
-      {serviceGuides[s.slug] && <section className="service-process wrap" aria-labelledby="service-process-title">
-        <div className="service-fit">
-          <h2 id="service-process-title">From the first question<br />to the finished work.</h2>
-          <p>{serviceGuides[s.slug].fit}</p>
-        </div>
-        <div className="service-process-grid">
-          {serviceGuides[s.slug].steps.map((step, index) => <article key={step.title}>
-            <span className="section-label">0{index + 1}</span><h3>{step.title}</h3><p>{step.body}</p>
-          </article>)}
-        </div>
-        <div className="service-example"><span className="section-label">What this can look like</span><p>{serviceGuides[s.slug].example}</p><LinkArrow href={"/book?service=" + encodeURIComponent(s.title)}>Discuss your scope</LinkArrow></div>
-      </section>}
-      <section className="wrap services-section">
-        <div className="section-heading">
+      {guide && (
+        <section className="section wrap" aria-labelledby="service-process-title">
+          <div className="section-head" data-reveal>
+            <span className="section-label">Process</span>
+            <h2 id="service-process-title">How {name === "SEO" ? "an SEO" : `a ${name}`} project runs</h2>
+          </div>
+          <ol className="steps" data-reveal>
+            {guide.steps.map((step, index) => (
+              <li className="card" key={step.title}>
+                <span className="step-number">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="info-strip" data-reveal>
+            <strong>What this can look like</strong>
+            <p>{guide.example}</p>
+          </div>
+        </section>
+      )}
+      <FaqList faqs={seo.faqs} title={`${s.title === "SEO" ? "SEO" : s.title} questions`} />
+      <section className="section wrap" aria-labelledby="related-title">
+        <div className="section-head" data-reveal>
           <span className="section-label">Part of a bigger picture</span>
-          <h2>Connect the next piece.</h2>
+          <h2 id="related-title">Related services</h2>
         </div>
-        <div className="service-ledger">
+        <div className="row-list" data-reveal>
           {services
             .filter((t) => t.slug !== s.slug)
-            .slice(0, 3)
             .map((t) => (
-              <a
-                className="service-row"
-                href={"/services/" + t.slug}
-                key={t.id}
-              >
-                <span className="service-number">{t.number}</span>
-                <h3>{t.title}</h3>
-                <span className="service-short">{t.short}</span>
+              <a className="row-link card" href={"/services/" + t.slug} key={t.id}>
+                <h3>{seoFor(t).heading}</h3>
+                <span>{t.short}</span>
                 <span className="row-arrow" aria-hidden>
                   <ArrowIcon />
                 </span>
@@ -120,23 +118,14 @@ export default async function Service({ params }: Props) {
             ))}
         </div>
       </section>
-      <Closing site={site} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: s.title,
-            description: s.intro,
-            url: origin + "/services/" + s.slug,
-            provider: {
-              "@type": "Organization",
-              name: "Paertner",
-              url: origin,
-            },
-          }).replace(/</g, "\\u003c"),
-        }}
+      <CtaSection site={site} title={`Get a quote for *${name}*`} />
+      <JsonLd
+        nodes={[
+          webPageLd("/services/" + s.slug, seo.heading, seo.description),
+          breadcrumbLd([{ label: "Services", href: "/services" }, { label: s.title, href: "/services/" + s.slug }]),
+          serviceLd(s, seo.heading, picture.src),
+          ...(seo.faqs.length ? [faqLd(seo.faqs)] : []),
+        ]}
       />
     </main>
   );

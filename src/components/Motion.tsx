@@ -1,65 +1,44 @@
 "use client";
 import { useEffect } from "react";
-declare global {
-  interface Window { ScrollCraft?: { mount: (root?: Element) => unknown }; }
-}
+import { usePathname } from "next/navigation";
+
+/**
+ * Sections marked data-reveal fade up once as they come on screen. Without scripts, or with reduced motion, they are
+ * simply visible. Anything at or above the screen is shown at once, so a jump down the page never leaves a gap.
+ */
 export default function Motion() {
+  const pathname = usePathname();
   useEffect(() => {
-    let cancelled = false;
-    const main = document.querySelector<HTMLElement>("main");
-    if (!main) return;
-    const onFocus = (event: FocusEvent) => {
-      const target = event.target as HTMLElement;
-      const copy = target.closest<HTMLElement>(".entrance-copy");
-      if (copy && parseFloat(getComputedStyle(copy).opacity) < .85) {
-        // Apply after the shared runtime centers focused cues; this opening cue
-        // is fully visible at the start of the entrance.
-        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      }
-      const panel = target.closest<HTMLElement>(".campaign-panel, .campaign-end");
-      if (!panel || matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)").matches) return;
-      const act = panel.closest<HTMLElement>(".campaigns");
-      const rail = act?.querySelector<HTMLElement>(".campaign-rail");
-      if (!act || !rail) return;
-      const overflow = rail.scrollWidth - innerWidth;
-      const travel = act.offsetHeight - innerHeight;
-      if (overflow <= 0 || travel <= 0) return;
-      const fraction = Math.max(0, Math.min(1, (panel.offsetLeft + panel.offsetWidth / 2 - innerWidth / 2) / overflow));
-      window.scrollTo({ top: act.getBoundingClientRect().top + scrollY + travel * fraction, behavior: "instant" });
-    };
-    main.addEventListener("focusin", onFocus);
-    const mount = () => {
-      if (cancelled || main.dataset.scMounted) return;
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const compact = matchMedia("(max-width: 860px)").matches;
-      main.dataset.motionMode = reduced ? "reduced" : compact ? "compact" : "full";
-      main.querySelectorAll<HTMLElement>("[data-sc-adaptive]").forEach((section) => {
-        if (reduced || compact) section.dataset.scAct = "flow";
-      });
-      const entrance = main.querySelector<HTMLElement>(".entrance");
-      if (entrance) {
-        if (reduced) entrance.dataset.scAct = "flow";
-        else if (compact) entrance.dataset.scSpan = "2.15";
-      }
-      document.documentElement.classList.add("sc-booting");
-      window.ScrollCraft?.mount(main);
-      document.documentElement.classList.remove("sc-booting");
-      main.dataset.scMounted = "true";
-    };
-    let script = document.getElementById("paertner-scrollcraft") as HTMLScriptElement | null;
-    if (window.ScrollCraft) mount();
-    else {
-      if (!script) {
-        script = document.createElement("script");
-        script.id = "paertner-scrollcraft";
-        script.src = "/vendor/scrollcraft.js";
-        document.body.appendChild(script);
-      }
-      script.addEventListener("load", mount);
+    const root = document.documentElement;
+    const items = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])")];
+    if (!items.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      root.classList.remove("reveal-on");
+      return;
     }
-    // Public links perform document navigation. The unchanged Scrollcraft runtime
-    // owns one instance per document; guard the mount against React Strict Mode.
-    return () => { cancelled = true; script?.removeEventListener("load", mount); main.removeEventListener("focusin", onFocus); };
-  }, []);
+    root.classList.add("reveal-on");
+    const show = (item: Element) => item.setAttribute("data-revealed", "");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            show(entry.target);
+            observer.unobserve(entry.target);
+          }
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+    for (const item of items) {
+      if (item.getBoundingClientRect().top < innerHeight) show(item);
+      else observer.observe(item);
+    }
+    const sweep = () => {
+      for (const item of items) if (!item.hasAttribute("data-revealed") && item.getBoundingClientRect().top < innerHeight) show(item);
+    };
+    addEventListener("scrollend", sweep);
+    return () => {
+      observer.disconnect();
+      removeEventListener("scrollend", sweep);
+    };
+  }, [pathname]);
   return null;
 }

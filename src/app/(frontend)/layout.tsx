@@ -1,33 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import "./chat.css";
 import Header from "@/components/Header";
 import { Footer } from "@/components/ui";
-import SmoothScroll from "@/components/SmoothScroll";
 import Motion from "@/components/Motion";
+import MobileQuoteBar from "@/components/MobileQuoteBar";
+import ChatWidget from "@/components/chat/ChatWidget";
+import JsonLd from "@/components/JsonLd";
 import { getSite, getServices } from "@/lib/cms";
-import { origin } from "@/lib/seo";
+import { chatConfigured } from "@/lib/chat/config";
+import { organizationLd, origin, websiteLd } from "@/lib/seo";
+
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: {
-    default: "Paertner | Marketing meets making",
-    template: "%s | Paertner",
-  },
-  description:
-    "Digital marketing and remarkable websites. Connected by a better way of thinking.",
-  icons: {
-    icon: "/identity/favicon.svg",
-    apple: "/identity/apple-touch-icon.png",
-  },
+  title: { default: "Paertner | Digital marketing and web development agency", template: "%s | Paertner" },
+  description: "Paertner is a digital marketing and web development agency in Arlington, Virginia: SEO, social media, paid ads, content, websites and web apps from one team.",
+  applicationName: "Paertner",
+  icons: { icon: "/identity/favicon.svg", apple: "/identity/apple-touch-icon.png" },
+  formatDetection: { telephone: false },
 };
-export default async function Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark" };
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
   const [site, services] = await Promise.all([getSite(), getServices()]);
   const serviceLinks = services.map(({ slug, title }) => ({ href: "/services/" + slug, label: title }));
+  const chat = chatConfigured();
   return (
     <html lang="en">
       {/* Browser extensions may add body attributes before React hydrates. */}
@@ -40,12 +39,15 @@ export default async function Layout({
                 {n.label}
               </a>
             ))}
+            <a href="/quote">Get a quote</a>
           </nav>
         </noscript>
         {children}
         <Footer site={site} services={serviceLinks} />
+        <MobileQuoteBar email={site.email} chat={chat} />
+        {chat && <ChatWidget email={site.email} services={services.map((s) => s.title)} />}
         <Motion />
-        <SmoothScroll />
+        <JsonLd nodes={[organizationLd(site, services), websiteLd()]} />
       </body>
     </html>
   );

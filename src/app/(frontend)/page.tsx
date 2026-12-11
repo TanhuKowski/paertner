@@ -1,86 +1,182 @@
-import type { CSSProperties } from "react";
-import ScrollSpark from "@/components/ScrollSpark";
-import { getProjects, getServices, getSite } from "@/lib/cms";
-import { meta, origin } from "@/lib/seo";
-import { ProjectTile, LinkArrow, Closing } from "@/components/ui";
-import { Entrance, Discovery, Campaigns, Capabilities } from "@/components/HomeScenes";
-export const generateMetadata = () =>
-  meta(
-    "Marketing meets making",
-    "Paertner connects digital marketing, websites, and web applications to open what is next for your business.",
-  );
+import { CheckCircle, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import ArrowIcon from "@/components/ArrowIcon";
+import ContactForm from "@/components/ContactForm";
+import JsonLd from "@/components/JsonLd";
+import { OpenChatButton } from "@/components/chat/OpenChatButton";
+import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo } from "@/components/ui";
+import { getPosts, getServices, getSite } from "@/lib/cms";
+import { chatConfigured } from "@/lib/chat/config";
+import { faqLd, meta, plain, webPageLd } from "@/lib/seo";
+import { picture, postPicture, servicePicture, stock } from "@/lib/stock";
+
+const TITLE = "Digital marketing and web development agency";
+const DESCRIPTION = "Paertner is a digital marketing and web development agency in Arlington, Virginia. SEO, social media, paid ads, content, websites and web apps from one team. Get a free quote.";
+export const generateMetadata = () => meta(TITLE, DESCRIPTION);
+
+const FACTS = ["Free 30 minute call", "Price agreed before work starts", "One team for marketing and web"];
+
 export default async function Home() {
-  const [site, projects, services] = await Promise.all([
-    getSite(),
-    getProjects(),
-    getServices(),
-  ]);
+  const [site, services, posts] = await Promise.all([getSite(), getServices(), getPosts()]);
+  const chat = chatConfigured();
   return (
-    <main id="main" className="digital-home" style={{ "--intro-image": site.heroPoster?.url ? `url(${JSON.stringify(site.heroPoster.url)})` : "none" } as CSSProperties}>
-      <Entrance site={site} />
-      <ScrollSpark />
-      <section className="intro wrap" data-sc-act="flow">
-        <div className="intro-aside">
-          <span className="section-label">The Paertner perspective</span>
-          <img src="/identity/mark.svg" alt="" width="100" height="64" />
-        </div>
-        <div>
-          <h2 data-sc-cue="0.1 0.99 0.16 0" data-sc-kinetic="lines">{site.introTitle}</h2>
-          <p className="large-body">{site.introBody}</p>
-        </div>
-      </section>
-      {services.find(s => s.slug === "seo") && <Discovery service={services.find(s => s.slug === "seo")!} />}
-      <Campaigns services={services} />
-      <Capabilities services={services} />
-      <section className="work-section wrap" data-sc-act="flow">
-        <div className="work-heading">
-          <div>
-            <span className="section-label">Selected work</span>
-            <h2>{site.workTitle}</h2>
+    <main id="main">
+      <section className="hero" aria-labelledby="hero-title">
+        <Photo picture={picture(site.heroPoster, stock.hero)} sizes="100vw" priority className="hero-photo" />
+        <div className="hero-scrim" aria-hidden />
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="hero-eyebrow">{site.tagline}</p>
+            <h1 id="hero-title">
+              <Marked text={site.heroTitle} />
+            </h1>
+            <p className="hero-lede">{site.heroDescription}</p>
+            <div className="btn-row" data-quote-cta>
+              <Button href="/quote">
+                Get a quote <ArrowIcon />
+              </Button>
+              <Button href={"mailto:" + site.email} tone="outline">
+                <EnvelopeSimple size={20} aria-hidden /> Email {site.email}
+              </Button>
+            </div>
+            <ul className="chips" aria-label="Good to know">
+              {FACTS.map((fact) => (
+                <li key={fact}>
+                  <CheckCircle size={18} weight="fill" aria-hidden /> {fact}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p>{site.workDescription}</p>
+          <div className="hero-card card" id="request" data-quote-cta>
+            <h2>Request a free quote</h2>
+            <p>Tell us what you need. Our team replies by email.</p>
+            <ContactForm services={services.map((s) => s.title)} compact submitLabel="Request a quote" />
+            <a className="hero-card-alt" href="/quote">
+              Or choose a package and book a call <ArrowIcon />
+            </a>
+          </div>
         </div>
-        <div className="home-projects">
-          {projects
-            .filter((p) => p.featured)
-            .slice(0, 3)
-            .map((p, i) => (
-              <ProjectTile key={p.id} project={p} index={i} />
-            ))}
-        </div>
-        <LinkArrow href="/work">View all work</LinkArrow>
       </section>
-      <section className="method wrap" data-sc-act="flow">
-        <div>
-          <span className="section-label">How we get there</span>
-          <h2>{site.methodTitle}</h2>
-          <LinkArrow href="/studio">Inside Paertner</LinkArrow>
+
+      <section className="intro wrap">
+        <div className="intro-photos" data-reveal>
+          {stock.intro.map((photo, i) => (
+            <div key={photo.src} className={"intro-photo intro-photo--" + (i + 1)}>
+              <Photo picture={photo} sizes="(max-width: 900px) 50vw, 26vw" />
+            </div>
+          ))}
         </div>
-        <div className="method-steps" data-sc-in>
-          {site.methodSteps.map((s, i) => (
-            <article key={s.title}>
-              <span>0{i + 1}</span>
-              <div>
+        <div className="intro-copy" data-reveal>
+          <span className="section-label">The Paertner perspective</span>
+          <h2>{site.introTitle}</h2>
+          <p>{site.introBody}</p>
+          <Button href="/services" tone="outline">
+            See our services <ArrowIcon />
+          </Button>
+        </div>
+      </section>
+
+      <section id="services" className="section wrap" aria-labelledby="services-title">
+        <div className="section-head" data-reveal>
+          <span className="section-label">Services</span>
+          <h2 id="services-title">Digital marketing and web services</h2>
+          <p>Choose a single service or bring the whole picture together. Every plan starts with a free call.</p>
+        </div>
+        <div className="service-grid" data-reveal>
+          {services.map((s) => (
+            <a className="service-card card" key={s.slug} href={"/services/" + s.slug}>
+              <span className="service-card-photo">
+                <Photo picture={servicePicture(s)} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+              </span>
+              <span className="service-card-body">
                 <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
+                <span>{s.intro}</span>
+                <span className="service-card-go" aria-hidden>
+                  <ArrowIcon />
+                </span>
+              </span>
+            </a>
+          ))}
+          <a className="service-card service-card--all card" href="/quote">
+            <span className="service-card-body">
+              <h3>Not sure what you need?</h3>
+              <span>See the packages, get an estimate and pick a time to talk.</span>
+              <span className="btn btn--main btn--md">
+                Get a quote <ArrowIcon />
+              </span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section className="section wrap" aria-labelledby="method-title">
+        <div className="section-head" data-reveal>
+          <span className="section-label">How it works</span>
+          <h2 id="method-title">{site.methodTitle}</h2>
+        </div>
+        <ol className="steps" data-reveal>
+          {site.methodSteps.map((step, i) => (
+            <li className="card" key={step.title}>
+              <span className="step-number">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <CtaBand />
+
+      <section className="section wrap" aria-labelledby="why-title">
+        <div className="section-head" data-reveal>
+          <span className="section-label">Why Paertner</span>
+          <h2 id="why-title">A partner, not a vendor</h2>
+          <p>{site.studioBody}</p>
+        </div>
+        <div className="why-grid" data-reveal>
+          {site.principles.map((v) => (
+            <article className="card" key={v.title}>
+              <CheckCircle size={28} weight="fill" aria-hidden />
+              <h3>{v.title}</h3>
+              <p>{v.body}</p>
             </article>
           ))}
         </div>
+        <LinkArrow href="/studio">About the studio</LinkArrow>
       </section>
-      <Closing site={site} sparkMark />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Paertner",
-            url: origin,
-            description: site.heroDescription,
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
+
+      {posts.length > 0 && (
+        <section className="section wrap" aria-labelledby="posts-title">
+          <div className="section-head section-head--row" data-reveal>
+            <div>
+              <span className="section-label">Blog</span>
+              <h2 id="posts-title">Ideas and insights</h2>
+            </div>
+            <LinkArrow href="/blog">All articles</LinkArrow>
+          </div>
+          <div className="post-grid" data-reveal>
+            {posts.slice(0, 3).map((post) => (
+              <a className="post-card card" key={post.id} href={"/blog/" + post.slug}>
+                <span className="post-card-photo">
+                  <Photo picture={postPicture(post)} sizes="(max-width: 760px) 100vw, 33vw" />
+                </span>
+                <span className="post-card-body">
+                  <h3>{post.title}</h3>
+                  <span>{post.excerpt}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={site.faqs} title="Before we begin" />
+      {chat && (
+        <p className="faq-more wrap">
+          Have another question? <OpenChatButton className="link-button">Ask the Paertner assistant</OpenChatButton>
+        </p>
+      )}
+      <CtaSection site={site} title={site.ctaTitle} chat={chat} />
+      <JsonLd nodes={[webPageLd("/", plain(site.heroTitle), DESCRIPTION), ...(site.faqs.length ? [faqLd(site.faqs)] : [])]} />
     </main>
   );
 }

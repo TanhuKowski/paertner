@@ -15,7 +15,6 @@ The current Paertner 2 web assets are included in `public/identity/`, with sourc
 
 ## Editing
 
-The September portfolio expansion is catalogued in `src/lib/portfolio-projects.json`, with source-page references and project credits. Content version 4 imports these projects once without replacing existing project edits. Optimized covers and gallery images are shipped in `public/images/portfolio`; the website uses these when a project has no CMS-uploaded images. CMS uploads take precedence. Keep this directory with the application when deploying. Source PDFs are not distributed. Figma originals could not be accessed through the connector; the UI/UX images in this release are extracted from the supplied Paertner PDF.
 
 Open `/admin`. Manage projects (including drafts and versions), services, image uploads, website content, navigation, contact information, legal copy, redirects, and inquiries. Uploads require alternative text. Draft projects are excluded from public pages and public API reads. There is one administrator. Public account creation is disabled.
 
@@ -41,3 +40,10 @@ Launch requires final legal review, confirmed contact details, real project cont
 - With the local server running, `npm test` checks pages, mobile overflow, accessibility, menus, forms, drafts, admin access, and content persistence.
 
 Motion uses the unchanged Scrollcraft runtime for the supplied entrance video, semantic copy cues, a search-to-destination reveal, the campaign rail, and flow entrances. Native page navigation avoids accumulating runtime instances. Reduced motion skips the video fetch and pin distance. Phones use a smaller film, a separate composition, and stacked campaign content. Source footage is kept privately in .local/video-source; optimized public files live in public/video.
+
+
+## Design, SEO and assistant (2026-12-11)
+
+The site shows services only: the work pages are gone and `/work` redirects to `/services`. Photos are licensed stock images in `public/images/stock` (sources in `CREDITS.md` there); a photo uploaded in the CMS still takes precedence. Search and AI crawlers are served by `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt`, and each page carries JSON-LD from `src/lib/seo.ts`. Search titles, headings and FAQs per service live in `src/lib/service-seo.ts`.
+
+The chat assistant (`src/components/chat`, `/api/chat`) appears only when `AI_BASE_URL`, `AI_API_KEY` and `AI_MODEL` are set (any OpenAI-compatible endpoint; the dashboard uses the same three). It answers from the services, the published packages and the FAQs, and its details form sends an inquiry like the contact form does.

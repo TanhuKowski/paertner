@@ -1,53 +1,57 @@
-import { getServices, getSite, getPage, asset } from "@/lib/cms";
-import { meta } from "@/lib/seo";
-import { Breadcrumb, SceneImage, LinkArrow, Closing } from "@/components/ui";
-export const generateMetadata = () =>
-  meta(
-    "Services",
-    "Business analysis, digital marketing, websites, web apps, SEO, social media, paid advertising, and brand content from Paertner.",
-    "/services",
-  );
+import ArrowIcon from "@/components/ArrowIcon";
+import JsonLd from "@/components/JsonLd";
+import { Button, CtaBand, CtaSection, LinkArrow, PageHeader, Photo } from "@/components/ui";
+import { getServices, getSite, getPage } from "@/lib/cms";
+import { abs, breadcrumbLd, meta, webPageLd } from "@/lib/seo";
+import { seoFor } from "@/lib/service-seo";
+import { servicePicture } from "@/lib/stock";
+
+const DESCRIPTION = "Digital marketing, SEO, social media, paid advertising, brand content, websites, web apps and business analysis from Paertner. See what each service includes.";
+export const generateMetadata = () => meta("Digital marketing and web services", DESCRIPTION, "/services");
+
 export default async function Services() {
   const [services, site, page] = await Promise.all([getServices(), getSite(), getPage("services")]);
   return (
     <main id="main">
-      <section className="page-hero wrap">
-        <Breadcrumb items={[{ label: "Services" }]} />
-        <h1>{page?.title || "One partner. More possibility."}</h1>
-        <div className="page-intro">
-          <p>{page?.intro}</p>
-          <LinkArrow href="/book">Find your starting point</LinkArrow>
-        </div>
-      </section>
+      <PageHeader crumbs={[{ label: "Services" }]} label="Services" title="Digital marketing and web services" intro={page?.intro || DESCRIPTION}>
+        <Button href="/quote">
+          Get a quote <ArrowIcon />
+        </Button>
+        <Button href="/book" tone="outline">
+          Ask a question
+        </Button>
+      </PageHeader>
       <section className="service-index wrap" aria-label="Our services">
-        {services.map((s) => (
-          <article className="service-feature" key={s.id}>
-            <div className="service-feature-copy">
-              <span className="section-label">
-                {s.number} / {s.title}
-              </span>
-              <h2>{s.short}</h2>
-              <p>{s.intro}</p>
-              <ul className="service-preview-deliverables">{s.deliverables.slice(0, 3).map(d => <li key={d.label}>{d.label}</li>)}</ul>
-              <LinkArrow href={"/services/" + s.slug}>
-                Explore {s.title.toLowerCase()}
-              </LinkArrow>
-            </div>
-            <a
-              href={"/services/" + s.slug}
-              className="service-feature-media"
-              aria-label={s.title}
-            >
-              <SceneImage
-                src={asset(s)}
-                alt={s.image?.alt || ""}
-                sizes="(max-width: 640px) 100vw, 55vw"
-              />
+        {services.map((s, i) => (
+          <article className={"service-feature card" + (i % 2 ? " service-feature--flip" : "")} key={s.id} data-reveal>
+            <a href={"/services/" + s.slug} className="service-feature-media" tabIndex={-1} aria-hidden>
+              <Photo picture={servicePicture(s)} sizes="(max-width: 900px) 100vw, 45vw" priority={i === 0} />
             </a>
+            <div className="service-feature-copy">
+              <span className="section-label">{s.short}</span>
+              <h2>
+                <a href={"/services/" + s.slug}>{seoFor(s).heading}</a>
+              </h2>
+              <p>{s.intro}</p>
+              <ul className="check-list">
+                {s.deliverables.map((d) => (
+                  <li key={d.label}>{d.label}</li>
+                ))}
+              </ul>
+              <LinkArrow href={"/services/" + s.slug}>More about {s.title.toLowerCase() === "seo" ? "SEO" : s.title.toLowerCase()}</LinkArrow>
+            </div>
           </article>
         ))}
       </section>
-      <Closing site={site} />
+      <CtaBand title="One service or the whole plan" body="Pick a package, see the estimate and book a free 30 minute call." />
+      <CtaSection site={site} />
+      <JsonLd
+        nodes={[
+          webPageLd("/services", "Digital marketing and web services", DESCRIPTION, "CollectionPage"),
+          breadcrumbLd([{ label: "Services", href: "/services" }]),
+          { "@type": "ItemList", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: seoFor(s).heading, url: abs("/services/" + s.slug) })) },
+        ]}
+      />
     </main>
   );
 }

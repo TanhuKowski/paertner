@@ -10,9 +10,8 @@
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "setup": "node scripts/setup.mjs",
-    "test": "node scripts/verify.mjs",
-    "images:optimize": "node scripts/optimize-images.mjs",
-    "images:import": "node scripts/import-site-media.mjs"
+    "test": "tsc --noEmit",
+    "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",

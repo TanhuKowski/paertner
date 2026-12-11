@@ -2,7 +2,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CaretDown, Plus, X } from "@phosphor-icons/react";
+import { CaretDown, List, X } from "@phosphor-icons/react";
 export function Arrow({ size = 20 }: { size?: number }) {
   return <ArrowIcon size={size} />;
 }
@@ -52,23 +52,13 @@ export default function Header({
     }
   };
   useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      const glass = pathname === "/" && !reduced.matches
-        ? document.documentElement.hasAttribute("data-spark-launched")
-        : window.scrollY > 8;
-      header.current?.toggleAttribute("data-scrolled", glass);
-    };
+    const update = () => header.current?.toggleAttribute("data-scrolled", window.scrollY > 8);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("pageshow", update);
-    window.addEventListener("paertner:spark-launch", update);
-    reduced.addEventListener("change", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("pageshow", update);
-      window.removeEventListener("paertner:spark-launch", update);
-      reduced.removeEventListener("change", update);
     };
   }, [pathname]);
   useEffect(() => {
@@ -93,13 +83,14 @@ export default function Header({
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header ref={header} className={"header" + (pathname === "/" ? " header--cinema" : "")}>
+      <header ref={header} className="header">
         <a href="/" aria-label="Paertner home" className="brand">
           <img
             src="/identity/wordmark-light.svg"
             alt="Paertner"
             width="172"
             height="40"
+            fetchPriority="high"
           />
         </a>
         <nav aria-label="Main navigation" className="desktop-nav">
@@ -121,7 +112,7 @@ export default function Header({
             </a>
           ))}
         </nav>
-        <a href="/quote" className="header-cta">
+        <a href="/quote" className="btn btn--main btn--md header-cta">
           Get a quote <Arrow size={18} />
         </a>
         <button
@@ -133,7 +124,7 @@ export default function Header({
             document.body.style.overflow = "hidden";
           }}
         >
-          <Plus size={25} />
+          <List size={26} />
         </button>
       </header>
       <dialog
@@ -173,12 +164,10 @@ export default function Header({
               <Arrow size={34} />
             </a>
           ))}
-          <a href="/quote">
-            <span>04</span>Get a quote
-            <Arrow size={34} />
-          </a>
         </nav>
-        <p>Marketing meets making.</p>
+        <a href="/quote" className="btn btn--main btn--lg menu-cta">
+          Get a quote <Arrow size={20} />
+        </a>
       </dialog>
     </>
   );
