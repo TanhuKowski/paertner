@@ -119,8 +119,8 @@ export default async function Home() {
         </div>
         <ol className="steps" data-reveal="stagger">
           {site.methodSteps.map((step, i) => (
-            <li className="card" key={step.title}>
-              <span className="step-number">{i + 1}</span>
+            <li key={step.title}>
+              <span className="step-number">{String(i + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </li>
@@ -139,9 +139,11 @@ export default async function Home() {
           <Orbit services={services.map((s) => s.slug)} />
         </div>
         <div className="why-grid" data-reveal="stagger">
-          {site.principles.map((v) => (
-            <article className="card" key={v.title}>
-              <CheckCircle size={28} weight="fill" aria-hidden />
+          {site.principles.map((v, i) => (
+            <article key={v.title}>
+              <span className="why-num" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3>{v.title}</h3>
               <p>{v.body}</p>
             </article>

@@ -85,8 +85,8 @@ export default async function Service({ params }: Props) {
           </div>
           <ol className="steps" data-reveal="stagger">
             {guide.steps.map((step, index) => (
-              <li className="card" key={step.title}>
-                <span className="step-number">{index + 1}</span>
+              <li key={step.title}>
+                <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </li>
@@ -107,7 +107,7 @@ export default async function Service({ params }: Props) {
           {services
             .filter((t) => t.slug !== s.slug)
             .map((t) => (
-              <a className="row-link card" href={"/services/" + t.slug} key={t.id}>
+              <a className="row-link" href={"/services/" + t.slug} key={t.id}>
                 <i className="service-icon" aria-hidden>
                   <ServiceIcon service={t.slug} size={20} />
                 </i>

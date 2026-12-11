@@ -179,7 +179,7 @@ export function FaqList({ faqs, title = "Questions, answered", id = "faq" }: { f
       </div>
       <div className="faq-list" data-reveal>
         {faqs.map((q, i) => (
-          <details key={i} className="card">
+          <details key={i}>
             <summary>
               <h3>{q.question}</h3>
             </summary>
