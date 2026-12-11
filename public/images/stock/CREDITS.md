@@ -15,8 +15,8 @@ to WebP with sharp. No generated images are used on the site.
 | service-business-analysis.webp | https://unsplash.com/photos/MDu-53qRVr4 |
 | service-digital-marketing.webp | https://unsplash.com/photos/xNMveo-61Us |
 | service-websites-web-apps.webp | https://unsplash.com/photos/iEiUITs149M |
-| service-seo.webp | https://unsplash.com/photos/4fiIDwaWlzQ |
-| service-social-media.webp | https://unsplash.com/photos/aqwHzP5qaJU |
+| service-seo-2.webp | https://unsplash.com/photos/4fiIDwaWlzQ |
+| service-social-media-2.webp | https://unsplash.com/photos/aqwHzP5qaJU |
 | service-paid-media.webp | https://unsplash.com/photos/tR0jvlsmCuQ |
 | service-brand-content.webp | https://unsplash.com/photos/KieCLNzKoBo |
 | post-connected-plan.webp | https://unsplash.com/photos/Ax8IA8GAjVg |

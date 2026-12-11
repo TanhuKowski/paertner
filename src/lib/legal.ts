@@ -1,6 +1,4 @@
-export const privacyPolicy = `Effective date: September 17, 2026
-
-## Who this notice covers
+export const privacyPolicy = `## Who this notice covers
 
 Paertner LLC, registered in Arlington, Virginia, United States ("Paertner", "we", "us", or "our"), operates paertner.com and is responsible for the personal information described in this notice. You can contact us at hello@paertner.com. This Privacy Notice covers our website and business inquiries; the handling of information for a client project may also be covered by a separate agreement.
 
@@ -46,11 +44,9 @@ Our website and services are intended for business audiences and are not directe
 
 ## Changes and contact
 
-We may update this notice when our practices or legal requirements change. The effective date above identifies the current version. We will provide additional notice or obtain consent when required for a material change. For questions or requests about personal information, contact hello@paertner.com.`;
+We may update this notice when our practices or legal requirements change. We will provide additional notice or obtain consent when required for a material change. For questions or requests about personal information, contact hello@paertner.com.`;
 
-export const websiteTerms = `Effective date: September 17, 2026
-
-## About these terms
+export const websiteTerms = `## About these terms
 
 These Terms of Use govern your use of paertner.com, the website of Paertner LLC, registered in Arlington, Virginia, United States ("Paertner", "we", "us", or "our"). By using the website, you agree to these terms to the extent permitted by applicable law. If you do not agree, please stop using the website. You can contact us about these terms at hello@paertner.com.
 
@@ -102,6 +98,14 @@ These terms and disputes relating to use of the website are governed by the laws
 
 ## Changes and questions
 
-We may revise these terms as the website or our business changes. The effective date above identifies the current version. Revisions apply to website use from their effective date and do not retroactively change a signed client agreement. We will provide any additional notice required by law.
+We may revise these terms as the website or our business changes. Revisions apply to website use from the day they are published and do not retroactively change a signed client agreement. We will provide any additional notice required by law.
 
 If you have a question or concern about the website, these terms, or permission to use content, contact hello@paertner.com. We encourage you to contact us so we can try to resolve the issue. This does not prevent you from exercising legal rights or seeking remedies available under applicable law.`;
+
+/** The legal pages carry no effective date. Text saved before 2026-12-11 may still start with one, so it is left out here. */
+export function withoutEffectiveDate(text: string) {
+  return text
+    .replace(/^\s*Effective date:[^\n]*\n+/i, "")
+    .replace(/ ?The effective date above identifies the current version\./i, "")
+    .replace(/from their effective date/i, "from the day they are published");
+}

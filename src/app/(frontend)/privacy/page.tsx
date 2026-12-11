@@ -1,3 +1,4 @@
+import { withoutEffectiveDate } from "@/lib/legal";
 import { getSite } from "@/lib/cms";
 import { meta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui";
@@ -11,7 +12,7 @@ export default async function Privacy() {
     <main id="main">
       <PageHeader crumbs={[{ label: "Privacy policy" }]} title="Privacy policy" />
       <article className="legal wrap">
-        <ArticleBody body={s.privacy} />
+        <ArticleBody body={withoutEffectiveDate(s.privacy)} />
         <div className="blog-body">
           <h2>Website assistant</h2>
           <p>
