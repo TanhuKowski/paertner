@@ -104,7 +104,8 @@ export async function POST(req: Request) {
       method: "POST",
       cache: "no-store",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", Accept: "text/event-stream" },
-      body: JSON.stringify({ model, stream: true, max_tokens: 500, temperature: 0.3, messages: [{ role: "system", content: system }, ...messages] }),
+      // Workers AI models that think first would spend the whole answer on hidden reasoning, so thinking is switched off there.
+      body: JSON.stringify({ model, stream: true, max_tokens: 1200, temperature: 0.3, ...(model.startsWith("@cf/") ? { chat_template_kwargs: { enable_thinking: false } } : {}), messages: [{ role: "system", content: system }, ...messages] }),
       signal: upstream.signal,
     });
     if (!res.ok || !res.body) {
