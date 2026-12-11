@@ -46,7 +46,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Header nav={mainNav(site.nav)} services={serviceLinks} />
         <noscript>
           <nav className="nojs-nav wrap" aria-label="Site navigation">
-            {site.nav.map((n) => (
+            {mainNav(site.nav).map((n) => (
               <a href={n.href} key={n.href}>
                 {n.label}
               </a>
