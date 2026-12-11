@@ -1,10 +1,39 @@
 import type { MetadataRoute } from "next";
-import { getProjects, getServices, getPosts, getPage } from "@/lib/cms";
+import { getServices, getPosts, getPage, getSite } from "@/lib/cms";
 import { origin } from "@/lib/seo";
+
 export const dynamic = "force-dynamic";
+
+const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/quote", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/studio", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/book", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
+];
+
+type Dated = { updatedAt?: string | null; noIndex?: boolean | null; canonicalURL?: string | null };
+const listed = (doc: Dated | undefined) => !doc?.noIndex && !doc?.canonicalURL;
+const date = (doc: Dated | undefined, fallback: Date) => (doc?.updatedAt ? new Date(doc.updatedAt) : fallback);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
- const routes = ["", "/work", "/services", "/studio", "/book", "/quote", "/privacy", "/terms", "/blog"];
- const [projects, services, posts, pages] = await Promise.all([getProjects(), getServices(), getPosts(), Promise.all(routes.map(route => getPage(route.slice(1) || "home")))]);
- const paths = [...routes.filter((_,i) => !pages[i]?.noIndex && !pages[i]?.canonicalURL), ...projects.filter(p=>!p.noIndex && !p.canonicalURL).map(p=>"/work/"+p.slug), ...services.filter(s=>!s.noIndex && !s.canonicalURL).map(s=>"/services/"+s.slug), ...posts.filter(p=>!p.noIndex && !p.canonicalURL).map(p=>"/blog/"+p.slug)];
- return paths.map(path=>({ url: origin+path, changeFrequency: "monthly", priority: path===""?1:0.7 }));
+  const [site, services, posts, pages] = await Promise.all([getSite(), getServices(), getPosts(), Promise.all(ROUTES.map((r) => getPage(r.path.slice(1) || "home")))]);
+  if (!site.allowIndexing) return [];
+  const siteDate = date(site as Dated, new Date());
+  const newest = (docs: Dated[]) => docs.reduce((latest, d) => (date(d, siteDate) > latest ? date(d, siteDate) : latest), siteDate);
+  return [
+    ...ROUTES.map((r, i) => ({ r, page: pages[i] as Dated | undefined }))
+      .filter(({ page }) => listed(page))
+      .map(({ r, page }) => ({
+        url: origin + (r.path || "/"),
+        lastModified: r.path === "/blog" ? newest(posts as Dated[]) : r.path === "/services" || r.path === "" ? newest(services as Dated[]) : date(page, siteDate),
+        changeFrequency: r.changeFrequency,
+        priority: r.priority,
+      })),
+    ...services.filter((s) => listed(s as Dated)).map((s) => ({ url: `${origin}/services/${s.slug}`, lastModified: date(s as Dated, siteDate), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...posts.filter((p) => listed(p as Dated)).map((p) => ({ url: `${origin}/blog/${p.slug}`, lastModified: date(p as Dated, siteDate), changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
 }

@@ -1,17 +1,15 @@
 import { getSite } from "@/lib/cms";
 import { meta } from "@/lib/seo";
-import { Breadcrumb } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
 import ArticleBody from "@/components/ArticleBody";
-export const generateMetadata = () =>
-  meta("Terms", "Terms for the Paertner website.", "/terms");
+
+export const generateMetadata = () => meta("Terms of use", "The terms for using paertner.com, the website of Paertner LLC.", "/terms");
+
 export default async function Terms() {
   const s = await getSite();
   return (
     <main id="main">
-      <section className="page-hero wrap">
-        <Breadcrumb items={[{ label: "Terms" }]} />
-        <h1>Terms.</h1>
-      </section>
+      <PageHeader crumbs={[{ label: "Terms of use" }]} title="Terms of use" />
       <article className="legal wrap">
         <ArticleBody body={s.terms} />
       </article>

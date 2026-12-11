@@ -142,171 +142,12 @@ export const serviceSeeds = [
       "A clear story and a practical creative foundation your business can keep building on.",
   },
 ];
-export const projectSeeds = [
-  {
-    title: "Nova",
-    slug: "nova-refrigeration-appliance",
-    descriptor: "Urgent appliance repair, made easy to act on.",
-    sector: "Home services",
-    services: ["Web design", "Development", "Local SEO"],
-    art: "portal",
-    tone: "dark",
-    year: "2026",
-    order: -1,
-    concept: false,
-    liveURL: "https://novarefrigerationappliance.com/",
-    challenge:
-      "Turn a broad appliance-repair offer into a fast, credible path from an urgent household problem to a booked service visit across the Austin metro.",
-    idea: "Design around the moment someone needs help. Clear service choices, visible trust signals, and persistent call, text, and request options keep the next step close on every page.",
-    execution:
-      "A responsive multi-page website with focused appliance and refrigeration service pages, Austin-area location pages, active offers, FAQs, testimonials, brand coverage, and direct conversion paths for phone, text, and online requests.",
-    result:
-      "A production website with a practical information architecture that connects service intent to a clear action while giving Nova room to expand its services and local search presence.",
-    details: [
-      {
-        eyebrow: "Conversion system",
-        title: "A fast path from fault to technician.",
-        body: "When an appliance fails, visitors rarely want to browse. Call, text, and request-service actions stay visible across the experience, shortening the route from an urgent problem to a real conversation.",
-      },
-      {
-        eyebrow: "Service architecture",
-        title: "Every repair need has a focused destination.",
-        body: "Dedicated pages cover refrigerators, ice makers, freezers, washers, dryers, dishwashers, ovens, cooktops, and microwaves, with deeper content for sealed systems and built-in refrigeration.",
-      },
-      {
-        eyebrow: "Local discovery",
-        title: "Built around the Austin service area.",
-        body: "A reusable location-page system gives Austin and eleven surrounding communities relevant service information while creating a practical foundation for local search discovery.",
-      },
-      {
-        eyebrow: "Trust and reassurance",
-        title: "Proof arrives before the booking decision.",
-        body: "Same-day availability, parts guarantees, insured and EPA-certified technicians, a clear three-step process, brand experience, and customer feedback answer the questions homeowners ask before they call.",
-      },
-      {
-        eyebrow: "Content system",
-        title: "Structured to keep growing.",
-        body: "Reusable service cards, offers, FAQs, brand lists, and location modules keep the experience consistent as Nova adds new repair categories, service areas, and useful customer information.",
-      },
-    ],
-  },
-  {
-    title: "Aeral",
-    slug: "aeral",
-    descriptor: "A clearer perspective on modern living.",
-    sector: "Architecture",
-    services: ["Web design", "Development", "Art direction"],
-    art: "portal",
-    tone: "stone",
-    year: "2026",
-    challenge:
-      "Make a considered architectural practice feel as distinctive online as the spaces it designs.",
-    idea: "Let space tell the story. A restrained editorial system gives each project room, with a clear path from inspiration to inquiry.",
-    execution:
-      "A project-led website concept with precise typography, atmospheric imagery, and a content model built around places, people, and process.",
-    result:
-      "A complete design direction for an architecture portfolio. This is an independent concept, not a commissioned client project.",
-  },
-  {
-    title: "Goodkind",
-    slug: "goodkind",
-    descriptor: "A daily ritual with a different outlook.",
-    sector: "Wellness",
-    services: ["Brand strategy", "Social media", "Campaigns"],
-    art: "attention",
-    tone: "lime",
-    year: "2026",
-    challenge:
-      "Create a recognizable voice in a category crowded with interchangeable wellness promises.",
-    idea: "Bring the brand back to everyday life. A direct voice and a disciplined color system make the content feel useful and familiar.",
-    execution:
-      "An integrated concept spanning brand messaging, social content, and a campaign landing experience.",
-    result:
-      "A sample creative system demonstrating how brand and marketing can work together. No sales or campaign results are claimed.",
-  },
-  {
-    title: "Forme",
-    slug: "forme",
-    descriptor: "An object. A point of view.",
-    sector: "Objects & interiors",
-    services: ["E-commerce design", "Art direction"],
-    art: "creation",
-    tone: "blue",
-    year: "2026",
-    challenge:
-      "Communicate the material character of a design collection through a digital storefront.",
-    idea: "Treat the store as an exhibition. Close observation, clear specifications, and simple browsing give objects their own presence.",
-    execution:
-      "A commerce direction pairing editorial storytelling with practical product discovery and accessible navigation.",
-    result:
-      "An independent commerce concept exploring an elevated shopping experience. It is not a live store.",
-  },
-  {
-    title: "Northline",
-    slug: "northline",
-    descriptor: "A more direct route to what is next.",
-    sector: "Professional services",
-    services: ["Strategy", "SEO", "Website"],
-    art: "portal",
-    tone: "dark",
-    year: "2026",
-    challenge:
-      "Make a complex consulting offer easier for the right people to find and understand.",
-    idea: "Organize the experience around the decisions clients need to make, with focused service pages and a clear inquiry path.",
-    execution:
-      "A search-led information architecture, messaging framework, and responsive website direction.",
-    result:
-      "A concept showing the relationship between search intent and clear communication. Search rankings are not represented as measured results.",
-  },
-  {
-    title: "Offhours",
-    slug: "offhours",
-    descriptor: "Make room for a little more life.",
-    sector: "Hospitality",
-    services: ["Campaign strategy", "Paid media", "Landing pages"],
-    art: "attention",
-    tone: "pink",
-    year: "2026",
-    challenge:
-      "Connect an atmospheric hospitality brand with a direct and useful booking journey.",
-    idea: "Let anticipation lead, then remove friction. Campaign imagery creates desire while the destination makes the next step clear.",
-    execution:
-      "A connected paid campaign and landing page concept, with message continuity from first impression to inquiry.",
-    result:
-      "An illustrative campaign system. No bookings, revenue, or client relationship are claimed.",
-  },
-  {
-    title: "Common ground",
-    slug: "common-ground",
-    descriptor: "A place for better connections.",
-    sector: "Community & technology",
-    services: ["Product strategy", "Web application", "UX design"],
-    art: "creation",
-    tone: "sage",
-    year: "2026",
-    challenge:
-      "Turn a community idea into a useful product with a comprehensible first experience.",
-    idea: "Start with the smallest meaningful exchange. Structure onboarding and discovery around what people are looking for.",
-    execution:
-      "A web application concept covering information architecture, interaction principles, and a modular design system.",
-    result:
-      "An independent product design exploration. Product adoption and customer testimonials are not fabricated.",
-  },
-].map((p, i) => ({
-  ...p,
-  order: "order" in p ? p.order : i,
-  featured: "concept" in p && p.concept === false,
-  concept: "concept" in p ? p.concept : true,
-  services: p.services.map((label) => ({ label })),
-  _status: "concept" in p && p.concept === false ? "published" as const : "draft" as const,
-}));
+/** The home headline; the words between asterisks are highlighted. */
+export const HERO_TITLE = "Digital marketing and websites for *your next move*";
+export const HERO_DESCRIPTION = "SEO, social media, paid ads, content and web development from one team. Tell us what you need and we will plan the next step with you.";
+/** The first version's hero copy, replaced once by the lines above when an editor has not changed it. */
+export const OLD_HERO = { title: "Open what’s next.", description: "Digital marketing and remarkable websites. Connected by a better way of thinking." };
 export const pageSeeds = [
-  {
-    slug: "work",
-    title: "Ideas made into worlds.",
-    intro:
-      "Selected work across websites, product interfaces, brand campaigns, and search.",
-  },
   {
     slug: "services",
     title: "One partner. More possibility.",
@@ -321,7 +162,7 @@ export const pageSeeds = [
   },
 ];
 export const siteSeed = {
-  contentVersion: 4,
+  contentVersion: 6,
   methodTitle: "Close collaboration. Open possibilities.",
   methodSteps: [
     {
@@ -357,9 +198,8 @@ export const siteSeed = {
   ],
   name: "Paertner",
   tagline: "Marketing meets making.",
-  heroTitle: "Open what’s next.",
-  heroDescription:
-    "Digital marketing and remarkable websites. Connected by a better way of thinking.",
+  heroTitle: HERO_TITLE,
+  heroDescription: HERO_DESCRIPTION,
   introTitle: "A strong idea deserves a world around it.",
   introBody:
     "The story, the strategy, the website, the campaign. When they work together, your business moves forward. We are Paertner, a creative digital agency connecting marketing and making.",
@@ -377,11 +217,11 @@ export const siteSeed = {
     "Bring a challenge, a half-formed idea, or a bigger ambition. We will find a useful place to start.",
   email: "hello@paertner.com",
   bookingURL: "",
-  allowIndexing: false,
+  allowIndexing: true,
   nav: [
-    { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
     { label: "Studio", href: "/studio" },
+    { label: "Blog", href: "/blog" },
   ],
   faqs: [
     {
@@ -417,21 +257,11 @@ export type Service = (typeof serviceSeeds)[number] & {
   canonicalURL?: string;
   noIndex?: boolean;
 };
-export type Project = (typeof projectSeeds)[number] & {
-  id: number;
-  image?: Media | null;
-  details?: { eyebrow?: string | null; title: string; body: string }[] | null;
-  screens?: { image: Media; caption?: string | null }[] | null;
-  seoTitle?: string;
-  seoDescription?: string;
-  seoImage?: Media | null;
-  canonicalURL?: string;
-  noIndex?: boolean;
-};
-export type Site = typeof siteSeed & { id: number; heroPoster?: Media | null; studioImage?: Media | null; socialImage?: Media | null };
+export type Site = typeof siteSeed & { id: number; updatedAt?: string; heroPoster?: Media | null; studioImage?: Media | null; socialImage?: Media | null };
 export type Media = {
   id: number;
   url?: string;
+  filename?: string;
   alt?: string;
   width?: number;
   height?: number;

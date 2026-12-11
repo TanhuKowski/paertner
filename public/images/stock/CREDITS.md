@@ -1,0 +1,28 @@
+# Stock photography
+
+Every photo in this folder comes from Unsplash and is used under the Unsplash License (free for commercial use, no
+attribution required). Sources are listed so each picture can be traced or replaced. Downloaded 2026-12-11, converted
+to WebP with sharp. No generated images are used on the site.
+
+| File | Source |
+| --- | --- |
+| hero.webp | https://unsplash.com/photos/XZkk5xT8Xrk |
+| intro-team.webp | https://unsplash.com/photos/QckxruozjRg |
+| intro-studio.webp | https://unsplash.com/photos/-AUK3gKpV6U |
+| intro-meeting.webp | https://unsplash.com/photos/05gac-Qn0k4 |
+| studio.webp | https://unsplash.com/photos/1vsqeq3EAMg |
+| cta.webp | https://unsplash.com/photos/JBwcenOuRCg |
+| book.webp | https://unsplash.com/photos/lbO1iCnbTW0 |
+| service-business-analysis.webp | https://unsplash.com/photos/MDu-53qRVr4 |
+| service-digital-marketing.webp | https://unsplash.com/photos/xNMveo-61Us |
+| service-websites-web-apps.webp | https://unsplash.com/photos/VUQnH1fo_Wk |
+| service-seo.webp | https://unsplash.com/photos/JKUTrJ4vK00 |
+| service-social-media.webp | https://unsplash.com/photos/AJRZMx9XV7M |
+| service-paid-media.webp | https://unsplash.com/photos/tR0jvlsmCuQ |
+| service-brand-content.webp | https://unsplash.com/photos/KieCLNzKoBo |
+| post-connected-plan.webp | https://unsplash.com/photos/Ax8IA8GAjVg |
+| post-brand-voice.webp | https://unsplash.com/photos/mfB1B1s4sMc |
+| post-campaign-landing.webp | https://unsplash.com/photos/nRJRBhhOBqA |
+| post-social-rhythm.webp | https://unsplash.com/photos/FoKO4DpXamQ |
+| post-customer-questions.webp | https://unsplash.com/photos/8ugbanJkZDg |
+| post-website-brief.webp | https://unsplash.com/photos/sv8oOQaUb-o |

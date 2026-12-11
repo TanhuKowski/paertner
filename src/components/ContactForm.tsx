@@ -5,21 +5,26 @@ export default function ContactForm({
   services,
   selected = "",
   sent = false,
+  compact = false,
+  submitLabel = "Send request",
 }: {
   services: string[];
   selected?: string;
   sent?: boolean;
+  /** The short version in the home hero: no company field, a shorter message box. */
+  compact?: boolean;
+  submitLabel?: string;
 }) {
   const [status, setStatus] = useState(sent ? "success" : "");
   const [message, setMessage] = useState(
     sent
-      ? "Your inquiry has been saved for review. This is not yet a confirmed appointment."
+      ? "Thank you. Your request is with our team and we will reply by email, usually within one business day."
       : "",
   );
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="contact-form"
+      className={"contact-form" + (compact ? " contact-form--compact" : "")}
       action="/api/inquiry"
       method="post"
       onSubmit={async (e) => {
@@ -41,9 +46,7 @@ export default function ContactForm({
                 "We could not save your inquiry. Please try again.",
             );
           setStatus("success");
-          setMessage(
-            "Your inquiry has been saved for review. This is not yet a confirmed appointment.",
-          );
+          setMessage("Thank you. Your request is with our team and we will reply by email, usually within one business day.");
           form.reset();
         } catch (err) {
           setStatus("error");
@@ -76,22 +79,24 @@ export default function ContactForm({
           />
         </label>
       </div>
+      {!compact && (
+        <label>
+          Company
+          <input
+            name="company"
+            autoComplete="organization"
+            maxLength={150}
+            placeholder="Your company or project"
+          />
+        </label>
+      )}
       <label>
-        Company
-        <input
-          name="company"
-          autoComplete="organization"
-          maxLength={150}
-          placeholder="Your company or project"
-        />
-      </label>
-      <label>
-        What are you thinking about?
+        What do you need?
         <select
           name="service"
           defaultValue={services.includes(selected) ? selected : ""}
         >
-          <option value="">Let’s figure it out together</option>
+          <option value="">Not sure yet</option>
           {services.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -100,14 +105,14 @@ export default function ContactForm({
         </select>
       </label>
       <label>
-        A little about your next move *
+        About your project *
         <textarea
           name="message"
           required
           minLength={20}
           maxLength={5000}
-          rows={4}
-          placeholder="Tell us what you are working toward, what needs to change, or where you would like to start."
+          rows={compact ? 3 : 5}
+          placeholder="What you want to achieve, and where you are today."
         />
       </label>
       <div className="honeypot" aria-hidden>
@@ -124,13 +129,10 @@ export default function ContactForm({
         </span>
       </label>
       <button type="submit" className="form-submit" disabled={busy}>
-        <span>{busy ? "Saving your inquiry…" : "Request a conversation"}</span>
+        <span>{busy ? "Sending..." : submitLabel}</span>
         <span aria-hidden><ArrowIcon /></span>
       </button>
-      <p className="form-note">
-        Your request goes to our private inquiry inbox. We will agree on a time
-        together.
-      </p>
+      <p className="form-note">Free and without obligation. We reply by email.</p>
       {message && (
         <div
           className={"form-status " + status}
