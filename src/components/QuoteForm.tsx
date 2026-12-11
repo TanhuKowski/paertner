@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarCheck, ChatsCircle, Check, Code, Cpu, Lightning, MagnifyingGlass, Plus, Sparkle, Target, VideoCamera, Wrench, X } from "@phosphor-icons/react";
 import Select from "@/components/Select";
 import ArrowIcon from "@/components/ArrowIcon";
-import { estimate, estimateLines, formatUsd, questionsFor, quotePayload, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
+import { clashesWith, COVERS, estimate, estimateLines, formatUsd, ONE_PER_GROUP, questionsFor, quotePayload, togglePackage, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
 
 const STEPS = ["What you need", "About the project", "Pick a time", "Your details"] as const;
 const EASTERN = "America/New_York";
@@ -156,6 +156,8 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
   const [active, setActive] = useState<string>(initialGroup && catalog.groups.some((g) => g.slug === initialGroup) ? initialGroup : (catalog.groups[0]?.slug ?? "custom"));
   const [choice, setChoice] = useState<Choice>({});
   const [custom, setCustom] = useState(false);
+  // What the last choice took out of the plan, said in words under the packages.
+  const [note, setNote] = useState("");
   const [about, setAbout] = useState({ business_name: "", website: "", industry: "", city: "" });
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
@@ -330,7 +332,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                     <button key={g.slug} type="button" role="tab" id={"tab-" + g.slug} aria-selected={active === g.slug} aria-controls={"group-" + g.slug} className={(active === g.slug ? "is-on" : "") + (count > 0 ? " has-choice" : "")} onClick={() => setActive(g.slug)}>
                       <Icon size={24} aria-hidden />
                       <span className="qf-goal-name">{g.name}</span>
-                      <span className="qf-goal-from">{fromPrice(g.packages)}</span>
+                      <span className="qf-goal-from">{count === 0 && groups.some((o) => (COVERS[o.slug] ?? []).includes(g.slug) && o.packages.some((p) => p.slug in choice)) ? "In your monthly plan" : fromPrice(g.packages)}</span>
                       {count > 0 && <span className="qf-goal-count" aria-label={`${count} chosen`}>{count}</span>}
                     </button>
                   );
@@ -347,6 +349,14 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                   <div className="qf-group-head">
                     <h3 id={"group-title-" + g.slug}>{g.name}</h3>
                     {(g.description || g.eyebrow) && <p className="quote-group-desc">{g.description || g.eyebrow}</p>}
+                    {(() => {
+                      const held = groups.filter((o) => clashesWith(g.slug).includes(o.slug) && o.packages.some((p) => p.slug in choice));
+                      const rules = [
+                        ONE_PER_GROUP.has(g.slug) && g.packages.length > 1 ? "Choose one. Picking another replaces it." : "",
+                        held.length ? `Adding one here replaces your ${held.map((o) => o.name).join(" and ")} choice, because they overlap.` : "",
+                      ].filter(Boolean);
+                      return rules.length ? <p className="qf-rule">{rules.join(" ")}</p> : null;
+                    })()}
                   </div>
                   <div className="qf-plans">
                     {g.packages.map((p) => (
@@ -355,14 +365,11 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                         p={p}
                         chosen={p.slug in choice}
                         addons={choice[p.slug]}
-                        onToggle={() =>
-                          setChoice((c) => {
-                            const next = { ...c };
-                            if (p.slug in next) delete next[p.slug];
-                            else next[p.slug] = {};
-                            return next;
-                          })
-                        }
+                        onToggle={() => {
+                          const r = togglePackage(groups, choice, p.slug);
+                          setChoice(r.choice);
+                          setNote(r.note);
+                        }}
                         onAddon={(a, qty) =>
                           setChoice((c) => {
                             const cur = { ...(c[p.slug] ?? {}) };
@@ -376,6 +383,9 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                   </div>
                 </section>
               ))}
+              <p className="qf-note" role="status" aria-live="polite" hidden={!note}>
+                {note}
+              </p>
               {active === "custom" && (
               <section className="quote-group" id="group-custom" role="tabpanel" aria-labelledby="tab-custom">
                 <div className="qf-group-head">

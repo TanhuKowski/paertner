@@ -3875,3 +3875,30 @@ html[data-theme="light"] .qf-items li button:hover {
     font-size: 15px;
   }
 }
+
+/* The rules of choosing: a line under the group heading, and a note when a choice replaced another */
+.qf-rule {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+.qf-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--lime-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.qf-note[hidden] {
+  display: none;
+}
+/* The line above Continue is enough: no second line under the last package. */
+.qf-plan:last-child {
+  border-bottom-color: transparent;
+}
