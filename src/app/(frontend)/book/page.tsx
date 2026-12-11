@@ -48,6 +48,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ s
             </li>
           </ol>
           <LinkArrow href={scheduler || "/quote"}>{scheduler ? "Choose a time for a call" : "Prefer a price first? See packages and get a quote"}</LinkArrow>
+          <FaqList faqs={site.faqs} title="Before we begin" stack />
         </div>
         <div id="contact-form" className="card contact-panel">
           <h2>Send us a message</h2>
@@ -59,7 +60,6 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ s
           <ContactForm services={services.map((s) => s.title)} selected={query.service} sent={query.sent === "1"} submitLabel="Send message" />
         </div>
       </section>
-      <FaqList faqs={site.faqs} title="Before we begin" />
       <JsonLd nodes={[webPageLd("/book", "Contact Paertner", DESCRIPTION, "ContactPage"), breadcrumbLd([{ label: "Contact", href: "/book" }]), ...(site.faqs.length ? [faqLd(site.faqs)] : [])]} />
     </main>
   );

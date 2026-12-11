@@ -220,8 +220,8 @@ export const siteSeed = {
   allowIndexing: true,
   nav: [
     { label: "Services", href: "/services" },
-    { label: "Contact", href: "/book" },
     { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/book" },
   ],
   faqs: [
     {
