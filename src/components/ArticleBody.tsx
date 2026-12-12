@@ -7,12 +7,17 @@ export function articleSections(body: string) {
   return articleBlocks(body).flatMap((block, index) => block.startsWith("## ") ? [{ id: `section-${index}`, label: block.slice(3) }] : []);
 }
 function inline(text: string) {
-  // Only local links are supported; HTML in authored content remains plain text.
-  const pattern = /\[([^\]]+)\]\((\/(?![\/\\])[^\s)\\]+)\)/g;
+  // Local links and https links are supported; HTML in authored content remains plain text.
+  const pattern = /\[([^\]]+)\]\((\/(?![\/\\])[^\s)\\]+|https:\/\/[^\s)\\]+)\)/g;
   const parts: ReactNode[] = []; let end = 0;
   for (const match of text.matchAll(pattern)) {
     parts.push(text.slice(end, match.index));
-    parts.push(<a key={match.index} href={match[2]}>{match[1]}</a>);
+    const external = match[2].startsWith("https://");
+    parts.push(
+      <a key={match.index} href={match[2]} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {match[1]}
+      </a>,
+    );
     end = match.index! + match[0].length;
   }
   parts.push(text.slice(end));

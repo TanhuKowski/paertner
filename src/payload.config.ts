@@ -292,7 +292,7 @@ const Posts: CollectionConfig = {
   access: { read: ({ req }) => req.user ? true : { _status: { equals: "published" } }, create: auth, update: auth, delete: auth },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [{ type: "tabs", tabs: [
-    { label: "Article", fields: [text("title", true), { ...text("slug", true), unique: true, validate: (v: any) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v || "") || "Use lowercase words separated by hyphens." }, area("excerpt", true), text("author", true), { name: "publishedAt", type: "date", required: true, defaultValue: () => new Date().toISOString() }, image, { ...area("body", true), admin: { description: "Separate paragraphs with a blank line. Use ## for section headings, - for list items, and [link text](/internal-path) for links to your services or contact form." } }] },
+    { label: "Article", fields: [text("title", true), { ...text("slug", true), unique: true, validate: (v: any) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v || "") || "Use lowercase words separated by hyphens." }, area("excerpt", true), text("author", true), { name: "publishedAt", type: "date", required: true, defaultValue: () => new Date().toISOString() }, image, { ...area("body", true), admin: { description: "Separate paragraphs with a blank line. Use ## for section headings, - for list items, [link text](/internal-path) for links to your services or contact form, and [link text](https://example.com) for links to other websites." } }] },
     { label: "Search preview", fields: seo },
   ] }],
 };

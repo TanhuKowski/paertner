@@ -12,7 +12,7 @@ Please provide only information relevant to your inquiry. Do not send payment ca
 
 When you visit the website, our hosting infrastructure processes information needed to deliver and protect it, such as your IP address, requested pages, browser information, request times, and error or security events. The inquiry form also creates a protected identifier from your email address to limit repeated submissions and reduce abuse. This identifier is not used for advertising.
 
-The website does not currently use advertising pixels or optional visitor analytics. Essential authentication cookies support the administrative area. Fonts, website imagery, and videos are served by our website rather than embedded social-media players. You can manage cookies in your browser settings; blocking essential cookies may prevent administrative sign-in. If we introduce optional tracking, we will update this notice and provide any choices or consent controls required by law before using it.
+The website uses Google Analytics to count visits and see which pages are read. It sets analytics cookies and sends your IP address, browser and device information, and the pages you view to Google. It is not loaded when your browser sends a Global Privacy Control or Do Not Track signal, and you can also block it in your browser's cookie settings. The website does not use advertising pixels. Essential authentication cookies support the administrative area. Fonts, website imagery, and videos are served by our website rather than embedded social-media players.
 
 ## How we use information
 
@@ -108,4 +108,12 @@ export function withoutEffectiveDate(text: string) {
     .replace(/^\s*Effective date:[^\n]*\n+/i, "")
     .replace(/ ?The effective date above identifies the current version\./i, "")
     .replace(/from their effective date/i, "from the day they are published");
+}
+
+const ANALYTICS_NOTICE =
+  "The website uses Google Analytics to count visits and see which pages are read. It sets analytics cookies and sends your IP address, browser and device information, and the pages you view to Google. It is not loaded when your browser sends a Global Privacy Control or Do Not Track signal, and you can also block it in your browser's cookie settings. The website does not use advertising pixels. Essential authentication cookies support the administrative area. Fonts, website imagery, and videos are served by our website rather than embedded social-media players.";
+
+/** Privacy text saved before Google Analytics was added (2026-12-12) still says there are no visitor analytics. */
+export function withAnalyticsNotice(text: string) {
+  return text.replace(/The website does not currently use advertising pixels or optional visitor analytics\.[^\n]*/, ANALYTICS_NOTICE);
 }

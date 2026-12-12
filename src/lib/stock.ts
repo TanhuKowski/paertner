@@ -1,5 +1,5 @@
 /**
- * Stock photography (Unsplash, credits in public/images/stock/CREDITS.md). The pictures that shipped with the first
+ * Stock photography (Unsplash and Wikimedia Commons, credits in public/images/stock/CREDITS.md). The pictures that shipped with the first
  * version of the site were generated; those files are recognized by name and replaced here, so an image an editor
  * uploads later in paertner Dashboard still wins.
  */
@@ -27,6 +27,7 @@ export const stock = {
     "brand-content": p("service-brand-content", "A camera filming an interview for brand content"),
   } as Record<string, Picture>,
   posts: {
+    "how-much-does-digital-marketing-cost-for-a-small-business": p("post-marketing-cost", "A calculator, an open notebook and a laptop on a desk"),
     "bring-your-website-and-marketing-into-one-plan": p("post-connected-plan", "Hands arranging sticky notes into a plan"),
     "a-recognizable-brand-voice-needs-practical-rules": p("post-brand-voice", "A person writing on a laptop by a window"),
     "connect-campaigns-to-useful-landing-pages": p("post-campaign-landing", "A laptop showing a landing page"),
