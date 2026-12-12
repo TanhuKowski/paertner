@@ -3902,3 +3902,25 @@ html[data-theme="light"] .qf-items li button:hover {
 .qf-plan:last-child {
   border-bottom-color: transparent;
 }
+/* A package sold by the hour: the hours chooser sits under the chosen package. */
+.qf-hours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 16px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.qf-hours-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+.qf-hours-label small {
+  font-weight: 400;
+  color: var(--muted);
+}

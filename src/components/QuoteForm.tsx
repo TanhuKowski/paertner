@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarCheck, ChatsCircle, Check, Code, Cpu, Lightning, MagnifyingGlass, Plus, Sparkle, Target, VideoCamera, Wrench, X } from "@phosphor-icons/react";
 import Select from "@/components/Select";
 import ArrowIcon from "@/components/ArrowIcon";
-import { clashesWith, COVERS, estimate, estimateLines, formatUsd, ONE_PER_GROUP, questionsFor, quotePayload, togglePackage, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
+import { clashesWith, COVERS, estimate, hourAddon, HOUR_ADDON, hoursOf, MAX_HOURS, estimateLines, formatUsd, ONE_PER_GROUP, questionsFor, quotePayload, togglePackage, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
 
 const STEPS = ["What you need", "About the project", "Pick a time", "Your details"] as const;
 const EASTERN = "America/New_York";
@@ -38,6 +38,7 @@ const GROUP_ICONS: Record<string, typeof Sparkle> = {
 function fromPrice(packages: QuotePackage[]) {
   const priced = packages.filter((p) => p.priceCents != null).sort((a, b) => a.priceCents! - b.priceCents!);
   const low = priced[0];
+  if (low && hourAddon(low)) return `${formatUsd(low.priceCents!)} / hour`;
   return low ? `from ${formatUsd(low.priceCents!)}${low.billing === "monthly" ? " / mo" : ""}` : "Priced in our call";
 }
 
@@ -46,6 +47,9 @@ function hourOf(iso: string, tz: string) {
 }
 
 function PackageCard({ p, chosen, onToggle, addons, onAddon }: { p: QuotePackage; chosen: boolean; onToggle: () => void; addons: Record<string, number> | undefined; onAddon: (slug: string, qty: number) => void }) {
+  const hour = hourAddon(p);
+  const hours = hoursOf(p, addons);
+  const extras = p.addons.filter((a) => a.slug !== HOUR_ADDON);
   return (
     <div className={"qf-plan" + (chosen ? " is-chosen" : "") + (p.featured ? " is-featured" : "")} id={"package-" + p.slug}>
       <button type="button" className="qf-plan-pick" aria-pressed={chosen} onClick={onToggle}>
@@ -58,7 +62,7 @@ function PackageCard({ p, chosen, onToggle, addons, onAddon }: { p: QuotePackage
           {p.priceNote && <span className="qf-plan-note">{p.priceNote}</span>}
         </span>
         <span className="qf-plan-price">
-          <strong>{p.priceText}</strong>
+          <strong>{hour ? `${formatUsd(p.priceCents ?? 0)} per hour` : p.priceText}</strong>
           {p.compareNote && <small>{p.compareNote}</small>}
           <span className="qf-plan-state">{chosen ? "In your plan" : "Add to plan"}</span>
         </span>
@@ -76,10 +80,29 @@ function PackageCard({ p, chosen, onToggle, addons, onAddon }: { p: QuotePackage
           </dl>
         </details>
       )}
-      {chosen && p.addons.length > 0 && (
+      {chosen && hour && (
+        <div className="qf-hours">
+          <span className="qf-hours-label">
+            How many hours?
+            <small>
+              {hours} {hours === 1 ? "hour" : "hours"} · {formatUsd((p.priceCents ?? 0) + hour.priceCents * (hours - 1))}
+            </small>
+          </span>
+          <span className="quote-qty">
+            <button type="button" aria-label="Fewer hours" onClick={() => onAddon(HOUR_ADDON, hours - 2)} disabled={hours <= 1}>
+              −
+            </button>
+            <span aria-live="polite">{hours}</span>
+            <button type="button" aria-label="More hours" onClick={() => onAddon(HOUR_ADDON, hours)} disabled={hours >= MAX_HOURS}>
+              +
+            </button>
+          </span>
+        </div>
+      )}
+      {chosen && extras.length > 0 && (
         <fieldset className="quote-addons">
           <legend>Add-ons</legend>
-          {p.addons.map((a) => {
+          {extras.map((a) => {
             const qty = addons?.[a.slug] ?? 0;
             return (
               <div key={a.slug} className="quote-addon">
@@ -595,12 +618,14 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
               {chosenPackages.map((p) => (
                 <li key={p.slug}>
                   <span className="qf-item-name">{p.name}</span>
-                  <span className="qf-item-price">{p.priceText}</span>
+                  <span className="qf-item-price">
+                    {hourAddon(p) ? `${hoursOf(p, choice[p.slug])} ${hoursOf(p, choice[p.slug]) === 1 ? "hour" : "hours"} · ${formatUsd((p.priceCents ?? 0) + hourAddon(p)!.priceCents * (hoursOf(p, choice[p.slug]) - 1))}` : p.priceText}
+                  </span>
                   <button type="button" aria-label={`Remove ${p.name}`} title="Remove" onClick={() => setChoice((c) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== p.slug)))}>
                     <X size={16} weight="bold" aria-hidden />
                   </button>
                   {p.addons
-                    .filter((a) => choice[p.slug]?.[a.slug])
+                    .filter((a) => a.slug !== HOUR_ADDON && choice[p.slug]?.[a.slug])
                     .map((a) => (
                       <small key={a.slug}>
                         + {a.name}

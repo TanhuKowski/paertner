@@ -1,5 +1,5 @@
 import "server-only";
-import type { QuoteCatalog } from "@/lib/quote";
+import { formatUsd, hourAddon, type QuoteCatalog } from "@/lib/quote";
 
 /**
  * Calls paertner Dashboard's quote API (docs/13-sales-and-payments.md in the app's repository) with the shared
@@ -53,7 +53,12 @@ export async function getQuoteCatalog(): Promise<QuoteCatalog> {
   const raw = await call<QuoteCatalog>("/api/public/catalog");
   const catalog: QuoteCatalog = {
     ...raw,
-    groups: raw.groups.map((g) => ({ ...g, packages: g.packages.map((p) => ({ ...p, addons: p.addons.filter((a) => !HIDDEN_ADDONS.has(a.slug)) })) })),
+    groups: raw.groups.map((g) => ({ ...g, packages: g.packages.map((p) => ({
+        ...p,
+        // Sold by the hour: say so wherever the price is read (form, assistant, llms.txt).
+        priceText: hourAddon(p) && p.priceCents != null ? `${formatUsd(p.priceCents)} per hour` : p.priceText,
+        addons: p.addons.filter((a) => !HIDDEN_ADDONS.has(a.slug)),
+      })) })),
   };
   cached = { at: Date.now(), catalog };
   return catalog;
