@@ -42,12 +42,19 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 10_000)
   return body as T;
 }
 
+/** Add-ons the website does not offer, though the app still lists them (owner, 2026-12-12). */
+const HIDDEN_ADDONS = new Set(["extra-page"]);
+
 let cached: { at: number; catalog: QuoteCatalog } | null = null;
 
 /** The published packages; kept for a minute so a busy page does not ask the app on every view. */
 export async function getQuoteCatalog(): Promise<QuoteCatalog> {
   if (cached && Date.now() - cached.at < 60_000) return cached.catalog;
-  const catalog = await call<QuoteCatalog>("/api/public/catalog");
+  const raw = await call<QuoteCatalog>("/api/public/catalog");
+  const catalog: QuoteCatalog = {
+    ...raw,
+    groups: raw.groups.map((g) => ({ ...g, packages: g.packages.map((p) => ({ ...p, addons: p.addons.filter((a) => !HIDDEN_ADDONS.has(a.slug)) })) })),
+  };
   cached = { at: Date.now(), catalog };
   return catalog;
 }
