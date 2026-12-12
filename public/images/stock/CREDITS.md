@@ -1,7 +1,7 @@
 # Stock photography
 
 Every photo in this folder comes from Unsplash and is used under the Unsplash License (free for commercial use, no
-attribution required). Sources are listed so each picture can be traced or replaced. Downloaded 2026-12-11, converted
+attribution required), except where a row names another source and licence. Sources are listed so each picture can be traced or replaced. Downloaded 2026-12-11, converted
 to WebP with sharp. No generated images are used on the site.
 
 | File | Source |
@@ -25,3 +25,4 @@ to WebP with sharp. No generated images are used on the site.
 | post-social-rhythm.webp | https://unsplash.com/photos/FoKO4DpXamQ |
 | post-customer-questions.webp | https://unsplash.com/photos/8ugbanJkZDg |
 | post-website-brief.webp | https://unsplash.com/photos/sv8oOQaUb-o |
+| post-marketing-cost.webp | https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg (CC0, public domain; added 2026-12-12) |
