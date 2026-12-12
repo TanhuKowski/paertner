@@ -35,6 +35,19 @@ export type QuotePackage = {
 export type QuoteGroup = { slug: string; name: string; eyebrow: string | null; description: string | null; packages: QuotePackage[] };
 export type QuoteCatalog = { groups: QuoteGroup[]; terms: string; slotMinutes: number; timezone: string };
 
+/**
+ * A package sold by the hour carries this add-on: the package price is the first hour and the add-on is each further
+ * hour at the same price, so the app counts hours x price with no change on its side.
+ */
+export const HOUR_ADDON = "extra-hour";
+export const MAX_HOURS = 12;
+export function hourAddon(p: QuotePackage): QuoteAddon | null {
+  return p.addons.find((a) => a.slug === HOUR_ADDON) ?? null;
+}
+export function hoursOf(p: QuotePackage, addons: Record<string, number> | undefined): number {
+  return hourAddon(p) ? 1 + (addons?.[HOUR_ADDON] ?? 0) : 0;
+}
+
 /** What the visitor chose: package slug to the add-ons (slug to quantity). */
 export type Choice = Record<string, Record<string, number>>;
 

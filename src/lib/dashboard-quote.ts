@@ -1,5 +1,5 @@
 import "server-only";
-import type { QuoteCatalog } from "@/lib/quote";
+import { formatUsd, hourAddon, type QuoteCatalog } from "@/lib/quote";
 
 /**
  * Calls paertner Dashboard's quote API (docs/13-sales-and-payments.md in the app's repository) with the shared
@@ -42,12 +42,24 @@ async function call<T>(path: string, init: RequestInit = {}, timeoutMs = 10_000)
   return body as T;
 }
 
+/** Add-ons the website does not offer, though the app still lists them (owner, 2026-12-12). */
+const HIDDEN_ADDONS = new Set(["extra-page"]);
+
 let cached: { at: number; catalog: QuoteCatalog } | null = null;
 
 /** The published packages; kept for a minute so a busy page does not ask the app on every view. */
 export async function getQuoteCatalog(): Promise<QuoteCatalog> {
   if (cached && Date.now() - cached.at < 60_000) return cached.catalog;
-  const catalog = await call<QuoteCatalog>("/api/public/catalog");
+  const raw = await call<QuoteCatalog>("/api/public/catalog");
+  const catalog: QuoteCatalog = {
+    ...raw,
+    groups: raw.groups.map((g) => ({ ...g, packages: g.packages.map((p) => ({
+        ...p,
+        // Sold by the hour: say so wherever the price is read (form, assistant, llms.txt).
+        priceText: hourAddon(p) && p.priceCents != null ? `${formatUsd(p.priceCents)} per hour` : p.priceText,
+        addons: p.addons.filter((a) => !HIDDEN_ADDONS.has(a.slug)),
+      })) })),
+  };
   cached = { at: Date.now(), catalog };
   return catalog;
 }
