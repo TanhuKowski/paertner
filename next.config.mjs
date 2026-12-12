@@ -1,13 +1,13 @@
 import { withPayload } from "@payloadcms/next/withPayload";
-// Everything the site loads is its own, apart from Cloudflare's visitor counter. Next.js writes small inline scripts
+// Everything the site loads is its own, apart from Cloudflare's visitor counter and Google Analytics. Next.js writes small inline scripts
 // and styles, so those stay allowed; the development server also needs eval for hot reload.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://static.cloudflareinsights.com`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://static.cloudflareinsights.com https://*.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloudflareinsights.com",
+  "connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-src 'self'",
   "frame-ancestors 'self'",
   "base-uri 'self'",

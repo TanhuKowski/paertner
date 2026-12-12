@@ -8,6 +8,7 @@ import Motion from "@/components/Motion";
 import MobileQuoteBar from "@/components/MobileQuoteBar";
 import ChatWidget from "@/components/chat/ChatWidget";
 import JsonLd from "@/components/JsonLd";
+import Analytics from "@/components/Analytics";
 import { getSite, getServices } from "@/lib/cms";
 import { chatConfigured } from "@/lib/chat/config";
 import { organizationLd, origin, websiteLd } from "@/lib/seo";
@@ -58,6 +59,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         {chat && <ChatWidget email={site.email} services={services.map((s) => s.title)} />}
         <Motion />
         <JsonLd nodes={[organizationLd(site, services), websiteLd()]} />
+        <Analytics />
       </body>
     </html>
   );
