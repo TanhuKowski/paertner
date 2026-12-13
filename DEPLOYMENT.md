@@ -104,14 +104,24 @@ interactive SSH shell, forwarding or arbitrary SSH commands. Deployment itself
 executes code from the trusted `main` branch, so write access to that branch is
 production access. Never expose these secrets to pull-request code.
 
+Since 2026-12-14 the image is built by GitHub Actions, not on the server. Building on the server needs about
+2 GB of memory and stalled every site on it on 2026-12-13. The workflow builds `paertner:<SHA>`, streams it with
+`docker save` over the same restricted SSH key, and asks for `deploy-image <SHA>`. Pull requests run the build
+only, without secrets, to prove the image still builds.
+
 The deploy script:
 
 1. Acquires an exclusive lock and fetches the latest `origin/main`.
-2. Builds `paertner:<SHA>` while the old application keeps running.
+2. For `deploy-image <SHA>`: refuses a commit that is not on `main`, skips one that is already included in the
+   running release, and loads the image from standard input. For `deploy` (manual or emergency use, run as
+   `/opt/paertner/deploy.sh` on the server): builds `paertner:<SHA>` there, as before.
 3. Stops the application briefly and snapshots the database and uploads.
 4. Runs committed Payload migrations, then starts the new application.
 5. Checks the home page for a successful HTTP response before recording success.
 6. On migration/startup failure, restores the pre-release data and previous image.
+
+`/opt/paertner/deploy.sh` is a copy of `deploy/deploy.sh`; a change to that file takes effect only after it is
+copied to the server, and it must be installed before a workflow that depends on it is merged.
 
 Build failures leave the existing application running. Migration/startup can
 cause a short service interruption. Concurrent pushes are serialized and each

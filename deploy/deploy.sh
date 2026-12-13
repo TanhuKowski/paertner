@@ -7,15 +7,47 @@ flock -w 1800 9
 
 # This entry point is installed separately from the checkout. SSH's forced
 # command permits the Actions key to trigger only this deployment.
+#
+# Two ways to get the image (the request is what the SSH client asked for):
+#   deploy-image <sha>   The image was built by GitHub Actions and arrives on standard input
+#                        (docker save, gzipped). The server only loads it. This is the normal path:
+#                        building here needs about 2 GB of memory and stalled every site on 2026-12-13.
+#   deploy, or nothing   Build the image here from origin/main. Kept for emergencies and manual runs.
+request=${SSH_ORIGINAL_COMMAND:-${1:-deploy}}
+drain() { [[ $request != deploy-image* ]] || cat > /dev/null; }
+
 git -C repo fetch origin main
-sha=$(git -C repo rev-parse origin/main)
-if [[ -f deployed-sha ]] && [[ $(cat deployed-sha) == "$sha" ]]; then
-    echo "Already deployed: $sha"
-    exit 0
+if [[ $request =~ ^deploy-image\ ([0-9a-f]{40})$ ]]; then
+    sha=${BASH_REMATCH[1]}
+    # Only commits that are on main may be deployed, and never one older than what is running.
+    if ! git -C repo merge-base --is-ancestor "$sha" origin/main; then
+        drain
+        echo "Refused: $sha is not on main." >&2
+        exit 1
+    fi
+    if [[ -f deployed-sha ]] && git -C repo merge-base --is-ancestor "$sha" "$(cat deployed-sha)"; then
+        drain
+        echo "Already deployed: $(cat deployed-sha) includes $sha"
+        exit 0
+    fi
+    image="paertner:$sha"
+    docker load > /dev/null
+    docker image inspect "$image" > /dev/null
+    git -C repo checkout --detach "$sha"
+elif [[ $request == deploy ]]; then
+    sha=$(git -C repo rev-parse origin/main)
+    if [[ -f deployed-sha ]] && [[ $(cat deployed-sha) == "$sha" ]]; then
+        echo "Already deployed: $sha"
+        exit 0
+    fi
+    git -C repo checkout --detach "$sha"
+    image="paertner:$sha"
+    docker build --build-arg NEXT_PUBLIC_SERVER_URL=https://paertner.com -t "$image" repo
+else
+    drain
+    echo "Refused: unknown request." >&2
+    exit 1
 fi
-git -C repo checkout --detach "$sha"
-image="paertner:$sha"
-docker build --build-arg NEXT_PUBLIC_SERVER_URL=https://paertner.com -t "$image" repo
 
 previous=""
 [[ ! -f release.env ]] || previous=$(sed -n 's/^APP_IMAGE=//p' release.env)

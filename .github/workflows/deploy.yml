@@ -2,18 +2,34 @@ name: Deploy VPS
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: paertner-production
-  cancel-in-progress: false
 jobs:
+  # Pull requests: prove that the image still builds. No secrets, no deployment.
+  build-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build --build-arg NEXT_PUBLIC_SERVER_URL=https://paertner.com -t "paertner:${{ github.sha }}" .
   deploy:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    concurrency:
+      group: paertner-production
+      cancel-in-progress: false
     steps:
-      - name: Deploy main and verify the application
+      - uses: actions/checkout@v4
+      # The image is built here, not on the server: the build needs about 2 GB of memory, which the server
+      # shares with every live site. The server only loads the finished image (deploy/deploy.sh).
+      - name: Build the image
+        run: docker build --build-arg NEXT_PUBLIC_SERVER_URL=https://paertner.com -t "paertner:${{ github.sha }}" .
+      - name: Send the image, deploy and verify the application
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
@@ -25,7 +41,8 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/paertner_deploy
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
           trap 'rm -f ~/.ssh/paertner_deploy' EXIT
-          ssh -i ~/.ssh/paertner_deploy -o BatchMode=yes -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-            -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
-            root@2.25.127.101 deploy
+          docker save "paertner:$GITHUB_SHA" | gzip -1 | \
+            ssh -i ~/.ssh/paertner_deploy -o BatchMode=yes -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+              root@2.25.127.101 "deploy-image $GITHUB_SHA"
