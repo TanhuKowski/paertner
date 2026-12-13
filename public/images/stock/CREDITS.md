@@ -26,3 +26,4 @@ to WebP with sharp. No generated images are used on the site.
 | post-customer-questions.webp | https://unsplash.com/photos/8ugbanJkZDg |
 | post-website-brief.webp | https://unsplash.com/photos/sv8oOQaUb-o |
 | post-marketing-cost.webp | https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg (CC0, public domain; added 2026-12-12) |
+| post-local-seo.webp | https://commons.wikimedia.org/wiki/File:Open_for_Business_(Unsplash_lYjEYq5iUGU).jpg (CC0, public domain; added 2026-12-13) |
