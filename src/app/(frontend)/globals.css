@@ -3932,3 +3932,54 @@ html[data-theme="light"] .qf-items li button:hover {
   width: 100%;
   height: 100%;
 }
+
+/* Phones and small tablets: the arrow of a row always sits at the far right, on the title's line.
+   It was placed in the second column, which is the title's column once a row has an icon. */
+@media (max-width: 900px) {
+  .row-link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .row-link > .service-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .row-link > h3 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+  .row-link > .service-icon ~ h3 {
+    grid-column: 2;
+  }
+  .row-link > span:not(.row-arrow) {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .row-link > .service-icon ~ span:not(.row-arrow) {
+    grid-column: 2;
+  }
+  .row-link > .row-arrow {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+/* Touch screens have no hover, so a service card shows its description at rest: three lines, ending in an ellipsis
+   instead of being cut through the middle of a line. */
+@media (hover: none) {
+  .service-grid .service-card:not(.service-card--all) .service-card-body > span:not(.btn):not(.service-card-go) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: none;
+  }
+}
+/* Phones: the message box grows to fit what is typed, so long text is not hidden under its bottom edge. */
+@media (max-width: 760px) {
+  @supports (field-sizing: content) {
+    .contact-form textarea {
+      field-sizing: content;
+      min-height: 96px;
+    }
+  }
+}
