@@ -3,7 +3,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
-import { Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo, Orbit, Ticker, WordBand } from "@/components/ui";
+import { BackdropPhoto, Button, CtaBand, CtaSection, FaqList, LinkArrow, Marked, Photo, Orbit, Ticker, WordBand } from "@/components/ui";
 import ServiceIcon from "@/components/ServiceIcon";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { chatConfigured } from "@/lib/chat/config";
@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <main id="main">
       <section className="hero" aria-labelledby="hero-title">
-        <Photo picture={picture(site.heroPoster, stock.hero)} sizes="100vw" priority className="hero-photo" />
+        <BackdropPhoto picture={picture(site.heroPoster, stock.hero)} priority className="hero-photo" />
         <div className="hero-scrim" aria-hidden />
         <span className="glow glow--a" aria-hidden />
         <span className="glow glow--b" aria-hidden />
