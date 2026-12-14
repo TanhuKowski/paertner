@@ -1,5 +1,6 @@
 "use client";
 import { ArrowLeft, ChatCircleDots, PaperPlaneRight, X } from "@phosphor-icons/react";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; notice?: boolean };
@@ -128,6 +129,23 @@ export default function ChatWidget({ email }: { email: string; services: string[
   const field = useRef<HTMLTextAreaElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
+  const pathname = usePathname();
+  const [overForm, setOverForm] = useState(false);
+
+  // On phones the round button floats over the page. While a contact form is on screen it steps aside, so it never
+  // covers a field or the form's own button.
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+      setOverForm(visible.size > 0);
+    });
+    document.querySelectorAll("form.contact-form").forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      setOverForm(false);
+    };
+  }, [pathname]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -250,7 +268,7 @@ export default function ChatWidget({ email }: { email: string; services: string[
 
   return (
     <div className="chat-root">
-      <button ref={launcher} type="button" className="chat-launcher" hidden={open} aria-haspopup="dialog" aria-expanded={open} aria-label="AI chat" onClick={() => setOpen(true)}>
+      <button ref={launcher} type="button" className="chat-launcher" data-over-form={overForm || undefined} hidden={open} aria-haspopup="dialog" aria-expanded={open} aria-label="AI chat" onClick={() => setOpen(true)}>
         <ChatCircleDots size={24} weight="fill" aria-hidden="true" />
         <span className="chat-launcher-label">AI chat</span>
       </button>
