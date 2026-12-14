@@ -3,10 +3,14 @@
  * version of the site were generated; those files are recognized by name and replaced here, so an image an editor
  * uploads later in paertner Dashboard still wins.
  */
-export type Picture = { src: string; alt: string };
+import blur from "./stock-blur.json";
+
+export type Picture = { src: string; alt: string; blur?: string; widths?: number[] };
 type CmsImage = { url?: string | null; alt?: string | null; filename?: string | null } | number | null | undefined;
 
-const p = (name: string, alt: string): Picture => ({ src: `/images/stock/${name}.webp`, alt });
+// The hero and closing photos also exist in two smaller sizes and as a tiny blurred preview (hero.960.webp, hero.1600.webp).
+const DIRECT: Record<string, number[]> = { hero: [960, 1600], cta: [960, 1600] };
+const p = (name: string, alt: string): Picture => ({ src: `/images/stock/${name}.webp`, alt, blur: (blur as Record<string, string>)[name], widths: DIRECT[name] });
 
 export const stock = {
   hero: p("hero", "A marketing team planning a campaign around a table in a studio office"),

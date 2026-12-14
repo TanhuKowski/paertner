@@ -1,6 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import Image from "next/image";
+import { preload } from "react-dom";
 import type { Site } from "@/lib/content";
 import { stock, type Picture } from "@/lib/stock";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
@@ -37,6 +38,23 @@ export function SceneImage({ src, alt = "", className = "", priority = false, si
 
 export function Photo({ picture, sizes, priority, className = "" }: { picture: Picture; sizes?: string; priority?: boolean; className?: string }) {
   return <SceneImage src={picture.src} alt={picture.alt} sizes={sizes} priority={priority} className={className} />;
+}
+
+/**
+ * The photo behind the hero or the closing band. A stock photo is served as a ready-made file in fixed sizes, so the
+ * edge cache answers and nothing waits for the image service; the page asks for it before it reads the stylesheet,
+ * and a blurred preview sits behind it from the first paint. A photo an editor uploaded goes through the image
+ * service as before.
+ */
+export function BackdropPhoto({ picture, className, priority = false }: { picture: Picture; className: string; priority?: boolean }) {
+  if (!picture.widths?.length) return <Photo picture={picture} sizes="100vw" priority={priority} className={className} />;
+  const base = picture.src.replace(/\.webp$/, "");
+  const srcSet = [...picture.widths.map((w) => `${base}.${w}.webp ${w}w`), `${picture.src} 2400w`].join(", ");
+  if (priority) preload(picture.src, { as: "image", imageSrcSet: srcSet, imageSizes: "100vw", fetchPriority: "high" });
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={className + " backdrop-photo"} src={picture.src} srcSet={srcSet} sizes="100vw" alt={picture.alt} decoding={priority ? "sync" : "async"} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} style={picture.blur ? { backgroundImage: `url(${picture.blur})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined} />
+  );
 }
 
 /** A slow moving line of the services under the hero. The list is written twice so the loop has no seam. */
@@ -132,7 +150,7 @@ export function Marked({ text }: { text: string }) {
 export function CtaSection({ site, title, body, chat = false }: { site: Site; title?: string; body?: string; chat?: boolean }) {
   return (
     <section className="cta-section" aria-labelledby="cta-title">
-      <Photo picture={stock.cta} sizes="100vw" className="cta-photo" />
+      <BackdropPhoto picture={stock.cta} className="cta-photo" />
       <div className="cta-scrim" aria-hidden />
       <div className="wrap cta-inner" data-reveal>
         <h2 id="cta-title">
