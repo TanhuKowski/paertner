@@ -4,13 +4,14 @@
  * uploads later in paertner Dashboard still wins.
  */
 import blur from "./stock-blur.json";
+import sizes from "./stock-widths.json";
 
 export type Picture = { src: string; alt: string; blur?: string; widths?: number[] };
 type CmsImage = { url?: string | null; alt?: string | null; filename?: string | null } | number | null | undefined;
 
-// The hero and closing photos also exist in two smaller sizes and as a tiny blurred preview (hero.960.webp, hero.1600.webp).
-const DIRECT: Record<string, number[]> = { hero: [960, 1600], cta: [960, 1600] };
-const p = (name: string, alt: string): Picture => ({ src: `/images/stock/${name}.webp`, alt, blur: (blur as Record<string, string>)[name], widths: DIRECT[name] });
+// Every photo also exists in smaller sizes and as a tiny blurred preview (scripts/stock-images.mjs writes them).
+// "widths" lists the sizes, the last one being the full file.
+const p = (name: string, alt: string): Picture => ({ src: `/images/stock/${name}.webp`, alt, blur: (blur as Record<string, string>)[name], widths: (sizes as Record<string, number[]>)[name] });
 
 export const stock = {
   hero: p("hero", "A marketing team planning a campaign around a table in a studio office"),

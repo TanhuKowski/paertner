@@ -27,8 +27,28 @@ export function Button({ href, children, tone = "main", size = "lg", className =
   );
 }
 
-export function SceneImage({ src, alt = "", className = "", priority = false, sizes = "100vw" }: { src: string; alt?: string; className?: string; priority?: boolean; sizes?: string }) {
+const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%" } as const;
+
+/** The sizes a stock photo exists in, as a srcset. The last width is the full file. */
+const stockSrcSet = (src: string, widths: number[]) => {
+  const base = src.replace(/\.webp$/, "");
+  return widths.map((w, i) => `${i === widths.length - 1 ? src : `${base}.${w}.webp`} ${w}w`).join(", ");
+};
+
+/**
+ * A photo that fills its frame. The site's own photos exist as plain files in fixed sizes, so the browser picks one
+ * and the edge cache answers; only a picture uploaded in the management app goes through the image service.
+ */
+export function SceneImage({ src, alt = "", className = "", priority = false, sizes = "100vw", blur, widths }: { src: string; alt?: string; className?: string; priority?: boolean; sizes?: string; blur?: string; widths?: number[] }) {
   if (!src) return null;
+  if (widths?.length) {
+    const srcSet = stockSrcSet(src, widths);
+    if (priority) preload(src, { as: "image", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img className={className} src={src} srcSet={srcSet} sizes={sizes} alt={alt} decoding="async" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} style={{ ...FILL, ...(blur ? { backgroundImage: `url(${blur})`, backgroundSize: "cover", backgroundPosition: "center" } : {}) }} />
+    );
+  }
   if (/^https?:\/\//.test(src)) {
     const url = new URL(src);
     if (url.origin === origin) src = url.pathname + url.search;
@@ -37,7 +57,7 @@ export function SceneImage({ src, alt = "", className = "", priority = false, si
 }
 
 export function Photo({ picture, sizes, priority, className = "" }: { picture: Picture; sizes?: string; priority?: boolean; className?: string }) {
-  return <SceneImage src={picture.src} alt={picture.alt} sizes={sizes} priority={priority} className={className} />;
+  return <SceneImage src={picture.src} alt={picture.alt} sizes={sizes} priority={priority} className={className} blur={picture.blur} widths={picture.widths} />;
 }
 
 /**
@@ -48,8 +68,7 @@ export function Photo({ picture, sizes, priority, className = "" }: { picture: P
  */
 export function BackdropPhoto({ picture, className, priority = false }: { picture: Picture; className: string; priority?: boolean }) {
   if (!picture.widths?.length) return <Photo picture={picture} sizes="100vw" priority={priority} className={className} />;
-  const base = picture.src.replace(/\.webp$/, "");
-  const srcSet = [...picture.widths.map((w) => `${base}.${w}.webp ${w}w`), `${picture.src} 2400w`].join(", ");
+  const srcSet = stockSrcSet(picture.src, picture.widths);
   if (priority) preload(picture.src, { as: "image", imageSrcSet: srcSet, imageSizes: "100vw", fetchPriority: "high" });
   return (
     // eslint-disable-next-line @next/next/no-img-element
