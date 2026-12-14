@@ -280,6 +280,7 @@
     justify-content: center;
   }
   .chat-launcher-label { display: none; }
+  .chat-launcher[data-over-form] { display: none; }
   .chat-panel {
     inset: 0;
     width: 100%;
