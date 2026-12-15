@@ -49,6 +49,12 @@ export async function meta(title: string, description: string, path = "/", image
 const ORG_ID = origin + "/#organization";
 const SITE_ID = origin + "/#website";
 
+/** The company's own profiles: shown in the footer and named to search engines as the same organization. */
+export const SOCIAL_LINKS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/paertner" },
+  { label: "Instagram", href: "https://www.instagram.com/paertneragency/" },
+];
+
 export function organizationLd(site: { email?: string | null; heroDescription?: string | null }, services: { title: string; slug: string }[] = []) {
   return {
     "@type": ["Organization", "ProfessionalService"],
@@ -62,6 +68,7 @@ export function organizationLd(site: { email?: string | null; heroDescription?: 
     email: site.email || "hello@paertner.com",
     address: { "@type": "PostalAddress", addressLocality: COMPANY.locality, addressRegion: COMPANY.region, addressCountry: COMPANY.country },
     areaServed: { "@type": "Country", name: "United States" },
+    sameAs: SOCIAL_LINKS.map((l) => l.href),
     knowsAbout: ["Digital marketing", "Search engine optimization", "Local SEO", "Social media marketing", "Paid advertising", "Web design", "Web development", "Brand strategy", "Content production", "Business analysis"],
     contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email || "hello@paertner.com", url: origin + "/quote", availableLanguage: ["English"] },
     ...(services.length

@@ -5,7 +5,7 @@ import { preload } from "react-dom";
 import type { Site } from "@/lib/content";
 import { stock, type Picture } from "@/lib/stock";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
-import { origin } from "@/lib/seo";
+import { origin, SOCIAL_LINKS } from "@/lib/seo";
 
 export function LinkArrow({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
@@ -260,6 +260,11 @@ export function Footer({ site, services }: { site: Site; services: { label: stri
           <div>
             <p className="footer-heading">Contact</p>
             <a href={"mailto:" + site.email}>{site.email}</a>
+            {SOCIAL_LINKS.map((link) => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" key={link.href}>
+                {link.label}
+              </a>
+            ))}
             <p>Arlington, Virginia</p>
             <p>Working with businesses across the United States</p>
           </div>
