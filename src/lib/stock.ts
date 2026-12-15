@@ -32,6 +32,7 @@ export const stock = {
     "brand-content": p("service-brand-content", "A camera filming an interview for brand content"),
   } as Record<string, Picture>,
   posts: {
+    "how-to-choose-a-digital-marketing-agency": p("post-choose-agency", "Two people shaking hands across a cafe table"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),
     "how-much-does-digital-marketing-cost-for-a-small-business": p("post-marketing-cost", "A calculator, an open notebook and a laptop on a desk"),
