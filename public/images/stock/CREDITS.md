@@ -30,3 +30,4 @@ to WebP with sharp. No generated images are used on the site.
 | post-ads-vs-seo.webp | https://commons.wikimedia.org/wiki/File:Smartphone_and_coffee_(Unsplash).jpg (CC0, public domain; added 2026-12-14) |
 | post-choose-agency.webp | https://commons.wikimedia.org/wiki/File:Business_agreement_handshake_at_coffee_shop.jpg (CC0, public domain, rawpixel.com; added 2026-12-15) |
 | post-google-reviews.webp | https://commons.wikimedia.org/wiki/File:Two_men_at_coffee_shop_counter_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-16) |
+| post-seo-timeline.webp | https://commons.wikimedia.org/wiki/File:Hourglass_1.jpg (CC0, public domain; added 2026-12-17) |
