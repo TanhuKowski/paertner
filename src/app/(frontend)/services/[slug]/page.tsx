@@ -10,6 +10,7 @@ import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
 import { postPicture, servicePicture } from "@/lib/stock";
 import { guidesFor } from "@/lib/service-posts";
+import { LOCAL_PAGES, localPath } from "@/lib/local-pages";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -115,6 +116,27 @@ export default async function Service({ params }: Props) {
                 <span className="post-card-body">
                   <h3>{item.title}</h3>
                   <span>{item.excerpt}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {s.slug === "seo" && (
+        <section className="section wrap" aria-labelledby="local-areas-title">
+          <div className="section-head" data-reveal>
+            <h2 id="local-areas-title">Local SEO by area</h2>
+          </div>
+          <div className="row-list" data-reveal="stagger">
+            {LOCAL_PAGES.map((p) => (
+              <a className="row-link" href={localPath(p)} key={p.slug}>
+                <i className="service-icon" aria-hidden>
+                  <ServiceIcon service="seo" size={20} />
+                </i>
+                <h3>SEO services in {p.place}</h3>
+                <span>{p.neighborhoods.slice(0, 3).join(", ")} and more</span>
+                <span className="row-arrow" aria-hidden>
+                  <ArrowIcon />
                 </span>
               </a>
             ))}
