@@ -5,7 +5,10 @@ import { abs, breadcrumbLd, meta, webPageLd } from "@/lib/seo";
 import { postPicture } from "@/lib/stock";
 
 const DESCRIPTION = "Practical notes from Paertner on websites, SEO, social media, paid campaigns and brand content for growing businesses.";
-export const generateMetadata = () => meta("Blog: marketing and website advice", DESCRIPTION, "/blog");
+export async function generateMetadata() {
+  const m = await meta("Blog: marketing and website advice", DESCRIPTION, "/blog");
+  return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": [{ url: abs("/blog/feed.xml"), title: "Paertner blog" }] } } };
+}
 
 export default async function Blog() {
   const [posts, page, site] = await Promise.all([getPosts(), getPage("blog"), getSite()]);
