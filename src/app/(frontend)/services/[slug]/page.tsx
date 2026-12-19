@@ -3,12 +3,13 @@ import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { serviceGuides } from "@/lib/service-guides";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getServices, getSite, cms } from "@/lib/cms";
+import { getPosts, getServices, getSite, cms } from "@/lib/cms";
 import { breadcrumbLd, faqLd, meta, serviceLd, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList, PageHeader, Photo } from "@/components/ui";
 import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
-import { servicePicture } from "@/lib/stock";
+import { postPicture, servicePicture } from "@/lib/stock";
+import { guidesFor } from "@/lib/service-posts";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Service({ params }: Props) {
   const { slug } = await params;
-  const [services, site] = await Promise.all([getServices(), getSite()]);
+  const [services, site, posts] = await Promise.all([getServices(), getSite(), getPosts()]);
   const s = services.find((s) => s.slug === slug);
   if (!s) {
     const r = await (await cms()).find({ collection: "redirects", where: { from: { equals: "/services/" + slug } }, limit: 1 });
@@ -34,6 +35,7 @@ export default async function Service({ params }: Props) {
   const picture = servicePicture(s);
   const quote = SERVICE_GROUP[s.slug] ? "/quote?group=" + SERVICE_GROUP[s.slug] : "/quote";
   const name = s.title.toLowerCase() === "seo" ? "SEO" : s.title.toLowerCase();
+  const guides = guidesFor(s.slug, posts);
   return (
     <main id="main">
       <PageHeader crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} label={s.short} title={seo.heading} intro={s.intro}>
@@ -99,6 +101,26 @@ export default async function Service({ params }: Props) {
         </section>
       )}
       <FaqList faqs={seo.faqs} title={`Questions about ${name}`} />
+      {guides.length > 0 && (
+        <section className="section wrap" aria-labelledby="service-guides-title">
+          <div className="section-head" data-reveal>
+            <h2 id="service-guides-title">Guides on {name}</h2>
+          </div>
+          <div className="post-grid">
+            {guides.map((item) => (
+              <a className="post-card card" href={"/blog/" + item.slug} key={item.id}>
+                <span className="post-card-photo">
+                  <Photo picture={postPicture(item)} sizes="(max-width: 760px) 100vw, 33vw" />
+                </span>
+                <span className="post-card-body">
+                  <h3>{item.title}</h3>
+                  <span>{item.excerpt}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="section wrap" aria-labelledby="related-title">
         <div className="section-head" data-reveal>
           <h2 id="related-title">Related services</h2>

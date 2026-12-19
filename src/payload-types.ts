@@ -352,7 +352,7 @@ export interface Post {
    */
   image?: (number | null) | Media;
   /**
-   * Separate paragraphs with a blank line. Use ## for section headings, - for list items, and [link text](/internal-path) for links to your services or contact form.
+   * Separate paragraphs with a blank line. Use ## for section headings, - for list items, [link text](/internal-path) for links to your services or contact form, and [link text](https://example.com) for links to other websites.
    */
   body: string;
   /**
