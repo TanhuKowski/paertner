@@ -36,6 +36,7 @@ export const stock = {
     "how-to-get-more-google-reviews": p("post-google-reviews", "The counter of a neighborhood coffee shop"),
   "how-long-does-seo-take": p("post-seo-timeline", "An hourglass on a wooden table"),
   "small-business-website-checklist": p("post-website-checklist", "A laptop, a cup of coffee and a notepad on a wooden desk"),
+  "how-to-optimize-google-business-profile": p("post-business-profile", "Storefronts along a small town main street"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),
     "how-much-does-digital-marketing-cost-for-a-small-business": p("post-marketing-cost", "A calculator, an open notebook and a laptop on a desk"),
