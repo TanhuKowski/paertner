@@ -1,6 +1,6 @@
 /** The guides shown on each service page, most relevant first. Slugs of posts that are not published are skipped. */
 export const SERVICE_POSTS: Record<string, string[]> = {
-  seo: ["local-seo-checklist-for-small-businesses", "how-to-optimize-google-business-profile", "how-long-does-seo-take", "how-to-get-more-google-reviews", "seo-starts-with-customer-questions"],
+  seo: ["local-seo-checklist-for-small-businesses", "local-keyword-research-for-small-business", "how-to-optimize-google-business-profile", "how-long-does-seo-take", "how-to-get-more-google-reviews", "seo-starts-with-customer-questions"],
   "paid-media": ["google-ads-vs-seo-for-small-business", "connect-campaigns-to-useful-landing-pages", "how-much-does-digital-marketing-cost-for-a-small-business"],
   "websites-web-apps": ["small-business-website-checklist", "a-better-website-starts-with-a-clearer-brief", "connect-campaigns-to-useful-landing-pages"],
   "social-media": ["build-a-sustainable-social-content-rhythm", "how-to-get-more-google-reviews", "how-to-optimize-google-business-profile"],
