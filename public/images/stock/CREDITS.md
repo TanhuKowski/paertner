@@ -34,3 +34,4 @@ to WebP with sharp. No generated images are used on the site.
 | post-website-checklist.webp | https://commons.wikimedia.org/wiki/File:Laptop_and_coffee_on_a_desk.jpg (CC0, public domain; added 2026-12-18) |
 | post-business-profile.webp | https://commons.wikimedia.org/wiki/File:Tonganoxie,_KS_-_downtown_storefronts.jpg (CC0, public domain; added 2026-12-19) |
 | post-keyword-research.webp | https://commons.wikimedia.org/wiki/File:Magnfying_glass_book_globe.jpg (CC0, public domain, Unsplash; added 2026-12-20) |
+| post-social-platforms.webp | https://commons.wikimedia.org/wiki/File:Person_snapping_food_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-21) |
