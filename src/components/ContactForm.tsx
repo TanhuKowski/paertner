@@ -1,6 +1,6 @@
 "use client";
 import ArrowIcon from "@/components/ArrowIcon";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Select from "@/components/Select";
 import ServiceIcon from "@/components/ServiceIcon";
 export default function ContactForm({
@@ -17,12 +17,17 @@ export default function ContactForm({
   compact?: boolean;
   submitLabel?: string;
 }) {
+  const statusRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState(sent ? "success" : "");
   const [message, setMessage] = useState(
     sent
       ? "Thank you. Your request is with our team and we will reply by email, usually within one business day."
       : "",
   );
+  // In a short panel the answer can land below what is on screen: bring it into view.
+  useEffect(() => {
+    if (message && !sent) statusRef.current?.scrollIntoView({ block: "nearest" });
+  }, [message, sent]);
   const [busy, setBusy] = useState(false);
   return (
     <form
@@ -133,6 +138,7 @@ export default function ContactForm({
       <p className="form-note">Free and without obligation. We reply by email.</p>
       {message && (
         <div
+          ref={statusRef}
           className={"form-status " + status}
           role={status === "error" ? "alert" : "status"}
         >

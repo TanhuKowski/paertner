@@ -124,7 +124,7 @@ export default async function Service({ params }: Props) {
               All areas we serve <ArrowIcon />
             </Button>
           </div>
-          <Rail label="Digital marketing by area" items={AREA_PAGES.map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: stock.areas[p.state] }))} />
+          <Rail label="Digital marketing by area" items={AREA_PAGES.map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))} />
         </section>
       )}
       {s.slug === "seo" && (
