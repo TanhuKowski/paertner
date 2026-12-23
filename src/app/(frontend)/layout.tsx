@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import { Footer } from "@/components/ui";
 import Motion from "@/components/Motion";
 import MobileQuoteBar from "@/components/MobileQuoteBar";
+import QuoteDrawer from "@/components/QuoteDrawer";
 import ChatWidget from "@/components/chat/ChatWidget";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
@@ -56,6 +57,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         {children}
         <Footer site={site} services={serviceLinks} />
         <MobileQuoteBar email={site.email} chat={chat} />
+        <QuoteDrawer services={services.map((s) => s.title)} />
         {chat && <ChatWidget email={site.email} services={services.map((s) => s.title)} />}
         <Motion />
         <JsonLd nodes={[organizationLd(site, services), websiteLd()]} />

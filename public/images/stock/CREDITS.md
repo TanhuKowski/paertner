@@ -37,3 +37,6 @@ to WebP with sharp. No generated images are used on the site.
 | post-social-platforms.webp | https://commons.wikimedia.org/wiki/File:Person_snapping_food_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-21) |
 | post-lead-tracking.webp | https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg (CC0, public domain, Pixabay; added 2026-12-22) |
 | post-service-page.webp | https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-23) |
+| area-va.webp | https://commons.wikimedia.org/wiki/File:Rosslyn_from_Key_Bridge.jpg (CC0, public domain; cropped; added 2026-12-23) |
+| area-dc.webp | https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_area_west_of_the_National_Mall,_Washington,_D.C_LCCN2011632231.tif (public domain, Carol M. Highsmith, Library of Congress; added 2026-12-23) |
+| area-md.webp | https://commons.wikimedia.org/wiki/File:New_shopping_and_restaurant_row_in_suburban_Silver_Spring,_Maryland,_near_Washington,_D.C_LCCN2011634306.tif (public domain, Carol M. Highsmith, Library of Congress; cropped; added 2026-12-23) |
