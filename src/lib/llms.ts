@@ -29,6 +29,7 @@ export async function llmsText(full: boolean) {
     `- [Get a quote](${origin}/quote): packages, add-ons, an instant estimate and a free 30 minute call`,
     `- [All services](${origin}/services): every service with what it includes`,
     `- [Contact](${origin}/book): send a message to the team`,
+    `- [For startups](${origin}/startups): what a startup needs at each stage, from the message and website to growth`,
     `- [Blog](${origin}/blog): practical notes on websites, SEO, social media and campaigns`,
     "",
   ];

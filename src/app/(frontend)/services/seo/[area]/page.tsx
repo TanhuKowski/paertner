@@ -1,6 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
+import QuoteRequest from "@/components/QuoteRequest";
 import { notFound } from "next/navigation";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
@@ -33,7 +34,7 @@ export default async function LocalSeo({ params }: Props) {
         <Button href={quote}>
           Get a quote <ArrowIcon />
         </Button>
-        <Button href={"/book?service=" + encodeURIComponent("SEO")} tone="outline">
+        <Button href="#quote-form" tone="outline">
           Ask about SEO
         </Button>
       </PageHeader>
@@ -62,6 +63,7 @@ export default async function LocalSeo({ params }: Props) {
           </article>
         </div>
       </section>
+      <QuoteRequest services={services.map((x) => x.title)} selected={seo?.title} title={`Request a free quote for SEO in ${page.place}`} />
       <section className="section wrap" aria-labelledby="local-focus-title">
         <div className="section-head" data-reveal>
           <h2 id="local-focus-title">Where we focus first</h2>
