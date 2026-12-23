@@ -1,6 +1,6 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import JsonLd from "@/components/JsonLd";
-import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, ZigCards } from "@/components/scene";
+import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, Route } from "@/components/scene";
 import { servicePicture, stock } from "@/lib/stock";
 import { notFound } from "next/navigation";
 import { getServices, getSite } from "@/lib/cms";
@@ -93,7 +93,7 @@ export default async function AreaMarketing({ params }: Props) {
         <div className="section-head" data-reveal>
           <h2 id="area-who-title">Who we work with in {page.place}</h2>
         </div>
-        <ZigCards items={page.who} />
+        <Route items={page.who} icons="audience" />
         <PlanPanel>{page.example}</PlanPanel>
       </section>
       <section className="section wrap" aria-labelledby="area-services-title">

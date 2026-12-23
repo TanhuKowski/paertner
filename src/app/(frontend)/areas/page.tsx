@@ -2,7 +2,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { FloatCard, Marquee, QuoteButton, Rail, SceneHero, SplitStory } from "@/components/scene";
-import { stock } from "@/lib/stock";
+import { localPicture, stock } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
@@ -108,7 +108,7 @@ export default async function Areas() {
         <div className="section-head" data-reveal>
           <h2 id="areas-seo">Local SEO by area</h2>
         </div>
-        <Rail label="Local SEO by area" items={LOCAL_PAGES.map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: stock.services.seo, icon: "seo" }))} />
+        <Rail label="Local SEO by area" items={LOCAL_PAGES.map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug), icon: "seo" }))} />
       </section>
       <FaqList faqs={FAQS} title="Questions about where we work" />
       <CtaSection site={site} />

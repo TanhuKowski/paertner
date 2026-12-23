@@ -1,3 +1,4 @@
+import { ArrowsClockwise, Article, Buildings, ChartLineUp, Compass, Handshake, Lightbulb, MapPinLine, PencilRuler, RocketLaunch, Star, Storefront, Wrench } from "@phosphor-icons/react/dist/ssr";
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import { BackdropPhoto, Breadcrumb, Photo } from "@/components/ui";
@@ -78,19 +79,32 @@ export function SplitStory({ picture, badge, flip = false, children }: { picture
   );
 }
 
-/** Numbered cards that step down the page and slide in from alternate sides. */
-export function ZigCards({ items }: { items: { title: string; body: string }[] }) {
+const ROUTE_ICONS = {
+  process: [Compass, PencilRuler, RocketLaunch, ChartLineUp, ArrowsClockwise, Handshake],
+  audience: [RocketLaunch, Buildings, Storefront, Handshake],
+  focus: [MapPinLine, Star, Article, Wrench, ChartLineUp, Lightbulb],
+  stages: [Lightbulb, RocketLaunch, Handshake, ChartLineUp],
+};
+
+/** Stops along a line: each card sits on its own side of the line, marked by an icon instead of a number. */
+export function Route({ items, icons = "process" }: { items: { title: string; body: string }[]; icons?: keyof typeof ROUTE_ICONS }) {
+  const set = ROUTE_ICONS[icons];
   return (
-    <ol className="zig" data-reveal="stagger">
-      {items.map((item, i) => (
-        <li key={item.title} className="card">
-          <span className="zig-number" aria-hidden>
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </li>
-      ))}
+    <ol className="route" data-reveal="stagger">
+      {items.map((item, i) => {
+        const Icon = set[i % set.length];
+        return (
+          <li key={item.title}>
+            <span className="route-stop" aria-hidden>
+              <Icon size={26} weight="duotone" />
+            </span>
+            <div className="route-card card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -1,6 +1,6 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import JsonLd from "@/components/JsonLd";
-import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, ZigCards } from "@/components/scene";
+import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, Route } from "@/components/scene";
 import { servicePicture, stock } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
@@ -109,7 +109,7 @@ export default async function Startups() {
         <div className="section-head" data-reveal>
           <h2 id="startup-stages-title">What to do at each stage</h2>
         </div>
-        <ZigCards items={STAGES} />
+        <Route items={STAGES} icons="stages" />
         <PlanPanel>A two-person software startup could begin with a one-page site and a clear message, a LinkedIn plan for the founders and a small search campaign on the exact problem it solves, then add articles once the first calls show what buyers ask.</PlanPanel>
       </section>
       <section className="section wrap" aria-labelledby="startup-services-title">
