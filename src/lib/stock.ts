@@ -22,6 +22,11 @@ export const stock = {
     p("intro-studio", "People reviewing work on screens in a studio"),
     p("intro-meeting", "A small team talking through ideas in a meeting room"),
   ],
+  areas: {
+    VA: p("area-va", "The Rosslyn skyline in Arlington, Virginia, seen from Key Bridge"),
+    DC: p("area-dc", "An aerial view of Washington, DC west of the National Mall"),
+    MD: p("area-md", "Office buildings above downtown Silver Spring, Maryland"),
+  } as Record<string, Picture>,
   services: {
     "business-analysis": p("service-business-analysis", "A team mapping a process with sticky notes on a table"),
     "digital-marketing": p("service-digital-marketing", "Two marketers planning a strategy on a chalkboard"),

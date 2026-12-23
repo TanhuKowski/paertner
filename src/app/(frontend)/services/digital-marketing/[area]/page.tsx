@@ -1,15 +1,18 @@
 import ArrowIcon from "@/components/ArrowIcon";
-import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
-import QuoteRequest from "@/components/QuoteRequest";
+import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, ZigCards } from "@/components/scene";
+import { servicePicture, stock } from "@/lib/stock";
 import { notFound } from "next/navigation";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
-import { Button, CtaSection, FaqList, PageHeader } from "@/components/ui";
+import { Button, CtaSection, FaqList } from "@/components/ui";
 import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
 import { AREA_PAGES, areaPage, areaPath } from "@/lib/area-pages";
 import { localPage, localPath } from "@/lib/local-pages";
+
+const STATE_NAME = { VA: "Northern Virginia", DC: "Washington, DC", MD: "Maryland" } as const;
+const SIDE_PHOTOS = [stock.services["digital-marketing"], stock.intro[0], stock.services["social-media"], stock.intro[1], stock.services["websites-web-apps"]];
 
 type Props = { params: Promise<{ area: string }> };
 
@@ -24,119 +27,100 @@ export default async function AreaMarketing({ params }: Props) {
   if (!page) notFound();
   const [services, site] = await Promise.all([getServices(), getSite()]);
   const path = areaPath(page);
+  const index = AREA_PAGES.indexOf(page);
+  const marketing = services.find((x) => x.slug === "digital-marketing")?.title;
   const quote = SERVICE_GROUP["digital-marketing"] ? "/quote?group=" + SERVICE_GROUP["digital-marketing"] : "/quote";
   const heading = "Digital marketing services in " + page.place;
   const localSeo = page.seoSlug ? localPage(page.seoSlug) : undefined;
   const crumbs = [{ label: "Services", href: "/services" }, { label: "Digital marketing", href: "/services/digital-marketing" }, { label: page.place }];
   return (
     <main id="main">
-      <PageHeader crumbs={crumbs} label="Digital marketing" title={heading} intro={page.intro}>
-        <Button href={quote}>
-          Get a quote <ArrowIcon />
+      <SceneHero
+        picture={stock.areas[page.state]}
+        crumbs={crumbs}
+        eyebrow={"Digital marketing in " + STATE_NAME[page.state]}
+        title={heading}
+        intro={page.intro}
+        facts={["Based in Arlington, Virginia", "Free 30 minute call", "Price agreed before work starts"]}
+        aside={
+          <>
+            <FloatCard title={"ZIP codes we cover in " + page.place}>
+              <ul className="zip-chips">
+                {page.zips.map((z) => (
+                  <li key={z}>{z}</li>
+                ))}
+              </ul>
+            </FloatCard>
+            <FloatCard title="Neighborhoods" tilt="b">
+              <ul className="check-list">
+                {page.neighborhoods.slice(0, 5).map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </FloatCard>
+          </>
+        }
+      >
+        <QuoteButton service={marketing} />
+        <Button href={quote} tone="outline">
+          See packages and prices
         </Button>
-        <Button href="#quote-form" tone="outline">
-          Ask a question
-        </Button>
-      </PageHeader>
-      <section className="section wrap service-detail">
-        <div className="card service-included" data-reveal>
-          <h2>Where we work in {page.place}</h2>
-          <ul className="check-list">
-            {page.neighborhoods.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-          <h3>ZIP codes</h3>
-          <p>{page.zips.join(", ")}</p>
-          <Button href={quote} size="md">
-            See packages and prices <ArrowIcon />
-          </Button>
-        </div>
-        <div className="service-explanation" data-reveal>
-          <article>
-            <h2>{page.market.heading}</h2>
-            {page.market.paragraphs.map((text, i) => (
-              <p key={i}>{text}</p>
-            ))}
-          </article>
-          <article>
-            <h2>Where we are</h2>
-            <p>{page.base}</p>
-          </article>
-        </div>
-      </section>
-      <QuoteRequest services={services.map((x) => x.title)} selected={services.find((x) => x.slug === "digital-marketing")?.title} title={`Request a free quote in ${page.place}`} />
+      </SceneHero>
+      <Marquee items={page.neighborhoods} />
+      <Marquee items={page.zips.map((z) => page.place + " " + z)} reverse />
+      <SplitStory
+        picture={SIDE_PHOTOS[index % SIDE_PHOTOS.length]}
+        badge={
+          <>
+            <b>{page.zips.length}</b> ZIP codes and {page.neighborhoods.length} neighborhoods covered
+          </>
+        }
+      >
+        <h2>{page.market.heading}</h2>
+        {page.market.paragraphs.map((text, i) => (
+          <p key={i}>{text}</p>
+        ))}
+        <h3>Where we work in {page.place}</h3>
+        <ul className="place-chips">
+          {page.neighborhoods.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+        <h3>Where we are</h3>
+        <p>{page.base}</p>
+      </SplitStory>
       <section className="section wrap" aria-labelledby="area-who-title">
         <div className="section-head" data-reveal>
           <h2 id="area-who-title">Who we work with in {page.place}</h2>
         </div>
-        <ol className="steps" data-reveal="stagger">
-          {page.who.map((item, index) => (
-            <li key={item.title}>
-              <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="info-strip" data-reveal>
-          <strong>What this can look like</strong>
-          <p>{page.example}</p>
-        </div>
+        <ZigCards items={page.who} />
+        <PlanPanel>{page.example}</PlanPanel>
       </section>
       <section className="section wrap" aria-labelledby="area-services-title">
-        <div className="section-head" data-reveal>
+        <div className="section-head section-head--row" data-reveal>
           <h2 id="area-services-title">Services for {page.place} businesses</h2>
+          <QuoteButton service={marketing} size="md" />
         </div>
-        <div className="row-list" data-reveal="stagger">
-          {services.map((s) => (
-            <a className="row-link" href={"/services/" + s.slug} key={s.id}>
-              <i className="service-icon" aria-hidden>
-                <ServiceIcon service={s.slug} size={20} />
-              </i>
-              <h3>{seoFor(s).heading}</h3>
-              <span>{s.short}</span>
-              <span className="row-arrow" aria-hidden>
-                <ArrowIcon />
-              </span>
-            </a>
-          ))}
-          {localSeo && (
-            <a className="row-link" href={localPath(localSeo)}>
-              <i className="service-icon" aria-hidden>
-                <ServiceIcon service="seo" size={20} />
-              </i>
-              <h3>Local SEO in {localSeo.place}</h3>
-              <span>How local search works here and where we focus first</span>
-              <span className="row-arrow" aria-hidden>
-                <ArrowIcon />
-              </span>
-            </a>
-          )}
-        </div>
+        <Rail
+          label={"Services for " + page.place + " businesses"}
+          items={[
+            ...(localSeo ? [{ href: localPath(localSeo), title: "Local SEO in " + localSeo.place, text: "How local search works here and where we focus first", picture: stock.areas[page.state], icon: "seo" }] : []),
+            ...services.map((s) => ({ href: "/services/" + s.slug, title: seoFor(s).heading, text: s.short, picture: servicePicture(s), icon: s.slug })),
+          ]}
+        />
       </section>
       <FaqList faqs={page.faqs} title={`Questions about digital marketing in ${page.place}`} />
       <section className="section wrap" aria-labelledby="area-others-title">
-        <div className="section-head" data-reveal>
+        <div className="section-head section-head--row" data-reveal>
           <h2 id="area-others-title">Other areas we serve</h2>
+          <Button href="/areas" size="md" tone="outline">
+            All areas we serve <ArrowIcon />
+          </Button>
         </div>
-        <div className="row-list" data-reveal="stagger">
-          {AREA_PAGES.filter((p) => p.slug !== page.slug).map((p) => (
-            <a className="row-link" href={areaPath(p)} key={p.slug}>
-              <i className="service-icon" aria-hidden>
-                <ServiceIcon service="digital-marketing" size={20} />
-              </i>
-              <h3>Digital marketing in {p.place}</h3>
-              <span>{p.neighborhoods.slice(0, 3).join(", ")} and more</span>
-              <span className="row-arrow" aria-hidden>
-                <ArrowIcon />
-              </span>
-            </a>
-          ))}
-        </div>
-        <Button href="/areas" size="md" tone="outline">
-          All areas we serve <ArrowIcon />
-        </Button>
+        <Rail
+          label="Other areas we serve"
+          items={AREA_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: stock.areas[p.state] }))}
+        />
       </section>
       <CtaSection site={site} title={`Get a quote for marketing in *${page.place}*`} />
       <JsonLd

@@ -1,10 +1,10 @@
 import ArrowIcon from "@/components/ArrowIcon";
-import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
-import QuoteRequest from "@/components/QuoteRequest";
+import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, ZigCards } from "@/components/scene";
+import { servicePicture, stock } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
-import { Button, CtaSection, FaqList, PageHeader } from "@/components/ui";
+import { Button, CtaSection, FaqList } from "@/components/ui";
 import { seoFor } from "@/lib/service-seo";
 
 const TITLE = "Digital marketing and web development for startups";
@@ -44,78 +44,82 @@ export default async function Startups() {
   const [services, site] = await Promise.all([getServices(), getSite()]);
   return (
     <main id="main">
-      <PageHeader crumbs={[{ label: "Startups" }]} label="Startups" title={TITLE} intro={INTRO}>
-        <Button href="/quote">
-          Get a quote <ArrowIcon />
+      <SceneHero
+        picture={stock.intro[0]}
+        crumbs={[{ label: "Startups" }]}
+        eyebrow="For startups"
+        title={TITLE}
+        intro={INTRO}
+        facts={["No equity, agreed fees", "You own the site, code and accounts", "Start with one package"]}
+        aside={
+          <>
+            <FloatCard title="What startups usually need">
+              <ul className="check-list">
+                {NEEDS.slice(0, 5).map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </FloatCard>
+            <FloatCard title="One team" tilt="b">
+              <div className="float-stat">
+                <div>
+                  <b>1</b>
+                  <span>plan</span>
+                </div>
+                <div>
+                  <b>1</b>
+                  <span>contact</span>
+                </div>
+                <div>
+                  <b>1</b>
+                  <span>report</span>
+                </div>
+              </div>
+            </FloatCard>
+          </>
+        }
+      >
+        <QuoteButton />
+        <Button href="/quote" tone="outline">
+          See packages and prices
         </Button>
-        <Button href="#quote-form" tone="outline">
-          Ask a question
-        </Button>
-      </PageHeader>
-      <section className="section wrap service-detail">
-        <div className="card service-included" data-reveal>
-          <h2>What startups usually need</h2>
-          <ul className="check-list">
-            {NEEDS.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-          <Button href="/quote" size="md">
-            See packages and prices <ArrowIcon />
-          </Button>
-        </div>
-        <div className="service-explanation" data-reveal>
-          <article>
-            <h2>One team instead of five freelancers</h2>
-            <p>Early companies often piece marketing together from a designer, a developer, an ads freelancer and a friend who writes. The parts rarely fit, and the founder ends up managing all of them.</p>
-            <p>Paertner is one team for the brand, the website or web app, search, social media, advertising and the numbers. You get one plan, one point of contact and one report.</p>
-          </article>
-          <article>
-            <h2>Start small, on purpose</h2>
-            <p>You do not have to buy everything at once. Most startups begin with one package, see what it brings, and add the next piece when the first one has proved itself.</p>
-          </article>
-        </div>
-      </section>
-      <QuoteRequest services={services.map((x) => x.title)} title="Request a free quote for your startup" body="Tell us where the company is today and what you want to reach. We reply with a suggested first step." />
+      </SceneHero>
+      <Marquee items={NEEDS} />
+      <SplitStory
+        picture={stock.intro[1]}
+        badge={
+          <>
+            <b>1</b> team instead of five freelancers
+          </>
+        }
+      >
+        <h2>One team instead of five freelancers</h2>
+        <p>Early companies often piece marketing together from a designer, a developer, an ads freelancer and a friend who writes. The parts rarely fit, and the founder ends up managing all of them.</p>
+        <p>Paertner is one team for the brand, the website or web app, search, social media, advertising and the numbers. You get one plan, one point of contact and one report.</p>
+        <h3>Start small, on purpose</h3>
+        <p>You do not have to buy everything at once. Most startups begin with one package, see what it brings, and add the next piece when the first one has proved itself.</p>
+        <h3>What startups usually need</h3>
+        <ul className="place-chips">
+          {NEEDS.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      </SplitStory>
       <section className="section wrap" aria-labelledby="startup-stages-title">
         <div className="section-head" data-reveal>
           <h2 id="startup-stages-title">What to do at each stage</h2>
         </div>
-        <ol className="steps" data-reveal="stagger">
-          {STAGES.map((step, index) => (
-            <li key={step.title}>
-              <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="info-strip" data-reveal>
-          <strong>What this can look like</strong>
-          <p>A two-person software startup could begin with a one-page site and a clear message, a LinkedIn plan for the founders and a small search campaign on the exact problem it solves, then add articles once the first calls show what buyers ask.</p>
-        </div>
+        <ZigCards items={STAGES} />
+        <PlanPanel>A two-person software startup could begin with a one-page site and a clear message, a LinkedIn plan for the founders and a small search campaign on the exact problem it solves, then add articles once the first calls show what buyers ask.</PlanPanel>
       </section>
       <section className="section wrap" aria-labelledby="startup-services-title">
-        <div className="section-head" data-reveal>
+        <div className="section-head section-head--row" data-reveal>
           <h2 id="startup-services-title">Services for startups</h2>
+          <Button href="/areas" size="md" tone="outline">
+            Areas we serve <ArrowIcon />
+          </Button>
         </div>
-        <div className="row-list" data-reveal="stagger">
-          {services.map((s) => (
-            <a className="row-link" href={"/services/" + s.slug} key={s.id}>
-              <i className="service-icon" aria-hidden>
-                <ServiceIcon service={s.slug} size={20} />
-              </i>
-              <h3>{seoFor(s).heading}</h3>
-              <span>{s.short}</span>
-              <span className="row-arrow" aria-hidden>
-                <ArrowIcon />
-              </span>
-            </a>
-          ))}
-        </div>
-        <Button href="/areas" size="md" tone="outline">
-          Areas we serve <ArrowIcon />
-        </Button>
+        <Rail label="Services for startups" items={services.map((s) => ({ href: "/services/" + s.slug, title: seoFor(s).heading, text: s.short, picture: servicePicture(s), icon: s.slug }))} />
       </section>
       <FaqList faqs={FAQS} title="Questions from startups" />
       <CtaSection site={site} title="Get a quote for *your startup*" />
