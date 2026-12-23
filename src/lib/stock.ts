@@ -72,3 +72,5 @@ export function picture(image: CmsImage, fallback: Picture): Picture {
 
 export const servicePicture = (s: { slug: string; image?: CmsImage }) => picture(s.image, stock.services[s.slug] ?? stock.intro[0]);
 export const postPicture = (post: { slug: string; image?: CmsImage }) => picture(post.image, stock.posts[post.slug] ?? stock.book);
+/** The photo of the region an area page belongs to, read from the end of its address (arlington-va, washington-dc). */
+export const localPicture = (slug: string) => stock.areas[slug.slice(-2).toUpperCase()] ?? stock.areas.VA;

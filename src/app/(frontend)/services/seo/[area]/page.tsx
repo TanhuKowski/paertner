@@ -1,12 +1,12 @@
 import ArrowIcon from "@/components/ArrowIcon";
-import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
-import { Button, CtaSection, FaqList, PageHeader, Photo } from "@/components/ui";
+import { Button, CtaSection, FaqList } from "@/components/ui";
+import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, Route, SceneHero, SplitStory } from "@/components/scene";
 import { SERVICE_GROUP } from "@/lib/quote";
-import { postPicture } from "@/lib/stock";
+import { localPicture, postPicture, stock } from "@/lib/stock";
 import { guidesFor } from "@/lib/service-posts";
 import { LOCAL_PAGES, localPage, localPath } from "@/lib/local-pages";
 
@@ -29,81 +29,79 @@ export default async function LocalSeo({ params }: Props) {
   const guides = guidesFor("seo", posts);
   return (
     <main id="main">
-      <PageHeader crumbs={[{ label: "Services", href: "/services" }, { label: "SEO", href: "/services/seo" }, { label: page.place }]} label="Local SEO" title={heading} intro={page.intro}>
-        <Button href={quote}>
-          Get a quote <ArrowIcon />
+      <SceneHero
+        picture={localPicture(page.slug)}
+        crumbs={[{ label: "Services", href: "/services" }, { label: "SEO", href: "/services/seo" }, { label: page.place }]}
+        eyebrow="Local SEO"
+        title={heading}
+        intro={page.intro}
+        facts={["Google Search and Maps", "Free 30 minute call", "Price agreed before work starts"]}
+        aside={
+          <>
+            <FloatCard title={"Areas we cover in " + page.place}>
+              <ul className="check-list">
+                {page.neighborhoods.slice(0, 5).map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </FloatCard>
+            <FloatCard title="Where we focus first" tilt="b">
+              <ul className="zip-chips">
+                {page.focus.map((f) => (
+                  <li key={f.title}>{f.title}</li>
+                ))}
+              </ul>
+            </FloatCard>
+          </>
+        }
+      >
+        <QuoteButton service={seo?.title}>Ask about SEO</QuoteButton>
+        <Button href={quote} tone="outline">
+          See packages and prices
         </Button>
-        <Button href="/quote#quote-form" tone="outline">
-          Ask about SEO
-        </Button>
-      </PageHeader>
-      <section className="section wrap service-detail">
-        <div className="card service-included" data-reveal>
-          <h2>Areas we cover in {page.place}</h2>
-          <ul className="check-list">
-            {page.neighborhoods.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-          <Button href={quote} size="md">
-            See packages and prices <ArrowIcon />
-          </Button>
-        </div>
-        <div className="service-explanation" data-reveal>
-          <article>
-            <h2>{page.market.heading}</h2>
-            {page.market.paragraphs.map((text, i) => (
-              <p key={i}>{text}</p>
-            ))}
-          </article>
-          <article>
-            <h2>Where we are</h2>
-            <p>{page.base}</p>
-          </article>
-        </div>
-      </section>
-      <section className="section wrap" aria-labelledby="local-focus-title">
-        <div className="section-head" data-reveal>
-          <h2 id="local-focus-title">Where we focus first</h2>
-        </div>
-        <ol className="steps" data-reveal="stagger">
-          {page.focus.map((step, index) => (
-            <li key={step.title}>
-              <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
+      </SceneHero>
+      <Marquee items={page.neighborhoods} />
+      <Marquee items={page.focus.map((f) => f.title)} reverse />
+      <SplitStory picture={stock.services.seo} badge={<>Local SEO in {page.place}</>}>
+        <h2>{page.market.heading}</h2>
+        {page.market.paragraphs.map((text, i) => (
+          <p key={i}>{text}</p>
+        ))}
+        <h3>Areas we cover in {page.place}</h3>
+        <ul className="place-chips">
+          {page.neighborhoods.map((n) => (
+            <li key={n}>{n}</li>
           ))}
-        </ol>
-        <div className="info-strip" data-reveal>
-          <strong>What this can look like</strong>
-          <p>{page.example}</p>
+        </ul>
+        <h3>Where we are</h3>
+        <p>{page.base}</p>
+      </SplitStory>
+      <section className="section wrap" aria-labelledby="local-focus-title">
+        <div className="section-head section-head--row" data-reveal>
+          <h2 id="local-focus-title">Where we focus first</h2>
+          <QuoteButton service={seo?.title} size="md" />
         </div>
+        <Route items={page.focus} icons="focus" />
+        <PlanPanel>{page.example}</PlanPanel>
       </section>
       {seo && (
-        <section className="section wrap service-detail">
-          <div className="card service-included" data-reveal>
-            <h2>What the SEO service includes</h2>
-            <ul className="check-list">
-              {seo.deliverables.map((d, i) => (
-                <li key={i}>{d.label}</li>
-              ))}
-            </ul>
+        <SplitStory flip picture={stock.services["business-analysis"]} badge={<>What the SEO service includes</>}>
+          <h2>How we approach SEO</h2>
+          <p>{seo.approach}</p>
+          <h3>What you get</h3>
+          <p>{seo.outcome}</p>
+          <h3>What the SEO service includes</h3>
+          <ul className="place-chips">
+            {seo.deliverables.map((d, i) => (
+              <li key={i}>{d.label}</li>
+            ))}
+          </ul>
+          <div className="btn-row">
             <Button href="/services/seo" size="md" tone="outline">
               About the SEO service <ArrowIcon />
             </Button>
           </div>
-          <div className="service-explanation" data-reveal>
-            <article>
-              <h2>How we approach SEO</h2>
-              <p>{seo.approach}</p>
-            </article>
-            <article>
-              <h2>What you get</h2>
-              <p>{seo.outcome}</p>
-            </article>
-          </div>
-        </section>
+        </SplitStory>
       )}
       <FaqList faqs={page.faqs} title={`Questions about SEO in ${page.place}`} />
       {guides.length > 0 && (
@@ -111,39 +109,17 @@ export default async function LocalSeo({ params }: Props) {
           <div className="section-head" data-reveal>
             <h2 id="local-guides-title">Guides on local SEO</h2>
           </div>
-          <div className="post-grid">
-            {guides.map((item) => (
-              <a className="post-card card" href={"/blog/" + item.slug} key={item.id}>
-                <span className="post-card-photo">
-                  <Photo picture={postPicture(item)} sizes="(max-width: 760px) 100vw, 33vw" />
-                </span>
-                <span className="post-card-body">
-                  <h3>{item.title}</h3>
-                  <span>{item.excerpt}</span>
-                </span>
-              </a>
-            ))}
-          </div>
+          <Rail label="Guides on local SEO" items={guides.map((item) => ({ href: "/blog/" + item.slug, title: item.title, text: item.excerpt ?? "", picture: postPicture(item) }))} />
         </section>
       )}
       <section className="section wrap" aria-labelledby="local-areas-title">
-        <div className="section-head" data-reveal>
+        <div className="section-head section-head--row" data-reveal>
           <h2 id="local-areas-title">Other areas we serve</h2>
+          <Button href="/areas" size="md" tone="outline">
+            All areas we serve <ArrowIcon />
+          </Button>
         </div>
-        <div className="row-list" data-reveal="stagger">
-          {LOCAL_PAGES.filter((p) => p.slug !== page.slug).map((p) => (
-            <a className="row-link" href={localPath(p)} key={p.slug}>
-              <i className="service-icon" aria-hidden>
-                <ServiceIcon service="seo" size={20} />
-              </i>
-              <h3>SEO services in {p.place}</h3>
-              <span>{p.neighborhoods.slice(0, 3).join(", ")} and more</span>
-              <span className="row-arrow" aria-hidden>
-                <ArrowIcon />
-              </span>
-            </a>
-          ))}
-        </div>
+        <Rail label="Other areas we serve" items={LOCAL_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))} />
       </section>
       <CtaSection site={site} title={`Get a quote for SEO in *${page.place}*`} />
       <JsonLd

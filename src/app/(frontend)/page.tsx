@@ -1,3 +1,4 @@
+import { Route } from "@/components/scene";
 import { CheckCircle, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import ArrowIcon from "@/components/ArrowIcon";
 import ContactForm from "@/components/ContactForm";
@@ -117,15 +118,7 @@ export default async function Home() {
         <div className="section-head" data-reveal>
           <h2 id="method-title">{site.methodTitle}</h2>
         </div>
-        <ol className="steps" data-reveal="stagger">
-          {site.methodSteps.map((step, i) => (
-            <li key={step.title}>
-              <span className="step-number">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <Route items={site.methodSteps} />
       </section>
 
       <CtaBand />
