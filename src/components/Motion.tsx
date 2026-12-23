@@ -27,7 +27,13 @@ export default function Motion() {
       card.style.setProperty("--mx", e.clientX - box.left + "px");
       card.style.setProperty("--my", e.clientY - box.top + "px");
     };
+    // A row of cards gets its end fade only when there is more to pull into view.
+    const rails = () => {
+      for (const rail of document.querySelectorAll<HTMLElement>(".rail")) rail.toggleAttribute("data-scrolls", rail.scrollWidth > rail.clientWidth + 4);
+    };
     progress();
+    rails();
+    addEventListener("resize", rails);
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     document.addEventListener("pointermove", onPointer, { passive: true });
@@ -35,6 +41,7 @@ export default function Motion() {
       cancelAnimationFrame(frame);
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
+      removeEventListener("resize", rails);
       document.removeEventListener("pointermove", onPointer);
     };
   }, [pathname]);

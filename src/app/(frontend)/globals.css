@@ -4660,3 +4660,44 @@ html[data-theme="light"] .qf-items li button:hover {
 .split-copy .btn-row {
   margin-top: 24px;
 }
+
+/* Fixes from the desktop and phone review */
+/* The page behind the quote panel stays still while the panel is open. */
+html:has(.quote-drawer[open]) {
+  overflow: hidden;
+}
+/* Links inside chips fill the chip, so they are easy to tap. */
+.zip-chips li:has(> a) {
+  padding: 0;
+}
+.zip-chips li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 15px;
+}
+/* On narrower desktops the edge tab is slimmer, so it never sits on the content. */
+@media (max-width: 1280px) {
+  .quote-tab {
+    padding: 16px 7px;
+    font-size: 13px;
+    border-radius: 14px 0 0 14px;
+  }
+  .quote-tab:hover {
+    padding-right: 11px;
+  }
+}
+/* A row of cards that fits needs no fade at its end. */
+.rail:not([data-scrolls]) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.rail:not([data-scrolls]) > li:last-child {
+  margin-right: 0;
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  /* On a phone the cards under the hero rise instead of sliding in from the side. */
+  .scene-aside {
+    animation-name: rise-solid;
+  }
+}
