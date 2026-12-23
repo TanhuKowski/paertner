@@ -4,6 +4,7 @@ import { getQuoteCatalog, quoteConfigured } from "@/lib/dashboard-quote";
 import { COMPANY, origin } from "@/lib/seo";
 import { seoFor } from "@/lib/service-seo";
 import { serviceGuides } from "@/lib/service-guides";
+import { AREA_PAGES, areaPath } from "@/lib/area-pages";
 
 /**
  * llms.txt (llmstxt.org): a plain Markdown summary of the site for AI assistants, built from the same content the
@@ -31,6 +32,7 @@ export async function llmsText(full: boolean) {
     `- [Blog](${origin}/blog): practical notes on websites, SEO, social media and campaigns`,
     "",
   ];
+  out.push("## Areas served", "", `Paertner is based in Arlington, Virginia and works remotely with businesses across the United States. These pages cover the Washington, DC area in detail:`, "", ...AREA_PAGES.map((p) => `- [Digital marketing in ${p.place}](${origin}${areaPath(p)}): ZIP codes ${p.zips.join(", ")}`), `- [All areas](${origin}/areas)`, "");
   if (posts.length) out.push("## Articles", "", ...posts.map((p) => `- [${p.title}](${origin}/blog/${p.slug}): ${p.excerpt}`), "");
   if (!full) {
     out.push("## More", "", `- [Full details for AI assistants](${origin}/llms-full.txt): services in depth, packages with prices, and common questions`, "");
