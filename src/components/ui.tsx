@@ -254,6 +254,7 @@ export function Footer({ site, services }: { site: Site; services: { label: stri
             <p className="footer-heading">Company</p>
             <a href="/services">All services</a>
             <a href="/areas">Areas we serve</a>
+            <a href="/startups">For startups</a>
             <a href="/blog">Blog</a>
             <a href="/quote">Get a quote</a>
             <a href="/book">Contact</a>

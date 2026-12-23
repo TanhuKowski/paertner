@@ -30,6 +30,9 @@ export default async function Areas() {
         <Button href="/services" tone="outline">
           See all services
         </Button>
+        <Button href="/startups" tone="ghost">
+          For startups
+        </Button>
       </PageHeader>
       {STATES.map((state) => (
         <section className="section wrap" aria-labelledby={"areas-" + state.key} key={state.key}>
