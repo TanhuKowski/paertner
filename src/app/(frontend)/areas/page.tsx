@@ -1,7 +1,8 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
-import { getSite } from "@/lib/cms";
+import QuoteRequest from "@/components/QuoteRequest";
+import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList, PageHeader } from "@/components/ui";
 import { AREA_PAGES, STATES, areaPath } from "@/lib/area-pages";
@@ -20,7 +21,7 @@ const FAQS = [
 export const generateMetadata = () => meta(TITLE, DESCRIPTION, "/areas");
 
 export default async function Areas() {
-  const site = await getSite();
+  const [site, services] = await Promise.all([getSite(), getServices()]);
   return (
     <main id="main">
       <PageHeader crumbs={[{ label: "Areas" }]} label="Areas" title={HEADING} intro="We are based in Arlington, Virginia and work with startups, established companies and local businesses across the Washington area. Each page below covers one place: its neighborhoods and ZIP codes, how its market works and what we would do first.">
@@ -74,6 +75,7 @@ export default async function Areas() {
           ))}
         </div>
       </section>
+      <QuoteRequest services={services.map((x) => x.title)} />
       <FaqList faqs={FAQS} title="Questions about where we work" />
       <CtaSection site={site} />
       <JsonLd

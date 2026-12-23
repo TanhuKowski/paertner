@@ -1,6 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
+import QuoteRequest from "@/components/QuoteRequest";
 import { serviceGuides } from "@/lib/service-guides";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getPosts, getServices, getSite, cms } from "@/lib/cms";
@@ -44,7 +45,7 @@ export default async function Service({ params }: Props) {
         <Button href={quote}>
           Get a quote <ArrowIcon />
         </Button>
-        <Button href={"/book?service=" + encodeURIComponent(s.title)} tone="outline">
+        <Button href="#quote-form" tone="outline">
           Ask about {name}
         </Button>
       </PageHeader>
@@ -82,6 +83,7 @@ export default async function Service({ params }: Props) {
           )}
         </div>
       </section>
+      <QuoteRequest services={services.map((x) => x.title)} selected={s.title} title={`Request a free quote for ${name}`} />
       {guide && (
         <section className="section wrap" aria-labelledby="service-process-title">
           <div className="section-head" data-reveal>

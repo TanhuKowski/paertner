@@ -1,6 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
+import QuoteRequest from "@/components/QuoteRequest";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList, PageHeader } from "@/components/ui";
@@ -47,7 +48,7 @@ export default async function Startups() {
         <Button href="/quote">
           Get a quote <ArrowIcon />
         </Button>
-        <Button href={"/book?service=" + encodeURIComponent("Digital Marketing")} tone="outline">
+        <Button href="#quote-form" tone="outline">
           Ask a question
         </Button>
       </PageHeader>
@@ -75,6 +76,7 @@ export default async function Startups() {
           </article>
         </div>
       </section>
+      <QuoteRequest services={services.map((x) => x.title)} title="Request a free quote for your startup" body="Tell us where the company is today and what you want to reach. We reply with a suggested first step." />
       <section className="section wrap" aria-labelledby="startup-stages-title">
         <div className="section-head" data-reveal>
           <h2 id="startup-stages-title">What to do at each stage</h2>

@@ -1,6 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
+import QuoteRequest from "@/components/QuoteRequest";
 import { notFound } from "next/navigation";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
@@ -33,7 +34,7 @@ export default async function AreaMarketing({ params }: Props) {
         <Button href={quote}>
           Get a quote <ArrowIcon />
         </Button>
-        <Button href={"/book?service=" + encodeURIComponent("Digital Marketing")} tone="outline">
+        <Button href="#quote-form" tone="outline">
           Ask a question
         </Button>
       </PageHeader>
@@ -64,6 +65,7 @@ export default async function AreaMarketing({ params }: Props) {
           </article>
         </div>
       </section>
+      <QuoteRequest services={services.map((x) => x.title)} selected={services.find((x) => x.slug === "digital-marketing")?.title} title={`Request a free quote in ${page.place}`} />
       <section className="section wrap" aria-labelledby="area-who-title">
         <div className="section-head" data-reveal>
           <h2 id="area-who-title">Who we work with in {page.place}</h2>
