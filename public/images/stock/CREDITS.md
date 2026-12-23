@@ -36,3 +36,4 @@ to WebP with sharp. No generated images are used on the site.
 | post-keyword-research.webp | https://commons.wikimedia.org/wiki/File:Magnfying_glass_book_globe.jpg (CC0, public domain, Unsplash; added 2026-12-20) |
 | post-social-platforms.webp | https://commons.wikimedia.org/wiki/File:Person_snapping_food_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-21) |
 | post-lead-tracking.webp | https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg (CC0, public domain, Pixabay; added 2026-12-22) |
+| post-service-page.webp | https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg (CC0, public domain, Unsplash; added 2026-12-23) |
