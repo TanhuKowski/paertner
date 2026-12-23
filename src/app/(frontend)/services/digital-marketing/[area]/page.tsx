@@ -1,7 +1,7 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import JsonLd from "@/components/JsonLd";
 import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, SceneHero, SplitStory, Route } from "@/components/scene";
-import { servicePicture, stock } from "@/lib/stock";
+import { localPicture, servicePicture, stock } from "@/lib/stock";
 import { notFound } from "next/navigation";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function AreaMarketing({ params }: Props) {
   return (
     <main id="main">
       <SceneHero
-        picture={stock.areas[page.state]}
+        picture={localPicture(page.slug)}
         crumbs={crumbs}
         eyebrow={"Digital marketing in " + STATE_NAME[page.state]}
         title={heading}
@@ -104,7 +104,7 @@ export default async function AreaMarketing({ params }: Props) {
         <Rail
           label={"Services for " + page.place + " businesses"}
           items={[
-            ...(localSeo ? [{ href: localPath(localSeo), title: "Local SEO in " + localSeo.place, text: "How local search works here and where we focus first", picture: stock.areas[page.state], icon: "seo" }] : []),
+            ...(localSeo ? [{ href: localPath(localSeo), title: "Local SEO in " + localSeo.place, text: "How local search works here and where we focus first", picture: localPicture(page.slug), icon: "seo" }] : []),
             ...services.map((s) => ({ href: "/services/" + s.slug, title: seoFor(s).heading, text: s.short, picture: servicePicture(s), icon: s.slug })),
           ]}
         />
@@ -119,7 +119,7 @@ export default async function AreaMarketing({ params }: Props) {
         </div>
         <Rail
           label="Other areas we serve"
-          items={AREA_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: stock.areas[p.state] }))}
+          items={AREA_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))}
         />
       </section>
       <CtaSection site={site} title={`Get a quote for marketing in *${page.place}*`} />

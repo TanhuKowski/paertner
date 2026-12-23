@@ -40,3 +40,6 @@ to WebP with sharp. No generated images are used on the site.
 | area-va.webp | https://commons.wikimedia.org/wiki/File:Rosslyn_from_Key_Bridge.jpg (CC0, public domain; cropped; added 2026-12-23) |
 | area-dc.webp | https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_area_west_of_the_National_Mall,_Washington,_D.C_LCCN2011632231.tif (public domain, Carol M. Highsmith, Library of Congress; added 2026-12-23) |
 | area-md.webp | https://commons.wikimedia.org/wiki/File:New_shopping_and_restaurant_row_in_suburban_Silver_Spring,_Maryland,_near_Washington,_D.C_LCCN2011634306.tif (public domain, Carol M. Highsmith, Library of Congress; cropped; added 2026-12-23) |
+| area-tysons.webp | https://commons.wikimedia.org/wiki/File:Clark_Construction_-_The_BORO_in_Tysons_VA_Looking_Northeast.jpg (CC0, public domain; cropped; added 2026-12-23) |
+| area-reston.webp | https://commons.wikimedia.org/wiki/File:Line_of_Highrises_at_Reston_Town_Center.jpg (public domain; cropped; added 2026-12-23) |
+| area-bethesda.webp | https://commons.wikimedia.org/wiki/File:NIH_campus_-_aerial_(1).jpg (public domain, National Cancer Institute; cropped; added 2026-12-23) |

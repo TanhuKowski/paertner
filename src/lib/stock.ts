@@ -27,6 +27,12 @@ export const stock = {
     DC: p("area-dc", "An aerial view of Washington, DC west of the National Mall"),
     MD: p("area-md", "Office buildings above downtown Silver Spring, Maryland"),
   } as Record<string, Picture>,
+  // Places that have a photo of their own. The others show the photo of their region.
+  places: {
+    "mclean-tysons-va": p("area-tysons", "An aerial view of new towers in Tysons, Virginia"),
+    "reston-va": p("area-reston", "A line of office buildings at Reston Town Center, Virginia"),
+    "bethesda-md": p("area-bethesda", "An aerial view of the National Institutes of Health campus in Bethesda, Maryland"),
+  } as Record<string, Picture>,
   services: {
     "business-analysis": p("service-business-analysis", "A team mapping a process with sticky notes on a table"),
     "digital-marketing": p("service-digital-marketing", "Two marketers planning a strategy on a chalkboard"),
@@ -72,5 +78,5 @@ export function picture(image: CmsImage, fallback: Picture): Picture {
 
 export const servicePicture = (s: { slug: string; image?: CmsImage }) => picture(s.image, stock.services[s.slug] ?? stock.intro[0]);
 export const postPicture = (post: { slug: string; image?: CmsImage }) => picture(post.image, stock.posts[post.slug] ?? stock.book);
-/** The photo of the region an area page belongs to, read from the end of its address (arlington-va, washington-dc). */
-export const localPicture = (slug: string) => stock.areas[slug.slice(-2).toUpperCase()] ?? stock.areas.VA;
+/** The photo of a place when it has one, otherwise of its region, read from the end of its address (arlington-va, washington-dc). */
+export const localPicture = (slug: string) => stock.places[slug] ?? stock.areas[slug.slice(-2).toUpperCase()] ?? stock.areas.VA;
