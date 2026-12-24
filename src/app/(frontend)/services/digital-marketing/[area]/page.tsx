@@ -9,7 +9,8 @@ import { Button, CtaSection, FaqList } from "@/components/ui";
 import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
 import { AREA_PAGES, areaPage, areaPath } from "@/lib/area-pages";
-import { localPage, localPath } from "@/lib/local-pages";
+import { SERVICE_WORDS, serviceAreaPath } from "@/lib/service-areas";
+import { hasZipPage, zipPath } from "@/lib/zip-pages";
 
 const STATE_NAME = { VA: "Northern Virginia", DC: "Washington, DC", MD: "Maryland" } as const;
 const SIDE_PHOTOS = [stock.services["digital-marketing"], stock.intro[0], stock.services["social-media"], stock.intro[1], stock.services["websites-web-apps"]];
@@ -31,7 +32,6 @@ export default async function AreaMarketing({ params }: Props) {
   const marketing = services.find((x) => x.slug === "digital-marketing")?.title;
   const quote = SERVICE_GROUP["digital-marketing"] ? "/quote?group=" + SERVICE_GROUP["digital-marketing"] : "/quote";
   const heading = "Digital marketing services in " + page.place;
-  const localSeo = page.seoSlug ? localPage(page.seoSlug) : undefined;
   const crumbs = [{ label: "Services", href: "/services" }, { label: "Digital marketing", href: "/services/digital-marketing" }, { label: page.place }];
   return (
     <main id="main">
@@ -47,7 +47,7 @@ export default async function AreaMarketing({ params }: Props) {
             <FloatCard title={"ZIP codes we cover in " + page.place}>
               <ul className="zip-chips">
                 {page.zips.map((z) => (
-                  <li key={z}>{z}</li>
+                  <li key={z}>{hasZipPage(z) ? <a href={zipPath(z)}>{z}</a> : z}</li>
                 ))}
               </ul>
             </FloatCard>
@@ -104,8 +104,9 @@ export default async function AreaMarketing({ params }: Props) {
         <Rail
           label={"Services for " + page.place + " businesses"}
           items={[
-            ...(localSeo ? [{ href: localPath(localSeo), title: "Local SEO in " + localSeo.place, text: "How local search works here and where we focus first", picture: localPicture(page.slug), icon: "seo" }] : []),
-            ...services.map((s) => ({ href: "/services/" + s.slug, title: seoFor(s).heading, text: s.short, picture: servicePicture(s), icon: s.slug })),
+            ...services
+              .filter((s) => s.slug !== "digital-marketing")
+              .map((s) => ({ href: serviceAreaPath(s.slug, page.slug), title: (SERVICE_WORDS[s.slug]?.heading ?? seoFor(s).heading) + " in " + page.place, text: s.short, picture: servicePicture(s), icon: s.slug })),
           ]}
         />
       </section>

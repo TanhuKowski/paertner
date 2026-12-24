@@ -10,8 +10,8 @@ import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
 import { localPicture, postPicture, servicePicture, stock } from "@/lib/stock";
 import { guidesFor } from "@/lib/service-posts";
-import { LOCAL_PAGES, localPath } from "@/lib/local-pages";
-import { AREA_PAGES, areaPath } from "@/lib/area-pages";
+import { AREA_PAGES } from "@/lib/area-pages";
+import { SERVICE_WORDS, serviceAreaPath } from "@/lib/service-areas";
 
 const SIDE_PHOTOS = [stock.intro[0], stock.intro[1], stock.intro[2], stock.book];
 
@@ -116,25 +116,18 @@ export default async function Service({ params }: Props) {
           <Rail label={"Guides on " + name} items={guides.map((item) => ({ href: "/blog/" + item.slug, title: item.title, text: item.excerpt ?? "", picture: postPicture(item) }))} />
         </section>
       )}
-      {s.slug === "digital-marketing" && (
-        <section className="section wrap" aria-labelledby="marketing-areas-title">
-          <div className="section-head section-head--row" data-reveal>
-            <h2 id="marketing-areas-title">Digital marketing by area</h2>
-            <Button href="/areas" size="md" tone="outline">
-              All areas we serve <ArrowIcon />
-            </Button>
-          </div>
-          <Rail label="Digital marketing by area" items={AREA_PAGES.map((p) => ({ href: areaPath(p), title: "Digital marketing in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))} />
-        </section>
-      )}
-      {s.slug === "seo" && (
-        <section className="section wrap" aria-labelledby="local-areas-title">
-          <div className="section-head" data-reveal>
-            <h2 id="local-areas-title">Local SEO by area</h2>
-          </div>
-          <Rail label="Local SEO by area" items={LOCAL_PAGES.map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))} />
-        </section>
-      )}
+      <section className="section wrap" aria-labelledby="service-areas-title">
+        <div className="section-head section-head--row" data-reveal>
+          <h2 id="service-areas-title">{seo.heading} by area</h2>
+          <Button href="/areas" size="md" tone="outline">
+            All areas we serve <ArrowIcon />
+          </Button>
+        </div>
+        <Rail
+          label={seo.heading + " by area"}
+          items={AREA_PAGES.map((p) => ({ href: serviceAreaPath(s.slug, p.slug), title: (SERVICE_WORDS[s.slug]?.heading ?? seo.heading) + " in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))}
+        />
+      </section>
       <section className="section wrap" aria-labelledby="related-title">
         <div className="section-head" data-reveal>
           <h2 id="related-title">Related services</h2>
