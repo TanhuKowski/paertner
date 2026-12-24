@@ -1,7 +1,7 @@
 /** The guides shown on each service page, most relevant first. Slugs of posts that are not published are skipped. */
 export const SERVICE_POSTS: Record<string, string[]> = {
   seo: ["local-seo-checklist-for-small-businesses", "local-keyword-research-for-small-business", "how-to-optimize-google-business-profile", "how-long-does-seo-take", "how-to-get-more-google-reviews", "seo-starts-with-customer-questions"],
-  "paid-media": ["google-ads-vs-seo-for-small-business", "how-to-track-where-leads-come-from", "connect-campaigns-to-useful-landing-pages", "how-much-does-digital-marketing-cost-for-a-small-business"],
+  "paid-media": ["google-ads-vs-seo-for-small-business", "how-to-set-a-google-ads-budget", "how-to-track-where-leads-come-from", "connect-campaigns-to-useful-landing-pages", "how-much-does-digital-marketing-cost-for-a-small-business"],
   "websites-web-apps": ["small-business-website-checklist", "how-to-write-a-service-page", "a-better-website-starts-with-a-clearer-brief", "connect-campaigns-to-useful-landing-pages"],
   "social-media": ["which-social-media-platforms-for-small-business", "build-a-sustainable-social-content-rhythm", "how-to-get-more-google-reviews", "how-to-optimize-google-business-profile"],
   "brand-content": ["a-recognizable-brand-voice-needs-practical-rules", "how-to-write-a-service-page", "build-a-sustainable-social-content-rhythm", "seo-starts-with-customer-questions"],

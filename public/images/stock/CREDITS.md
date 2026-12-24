@@ -43,3 +43,4 @@ to WebP with sharp. No generated images are used on the site.
 | area-tysons.webp | https://commons.wikimedia.org/wiki/File:Clark_Construction_-_The_BORO_in_Tysons_VA_Looking_Northeast.jpg (CC0, public domain; cropped; added 2026-12-23) |
 | area-reston.webp | https://commons.wikimedia.org/wiki/File:Line_of_Highrises_at_Reston_Town_Center.jpg (public domain; cropped; added 2026-12-23) |
 | area-bethesda.webp | https://commons.wikimedia.org/wiki/File:NIH_campus_-_aerial_(1).jpg (public domain, National Cancer Institute; cropped; added 2026-12-23) |
+| post-ads-budget.webp | https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg (CC0, public domain, Unsplash; cropped; added 2026-12-24) |
