@@ -4701,38 +4701,3 @@ html:has(.quote-drawer[open]) {
     animation-name: rise-solid;
   }
 }
-
-/* Areas hub: every service and ZIP code of each area */
-.area-matrix {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
-}
-.area-matrix-card {
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.area-matrix-card h3 {
-  font-size: 20px;
-}
-.area-matrix-card h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-.area-matrix-card h3 a:hover {
-  color: var(--accent);
-}
-.zip-chips--quiet li {
-  font-size: 13px;
-  opacity: 0.85;
-}
-.area-matrix-card .zip-chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
