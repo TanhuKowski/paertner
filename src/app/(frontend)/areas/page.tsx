@@ -1,13 +1,14 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
-import { FloatCard, Marquee, QuoteButton, Rail, SceneHero, SplitStory } from "@/components/scene";
-import { localPicture, stock } from "@/lib/stock";
+import { FloatCard, Marquee, QuoteButton, SceneHero, SplitStory } from "@/components/scene";
+import { stock } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
 import { AREA_PAGES, STATES, areaPath } from "@/lib/area-pages";
-import { LOCAL_PAGES, localPath } from "@/lib/local-pages";
+import { serviceAreaPath } from "@/lib/service-areas";
+import { hasZipPage, zipPath } from "@/lib/zip-pages";
 
 const TITLE = "Areas we serve: Washington, DC, Virginia and Maryland";
 const HEADING = "Digital marketing for Washington, DC, Northern Virginia and Maryland";
@@ -104,11 +105,31 @@ export default async function Areas() {
           </SplitStory>
         );
       })}
-      <section className="section wrap" aria-labelledby="areas-seo">
+      <section className="section wrap" aria-labelledby="areas-services">
         <div className="section-head" data-reveal>
-          <h2 id="areas-seo">Local SEO by area</h2>
+          <h2 id="areas-services">Every service in every area</h2>
         </div>
-        <Rail label="Local SEO by area" items={LOCAL_PAGES.map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug), icon: "seo" }))} />
+        <div className="area-matrix" data-reveal="stagger">
+          {AREA_PAGES.map((p) => (
+            <article className="area-matrix-card" key={p.slug}>
+              <h3>
+                <a href={areaPath(p)}>{p.place}</a>
+              </h3>
+              <ul className="zip-chips" aria-label={"Services in " + p.place}>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <a href={serviceAreaPath(s.slug, p.slug)}>{s.title}</a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="zip-chips zip-chips--quiet" aria-label={"ZIP codes in " + p.place}>
+                {p.zips.map((z) => (
+                  <li key={z}>{hasZipPage(z) ? <a href={zipPath(z)}>{z}</a> : z}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </section>
       <FaqList faqs={FAQS} title="Questions about where we work" />
       <CtaSection site={site} />

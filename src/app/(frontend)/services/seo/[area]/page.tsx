@@ -1,6 +1,6 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import JsonLd from "@/components/JsonLd";
-import { notFound } from "next/navigation";
+import ServiceAreaPage, { serviceAreaMeta } from "@/components/ServiceAreaPage";
 import { getPosts, getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
@@ -13,14 +13,16 @@ import { LOCAL_PAGES, localPage, localPath } from "@/lib/local-pages";
 type Props = { params: Promise<{ area: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const page = localPage((await params).area);
-  if (!page) notFound();
+  const { area } = await params;
+  const page = localPage(area);
+  if (!page) return serviceAreaMeta("seo", area);
   return meta(page.title, page.description, localPath(page));
 }
 
 export default async function LocalSeo({ params }: Props) {
-  const page = localPage((await params).area);
-  if (!page) notFound();
+  const { area } = await params;
+  const page = localPage(area);
+  if (!page) return <ServiceAreaPage service="seo" area={area} />;
   const [services, site, posts] = await Promise.all([getServices(), getSite(), getPosts()]);
   const seo = services.find((s) => s.slug === "seo");
   const path = localPath(page);
