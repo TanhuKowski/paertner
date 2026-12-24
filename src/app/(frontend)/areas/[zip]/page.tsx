@@ -3,7 +3,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { FloatCard, Marquee, QuoteButton, Rail, SceneHero, SplitStory } from "@/components/scene";
-import { localPicture, servicePicture } from "@/lib/stock";
+import { servicePicture, zipPicture } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
@@ -43,7 +43,7 @@ export default async function ZipArea({ params }: Props) {
   return (
     <main id="main">
       <SceneHero
-        picture={localPicture(area.slug)}
+        picture={zipPicture(zip, area.slug)}
         crumbs={crumbs}
         eyebrow={`ZIP code ${zip}`}
         title={heading}
@@ -140,7 +140,7 @@ export default async function ZipArea({ params }: Props) {
             label={"Other ZIP codes in " + area.place}
             items={nearbyPages.map((z) => {
               const other = zipPage(area.slug + "-" + z);
-              return { href: zipPath(z), title: area.place + " " + z, text: other ? listOf(other.places) : "", picture: localPicture(area.slug) };
+              return { href: zipPath(z), title: area.place + " " + z, text: other ? listOf(other.places) : "", picture: zipPicture(z, area.slug) };
             })}
           />
         </section>

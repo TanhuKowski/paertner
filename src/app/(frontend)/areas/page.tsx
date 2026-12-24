@@ -2,7 +2,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import ServiceIcon from "@/components/ServiceIcon";
 import JsonLd from "@/components/JsonLd";
 import { FloatCard, Marquee, QuoteButton, SceneHero, SplitStory } from "@/components/scene";
-import { stock } from "@/lib/stock";
+import { areasHubPicture, stock } from "@/lib/stock";
 import { getServices, getSite } from "@/lib/cms";
 import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
@@ -25,7 +25,7 @@ export default async function Areas() {
   return (
     <main id="main">
       <SceneHero
-        picture={stock.areas.DC}
+        picture={areasHubPicture()}
         crumbs={[{ label: "Areas" }]}
         eyebrow="Areas we serve"
         title={HEADING}

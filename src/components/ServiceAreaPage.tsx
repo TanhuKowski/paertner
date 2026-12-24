@@ -8,7 +8,7 @@ import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, Route, SceneHero, Spl
 import { SERVICE_GROUP } from "@/lib/quote";
 import { seoFor } from "@/lib/service-seo";
 import { serviceGuides } from "@/lib/service-guides";
-import { localPicture, servicePicture } from "@/lib/stock";
+import { localPicture, pairPicture, servicePicture } from "@/lib/stock";
 import { AREA_PAGES, areaPage, type AreaPage } from "@/lib/area-pages";
 import { SERVICE_WORDS, angleFor, isGenericPair, serviceAreaPath } from "@/lib/service-areas";
 import { zipPath, hasZipPage } from "@/lib/zip-pages";
@@ -32,7 +32,7 @@ export async function serviceAreaMeta(service: string, areaSlug: string) {
   const found = await find(service, areaSlug);
   if (!found) notFound();
   const { area, s } = found;
-  return meta(headingFor(s.slug, s.title, area), descriptionFor(s.slug, s.title, area), serviceAreaPath(s.slug, area.slug), servicePicture(s).src);
+  return meta(headingFor(s.slug, s.title, area), descriptionFor(s.slug, s.title, area), serviceAreaPath(s.slug, area.slug), pairPicture(s.slug, area.slug).src);
 }
 
 /** One service in one area: the service's own copy, the area's copy and a paragraph written for the pair. */
@@ -53,7 +53,7 @@ export default async function ServiceAreaPage({ service, area: areaSlug }: { ser
   return (
     <main id="main">
       <SceneHero
-        picture={localPicture(area.slug)}
+        picture={pairPicture(s.slug, area.slug)}
         crumbs={crumbs}
         eyebrow={s.title + " in " + STATE_NAME[area.state]}
         title={heading}
@@ -149,7 +149,7 @@ export default async function ServiceAreaPage({ service, area: areaSlug }: { ser
         </div>
         <Rail
           label={w.heading + " in other areas"}
-          items={AREA_PAGES.filter((p) => p.slug !== area.slug).map((p) => ({ href: serviceAreaPath(s.slug, p.slug), title: w.heading + " in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))}
+          items={AREA_PAGES.filter((p) => p.slug !== area.slug).map((p) => ({ href: serviceAreaPath(s.slug, p.slug), title: w.heading + " in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: pairPicture(s.slug, p.slug) }))}
         />
       </section>
       <CtaSection site={site} title={`Get a quote for ${w.name} in *${area.place}*`} />

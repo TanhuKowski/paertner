@@ -5,6 +5,7 @@
  */
 import blur from "./stock-blur.json";
 import sizes from "./stock-widths.json";
+import covers from "./stock-covers.json";
 
 export type Picture = { src: string; alt: string; blur?: string; widths?: number[] };
 type CmsImage = { url?: string | null; alt?: string | null; filename?: string | null } | number | null | undefined;
@@ -32,6 +33,11 @@ export const stock = {
     "mclean-tysons-va": p("area-tysons", "An aerial view of new towers in Tysons, Virginia"),
     "reston-va": p("area-reston", "A line of office buildings at Reston Town Center, Virginia"),
     "bethesda-md": p("area-bethesda", "An aerial view of the National Institutes of Health campus in Bethesda, Maryland"),
+    // Scenes, not views of the place itself: the alt text says what is shown.
+    "alexandria-va": p("area-alexandria", (covers as Record<string, string>)["area-alexandria"]),
+    "fairfax-va": p("area-fairfax", (covers as Record<string, string>)["area-fairfax"]),
+    "falls-church-va": p("area-falls-church", (covers as Record<string, string>)["area-falls-church"]),
+    "rockville-md": p("area-rockville", (covers as Record<string, string>)["area-rockville"]),
   } as Record<string, Picture>,
   services: {
     "business-analysis": p("service-business-analysis", "A team mapping a process with sticky notes on a table"),
@@ -52,7 +58,7 @@ export const stock = {
   "which-social-media-platforms-for-small-business": p("post-social-platforms", "Hands holding a phone to photograph plates of food on a cafe table"),
   "how-to-track-where-leads-come-from": p("post-lead-tracking", "A laptop on a desk showing charts and graphs"),
   "how-to-write-a-service-page": p("post-service-page", "A fountain pen writing on lined paper"),
-  "how-to-set-a-google-ads-budget": p("post-ads-budget", "A calculator, an open notebook and a laptop on a desk"),
+  "how-to-set-a-google-ads-budget": p("post-ads-budget", "Letter tiles spelling digital marketing on a wooden table"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),
     "how-much-does-digital-marketing-cost-for-a-small-business": p("post-marketing-cost", "A calculator, an open notebook and a laptop on a desk"),
@@ -81,3 +87,13 @@ export const servicePicture = (s: { slug: string; image?: CmsImage }) => picture
 export const postPicture = (post: { slug: string; image?: CmsImage }) => picture(post.image, stock.posts[post.slug] ?? stock.book);
 /** The photo of a place when it has one, otherwise of its region, read from the end of its address (arlington-va, washington-dc). */
 export const localPicture = (slug: string) => stock.places[slug] ?? stock.areas[slug.slice(-2).toUpperCase()] ?? stock.areas.VA;
+
+/**
+ * Every service-in-area page, ZIP page and the areas page has a cover of its own (stock-covers.json: file name and alt text).
+ * A page without one falls back to the photo of its place.
+ */
+const cover = (name: string): Picture | undefined => ((covers as Record<string, string>)[name] ? p(name, (covers as Record<string, string>)[name]) : undefined);
+const COVER_KEY: Record<string, string> = { "websites-web-apps": "web", seo: "seo", "social-media": "social", "paid-media": "ads", "brand-content": "brand", "business-analysis": "ba" };
+export const pairPicture = (service: string, area: string) => cover("sa-" + COVER_KEY[service] + "-" + area) ?? localPicture(area);
+export const zipPicture = (zip: string, area: string) => cover("zip-" + zip) ?? localPicture(area);
+export const areasHubPicture = () => cover("areas-hub") ?? stock.areas.DC;
