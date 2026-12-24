@@ -6,7 +6,7 @@ import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
 import { FloatCard, Marquee, PlanPanel, QuoteButton, Rail, Route, SceneHero, SplitStory } from "@/components/scene";
 import { SERVICE_GROUP } from "@/lib/quote";
-import { localPicture, postPicture, stock } from "@/lib/stock";
+import { pairPicture, postPicture, stock } from "@/lib/stock";
 import { guidesFor } from "@/lib/service-posts";
 import { LOCAL_PAGES, localPage, localPath } from "@/lib/local-pages";
 
@@ -32,7 +32,7 @@ export default async function LocalSeo({ params }: Props) {
   return (
     <main id="main">
       <SceneHero
-        picture={localPicture(page.slug)}
+        picture={pairPicture("seo", page.slug)}
         crumbs={[{ label: "Services", href: "/services" }, { label: "SEO", href: "/services/seo" }, { label: page.place }]}
         eyebrow="Local SEO"
         title={heading}
@@ -121,7 +121,7 @@ export default async function LocalSeo({ params }: Props) {
             All areas we serve <ArrowIcon />
           </Button>
         </div>
-        <Rail label="Other areas we serve" items={LOCAL_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: localPicture(p.slug) }))} />
+        <Rail label="Other areas we serve" items={LOCAL_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: localPath(p), title: "SEO services in " + p.place, text: p.neighborhoods.slice(0, 3).join(", ") + " and more", picture: pairPicture("seo", p.slug) }))} />
       </section>
       <CtaSection site={site} title={`Get a quote for SEO in *${page.place}*`} />
       <JsonLd
