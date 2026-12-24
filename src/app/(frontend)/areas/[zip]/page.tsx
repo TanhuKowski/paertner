@@ -9,7 +9,7 @@ import { abs, breadcrumbLd, faqLd, meta, webPageLd } from "@/lib/seo";
 import { Button, CtaSection, FaqList } from "@/components/ui";
 import { areaPath } from "@/lib/area-pages";
 import { SERVICE_WORDS, serviceAreaPath } from "@/lib/service-areas";
-import { ZIP_PAGES, listOf, zipPage, zipPath, type ZipPage } from "@/lib/zip-pages";
+import { ZIP_PAGES, hasZipPage, listOf, zipPage, zipPath, type ZipPage } from "@/lib/zip-pages";
 
 type Props = { params: Promise<{ zip: string }> };
 
@@ -31,6 +31,7 @@ export default async function ZipArea({ params }: Props) {
   const heading = headingFor(page);
   const description = descriptionFor(page);
   const nearby = area.zips.filter((z) => z !== zip);
+  const nearbyPages = nearby.filter(hasZipPage);
   const crumbs = [{ label: "Areas", href: "/areas" }, { label: area.place, href: areaPath(area) }, { label: zip }];
   const names = services.map((s) => SERVICE_WORDS[s.slug]?.name ?? s.title.toLowerCase());
   const faqs = [
@@ -61,9 +62,7 @@ export default async function ZipArea({ params }: Props) {
               <FloatCard title={"Other " + area.place + " ZIP codes"} tilt="b">
                 <ul className="zip-chips">
                   {nearby.map((z) => (
-                    <li key={z}>
-                      <a href={zipPath(z)}>{z}</a>
-                    </li>
+                    <li key={z}>{hasZipPage(z) ? <a href={zipPath(z)}>{z}</a> : z}</li>
                   ))}
                 </ul>
               </FloatCard>
@@ -129,7 +128,7 @@ export default async function ZipArea({ params }: Props) {
         </p>
       </SplitStory>
       <FaqList faqs={faqs} title={`Questions about working with us in ${zip}`} />
-      {nearby.length > 0 && (
+      {nearbyPages.length > 0 && (
         <section className="section wrap" aria-labelledby="zip-nearby-title">
           <div className="section-head section-head--row" data-reveal>
             <h2 id="zip-nearby-title">Other ZIP codes in {area.place}</h2>
@@ -139,7 +138,7 @@ export default async function ZipArea({ params }: Props) {
           </div>
           <Rail
             label={"Other ZIP codes in " + area.place}
-            items={nearby.map((z) => {
+            items={nearbyPages.map((z) => {
               const other = zipPage(area.slug + "-" + z);
               return { href: zipPath(z), title: area.place + " " + z, text: other ? listOf(other.places) : "", picture: localPicture(area.slug) };
             })}

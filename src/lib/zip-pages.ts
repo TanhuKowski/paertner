@@ -1,5 +1,5 @@
 /**
- * A page for every ZIP code named on the Virginia and Maryland area pages, at /areas/<area>-<zip>.
+ * A page for the larger ZIP codes named on the Virginia and Maryland area pages, at /areas/<area>-<zip>.
  * Washington, DC ZIP codes have no page of their own (owner's decision, 2026-12-24).
  * The places listed for each ZIP code are the better known ones in or mostly in it. About two thirds were checked
  * against public ZIP code references on 2026-12-24; neighborhood edges rarely follow ZIP lines exactly.
@@ -65,8 +65,21 @@ export const ZIP_PLACES: Record<string, string[]> = {
 
 export type ZipPage = { zip: string; slug: string; area: AreaPage; places: string[] };
 
+/** Only the main business districts get a page (owner's decision, 2026-12-24); the other ZIP codes stay as plain text. */
+export const BIG_ZIPS = new Set([
+  "22201", "22202", "22203", "22209", // Arlington
+  "22314", "22301", "22304", // Alexandria
+  "22030", "22033", // Fairfax
+  "22046", "22041", // Falls Church
+  "22102", "22101", "22182", // McLean and Tysons
+  "20190", "20191", // Reston
+  "20814", "20817", // Bethesda
+  "20910", "20902", // Silver Spring
+  "20850", "20852", // Rockville
+]);
+
 export const ZIP_PAGES: ZipPage[] = AREA_PAGES.filter((a) => a.state !== "DC").flatMap((area) =>
-  area.zips.map((zip) => ({ zip, slug: area.slug + "-" + zip, area, places: ZIP_PLACES[zip] ?? [] })),
+  area.zips.filter((zip) => BIG_ZIPS.has(zip)).map((zip) => ({ zip, slug: area.slug + "-" + zip, area, places: ZIP_PLACES[zip] ?? [] })),
 );
 
 const BY_ZIP = new Map(ZIP_PAGES.map((p) => [p.zip, p]));
