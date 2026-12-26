@@ -60,6 +60,7 @@ export const stock = {
   "how-to-write-a-service-page": p("post-service-page", "A fountain pen writing on lined paper"),
   "how-to-set-a-google-ads-budget": p("post-ads-budget", "Letter tiles spelling digital marketing on a wooden table"),
   "how-to-respond-to-negative-reviews": p("post-negative-reviews", "The Google search page open on a screen"),
+  "google-ads-negative-keywords": p("post-negative-keywords", "A laptop on a glass desk showing an analytics dashboard"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),
     "how-much-does-digital-marketing-cost-for-a-small-business": p("post-marketing-cost", "A calculator, an open notebook and a laptop on a desk"),
