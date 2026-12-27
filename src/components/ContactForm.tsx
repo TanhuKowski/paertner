@@ -3,6 +3,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import { useEffect, useRef, useState } from "react";
 import Select from "@/components/Select";
 import ServiceIcon from "@/components/ServiceIcon";
+import Captcha from "@/components/Captcha";
 export default function ContactForm({
   services,
   selected = "",
@@ -29,6 +30,8 @@ export default function ContactForm({
     if (message && !sent) statusRef.current?.scrollIntoView({ block: "nearest" });
   }, [message, sent]);
   const [busy, setBusy] = useState(false);
+  // A robot check answer is accepted once: a new box after every send.
+  const [round, setRound] = useState(0);
   return (
     <form
       className={"contact-form" + (compact ? " contact-form--compact" : "")}
@@ -40,6 +43,12 @@ export default function ContactForm({
         setBusy(true);
         setStatus("");
         const form = e.currentTarget;
+        if (!new FormData(form).get("captcha")) {
+          setStatus("error");
+          setMessage("Please tick \"I am not a robot\" and wait for the check to finish.");
+          setBusy(false);
+          return;
+        }
         try {
           const r = await fetch("/api/inquiry", {
             method: "POST",
@@ -59,6 +68,7 @@ export default function ContactForm({
           setStatus("error");
           setMessage(err instanceof Error ? err.message : "Please try again.");
         } finally {
+          setRound((n) => n + 1);
           setBusy(false);
         }
       }}
@@ -131,6 +141,7 @@ export default function ContactForm({
           Read the <a href="/privacy">privacy notice</a>.
         </span>
       </label>
+      <Captcha key={round} />
       <button type="submit" className="form-submit" disabled={busy}>
         <span>{busy ? "Sending..." : submitLabel}</span>
         <span aria-hidden><ArrowIcon /></span>

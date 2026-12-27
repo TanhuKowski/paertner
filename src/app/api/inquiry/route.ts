@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createHash } from "node:crypto";
 import { cms } from "@/lib/cms";
+import { CAPTCHA_ERROR, checkCaptcha } from "@/lib/captcha";
 const MAX_BYTES = 14000;
 const schema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -11,6 +12,7 @@ const schema = z.object({
   message: z.string().trim().min(20).max(5000),
   consent: z.literal("yes"),
   website: z.string().max(0).default(""),
+  captcha: z.string().max(600).default(""),
 });
 export async function POST(req: Request) {
   const json = req.headers.get("accept")?.includes("application/json");
@@ -61,6 +63,7 @@ export async function POST(req: Request) {
       return fail(
         "Please enter a valid name and email, at least 20 characters about your project, and accept the privacy notice.",
       );
+    if (!checkCaptcha(parsed.data.captcha)) return fail(CAPTCHA_ERROR);
     const p = await cms();
     const fingerprint = createHash("sha256")
       .update(
@@ -85,7 +88,7 @@ export async function POST(req: Request) {
         "We already have your recent requests. Please wait a little before sending another.",
         429,
       );
-    const { consent, website, ...data } = parsed.data;
+    const { consent, website, captcha, ...data } = parsed.data;
     await p.create({
       collection: "inquiries",
       data: { ...data, fingerprint, status: "new" },

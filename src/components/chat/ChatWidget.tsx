@@ -1,6 +1,7 @@
 "use client";
 import { ArrowLeft, ChatCircleDots, PaperPlaneRight, X } from "@phosphor-icons/react";
 import { usePathname } from "next/navigation";
+import Captcha from "@/components/Captcha";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; notice?: boolean };
@@ -124,6 +125,7 @@ export default function ChatWidget({ email }: { email: string; services: string[
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [sending, setSending] = useState(false);
+  const [round, setRound] = useState(0);
   const [formNote, setFormNote] = useState<{ kind: "sent" | "error"; text: string } | null>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -239,16 +241,22 @@ export default function ChatWidget({ email }: { email: string; services: string[
   async function sendDetails(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending) return;
+    const details = new FormData(e.currentTarget);
+    if (!details.get("captcha")) {
+      setFormNote({ kind: "error", text: "Please tick \"I am not a robot\" and wait for the check to finish." });
+      return;
+    }
     setSending(true);
     setFormNote(null);
     try {
-      const res = await fetch("/api/inquiry", { method: "POST", body: new FormData(e.currentTarget), headers: { Accept: "application/json" } });
+      const res = await fetch("/api/inquiry", { method: "POST", body: details, headers: { Accept: "application/json" } });
       const body = (await res.json().catch(() => null)) as { error?: string } | null;
       if (res.status !== 201) throw new Error(body?.error || "We could not send your details. Please try again shortly.");
       setFormNote({ kind: "sent", text: THANKS });
     } catch (err) {
       setFormNote({ kind: "error", text: err instanceof Error && !(err instanceof TypeError) ? err.message : "We could not send your details. Please check your connection and try again." });
     } finally {
+      setRound((n) => n + 1);
       setSending(false);
     }
   }
@@ -419,6 +427,7 @@ export default function ChatWidget({ email }: { email: string; services: string[
                       I agree that Paertner may use these details to reply to me, as described in the <a href="/privacy">privacy notice</a>.
                     </span>
                   </label>
+                  <Captcha key={round} className="chat-consent" />
                   {formNote?.kind === "error" && (
                     <p className="chat-form-error" role="alert">
                       {formNote.text}
