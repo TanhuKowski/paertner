@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { CAPTCHA_ERROR, checkCaptcha } from "@/lib/captcha";
 import { DashboardQuoteError, sendQuote } from "@/lib/dashboard-quote";
 
 const MAX_BYTES = 40_000;
@@ -21,6 +22,7 @@ const schema = z.object({
   starts_at: z.iso.datetime({ offset: true }),
   consent: z.literal(true),
   company_site: z.string().max(0).optional(),
+  captcha: z.string().max(600).optional(),
 });
 
 /** Requests per address in the last hour (a second guard next to Cloudflare's rate limit). */
@@ -51,9 +53,11 @@ export async function POST(req: Request) {
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Please check the form: your business name, your name, a valid email, a meeting time, and the privacy notice." }, { status: 400 });
-  const { company_site, ...data } = parsed.data;
+  const { company_site, captcha, ...data } = parsed.data;
   if (company_site) return NextResponse.json({ number: "PQ-0", startsAt: data.starts_at }, { status: 201 });
   if (!data.packages.length && !data.custom_plan) return NextResponse.json({ error: "Choose a package or Custom plan." }, { status: 400 });
+
+  if (!checkCaptcha(captcha)) return NextResponse.json({ error: CAPTCHA_ERROR }, { status: 400 });
 
   try {
     const result = await sendQuote({ ...data, source_page: req.headers.get("referer")?.slice(0, 500) || "https://paertner.com/quote" });

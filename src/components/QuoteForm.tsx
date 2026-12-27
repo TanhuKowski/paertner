@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarCheck, ChatsCircle, Check, Code, Cpu, Lightning, MagnifyingGlass, Plus, Sparkle, Target, VideoCamera, Wrench, X } from "@phosphor-icons/react";
 import Select from "@/components/Select";
 import ArrowIcon from "@/components/ArrowIcon";
+import Captcha from "@/components/Captcha";
 import { clashesWith, COVERS, estimate, hourAddon, HOUR_ADDON, hoursOf, MAX_HOURS, estimateLines, formatUsd, ONE_PER_GROUP, questionsFor, quotePayload, togglePackage, type Choice, type Question, type QuoteCatalog, type QuotePackage } from "@/lib/quote";
 
 const STEPS = ["What you need", "About the project", "Pick a time", "Your details"] as const;
@@ -192,6 +193,8 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
   const [consent, setConsent] = useState(false);
   const [trap, setTrap] = useState("");
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState("");
+  const [round, setRound] = useState(0);
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ number: string; startsAt: string | null } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -250,7 +253,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
     return m;
   }, [slots]);
 
-  const canNext = [chosenPackages.length > 0 || custom, about.business_name.trim().length > 0, !!slot, contact.name.trim().length > 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email.trim()) && consent][step];
+  const canNext = [chosenPackages.length > 0 || custom, about.business_name.trim().length > 0, !!slot, contact.name.trim().length > 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email.trim()) && consent && !!captcha][step];
 
   const submit = async () => {
     if (busy || !slot) return;
@@ -276,6 +279,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
           starts_at: slot,
           consent: true,
           company_site: trap,
+          captcha,
         }),
       });
       const d = await r.json().catch(() => ({}));
@@ -292,6 +296,9 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please try again.");
     } finally {
+      // A robot check answer is accepted once: a new box after every send.
+      setCaptcha("");
+      setRound((n) => n + 1);
       setBusy(false);
     }
   };
@@ -566,6 +573,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                   I agree that Paertner may use these details to answer my request and arrange the call. Read the <a href="/privacy">privacy notice</a>.
                 </span>
               </label>
+              <Captcha key={round} onToken={setCaptcha} />
             </div>
           )}
 
@@ -585,7 +593,7 @@ export default function QuoteForm({ catalog, initialGroup }: { catalog: QuoteCat
                 Back
               </button>
             )}
-            {!canNext && <p className="qf-hint">{["Add at least one package to continue.", "Add your business name to continue.", "Pick a day and a time to continue.", "Add your name, email and agreement to send."][step]}</p>}
+            {!canNext && <p className="qf-hint">{["Add at least one package to continue.", "Add your business name to continue.", "Pick a day and a time to continue.", "Add your name and email, and tick both boxes."][step]}</p>}
             {step < 3 ? (
               <button type="button" className="form-submit" disabled={!canNext} onClick={() => go(step + 1)}>
                 <span>Continue</span>
