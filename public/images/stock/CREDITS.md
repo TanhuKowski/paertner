@@ -133,3 +133,4 @@ to WebP with sharp. No generated images are used on the site.
 | areas-hub.webp | https://images.unsplash.com/photo-1635712707475-6038e8bf5068 (Unsplash, downloaded 2026-12-24) |
 | post-negative-reviews.webp | https://images.unsplash.com/photo-1663090859310-97a1af639a29 (Unsplash, downloaded 2026-12-25) |
 | post-negative-keywords.webp | https://images.unsplash.com/photo-1460925895917-afdab827c52f (Unsplash, downloaded 2026-12-26) |
+| post-core-web-vitals.webp | https://images.unsplash.com/photo-1461749280684-dccba630e2f6 (Unsplash, downloaded 2026-12-27) |
