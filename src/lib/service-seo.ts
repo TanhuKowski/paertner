@@ -74,6 +74,18 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       { question: "How much does content production cost?", answer: QUOTE },
     ],
   },
+  "custom-software": {
+    heading: "Custom software development",
+    title: "Custom software and CRM development",
+    description: "Custom CRMs, client portals, booking tools, dashboards and automations built around your process by Paertner. A single project or task, with the price agreed first.",
+    faqs: [
+      { question: "What kind of software do you build?", answer: "CRM systems for leads and customers, client portals, booking and quoting tools, internal dashboards, operations tools, and automations that connect the tools you already use." },
+      { question: "Can it be a single project or a small task?", answer: "Yes. Custom software is ordered as one project or one task, such as a new tool, one feature, or one integration. No monthly plan is needed." },
+      { question: "Should we build a custom CRM or buy one?", answer: "A ready-made CRM is usually enough when your process is standard. A custom one makes sense when you keep working around the tool, pay for features you do not use, or need it to connect to your own systems. We tell you which case we think you are in before any build." },
+      { question: "Can it connect to the tools we already use?", answer: "Usually, yes. Where a tool offers a way to connect, such as your website forms, email, calendar or accounting software, we link it so information is entered once." },
+      { question: "How much does custom software cost?", answer: QUOTE },
+    ],
+  },
   "business-analysis": {
     heading: "Business analysis services",
     title: "Business analysis for software and process change",

@@ -2,6 +2,26 @@ import { privacyPolicy, websiteTerms } from "./legal.ts";
 
 export const serviceSeeds = [
   {
+    title: "Custom software",
+    slug: "custom-software",
+    short: "Software that fits how you work.",
+    intro:
+      "CRMs, client portals, booking and quoting tools, dashboards and automations built around your own process. One project or one task, scoped and priced before any work starts.",
+    category: "Creation",
+    art: "creation",
+    number: "08",
+    deliverables: [
+      "CRM systems for leads, customers and follow-up",
+      "Client portals, booking and quoting tools",
+      "Internal dashboards and operations tools",
+      "Automations and integrations between the tools you already use",
+    ],
+    approach:
+      "We start from the way your team works today. The first version covers the steps that matter most, your team tries it with real work, and we adjust it before adding more.",
+    outcome:
+      "A tool your team uses every day, with your data in one place and fewer steps done by hand.",
+  },
+  {
     title: "Business analysis",
     slug: "business-analysis",
     short: "Make the right problem clear.",

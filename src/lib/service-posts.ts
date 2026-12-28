@@ -6,6 +6,7 @@ export const SERVICE_POSTS: Record<string, string[]> = {
   "social-media": ["which-social-media-platforms-for-small-business", "build-a-sustainable-social-content-rhythm", "how-to-get-more-google-reviews", "how-to-optimize-google-business-profile"],
   "brand-content": ["a-recognizable-brand-voice-needs-practical-rules", "how-to-write-a-service-page", "build-a-sustainable-social-content-rhythm", "seo-starts-with-customer-questions"],
   "digital-marketing": ["how-much-does-digital-marketing-cost-for-a-small-business", "how-to-choose-a-digital-marketing-agency", "google-ads-vs-seo-for-small-business"],
+  "custom-software": ["how-to-track-where-leads-come-from", "bring-your-website-and-marketing-into-one-plan", "a-better-website-starts-with-a-clearer-brief"],
   "business-analysis": ["how-to-track-where-leads-come-from", "bring-your-website-and-marketing-into-one-plan", "how-to-choose-a-digital-marketing-agency", "how-much-does-digital-marketing-cost-for-a-small-business"],
 };
 

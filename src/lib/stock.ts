@@ -40,6 +40,7 @@ export const stock = {
     "rockville-md": p("area-rockville", (covers as Record<string, string>)["area-rockville"]),
   } as Record<string, Picture>,
   services: {
+    "custom-software": p("service-custom-software", "A developer working at a desk with two monitors"),
     "business-analysis": p("service-business-analysis", "A team mapping a process with sticky notes on a table"),
     "digital-marketing": p("service-digital-marketing", "Two marketers planning a strategy on a chalkboard"),
     "websites-web-apps": p("service-websites-web-apps", "A web designer building a website on two screens"),
@@ -97,7 +98,7 @@ export const localPicture = (slug: string) => stock.places[slug] ?? stock.areas[
  * A page without one falls back to the photo of its place.
  */
 const cover = (name: string): Picture | undefined => ((covers as Record<string, string>)[name] ? p(name, (covers as Record<string, string>)[name]) : undefined);
-const COVER_KEY: Record<string, string> = { "websites-web-apps": "web", seo: "seo", "social-media": "social", "paid-media": "ads", "brand-content": "brand", "business-analysis": "ba" };
+const COVER_KEY: Record<string, string> = { "websites-web-apps": "web", seo: "seo", "social-media": "social", "paid-media": "ads", "brand-content": "brand", "business-analysis": "ba", "custom-software": "cs" };
 export const pairPicture = (service: string, area: string) => cover("sa-" + COVER_KEY[service] + "-" + area) ?? localPicture(area);
 export const zipPicture = (zip: string, area: string) => cover("zip-" + zip) ?? localPicture(area);
 export const areasHubPicture = () => cover("areas-hub") ?? stock.areas.DC;
