@@ -1349,50 +1349,58 @@ main {
 /* The quote form: a monthly plan or single services, then the services as chips. */
 .quote-kind {
   display: grid;
+  gap: 8px;
+}
+.quote-kind > div {
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
 }
 .quote-kind button {
-  display: grid;
-  gap: 4px;
-  text-align: left;
-  padding: 14px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--canvas);
+  min-height: 42px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
   transition:
-    border-color 0.2s,
-    background 0.2s;
+    background 0.25s var(--ease),
+    color 0.2s;
 }
 .quote-kind button:hover {
-  border-color: var(--text);
-}
-.quote-kind strong {
-  font-size: 16px;
-}
-.quote-kind span {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
+  color: var(--text);
 }
 .quote-kind button.is-on {
   background: var(--lime);
-  border-color: var(--lime);
   color: var(--ink);
 }
-.quote-kind button.is-on span {
-  color: var(--ink);
+.quote-kind p {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 6px;
 }
-.contact-form--compact .quote-chips button {
-  min-height: 38px;
+/* Chosen services are outlined in the accent, so the one solid lime control is the choice above. */
+.quote-chips.quote-chips--pick button {
+  min-height: 40px;
   padding: 0 14px;
   font-size: 14px;
+  font-weight: 600;
+  gap: 7px;
+  color: var(--text-soft, var(--text));
 }
-.contact-form--compact .quote-kind button {
-  padding: 10px 12px;
+.quote-chips.quote-chips--pick button svg {
+  color: var(--muted);
+  flex: none;
 }
-.contact-form--compact .quote-kind strong {
-  font-size: 15px;
+.quote-chips.quote-chips--pick button.is-on {
+  background: var(--lime-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.quote-chips.quote-chips--pick button.is-on svg {
+  color: var(--accent);
 }
 .quote-simple {
   display: grid;
@@ -1430,11 +1438,6 @@ main {
 }
 @media (max-width: 860px) {
   .quote-simple {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 420px) {
-  .quote-kind {
     grid-template-columns: 1fr;
   }
 }

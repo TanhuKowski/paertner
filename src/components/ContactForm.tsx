@@ -2,8 +2,12 @@
 import ArrowIcon from "@/components/ArrowIcon";
 import { useEffect, useRef, useState } from "react";
 import Select from "@/components/Select";
-import ServiceIcon from "@/components/ServiceIcon";
+import ServiceIcon, { serviceSlug } from "@/components/ServiceIcon";
+import { Check } from "@phosphor-icons/react";
 import Captcha from "@/components/Captcha";
+/** Services ordered as a single project, never as part of a monthly plan. */
+const PROJECT_ONLY = ["websites-web-apps", "custom-software", "business-analysis"];
+
 export default function ContactForm({
   services,
   selected = "",
@@ -19,7 +23,7 @@ export default function ContactForm({
   /** The short version in the home hero: no company field, a shorter message box. */
   compact?: boolean;
   submitLabel?: string;
-  /** The quote form: a choice between a monthly plan and single services, service chips, and an optional note. No prices. */
+  /** The quote form: a choice between a monthly plan and a single project, the services that fit it, and an optional note. No prices. */
   quote?: boolean;
   /** Start on "A monthly plan". */
   plan?: boolean;
@@ -38,6 +42,13 @@ export default function ContactForm({
   const [busy, setBusy] = useState(false);
   const [kind, setKind] = useState<"plan" | "services">(plan ? "plan" : "services");
   const [picked, setPicked] = useState<string[]>(services.includes(selected) ? [selected] : []);
+  // A monthly plan covers ongoing marketing only; websites, software and analysis are single projects.
+  const inPlan = (s: string) => !PROJECT_ONLY.includes(serviceSlug(s));
+  const offered = kind === "plan" ? services.filter(inPlan) : services;
+  const choose = (value: "plan" | "services") => {
+    setKind(value);
+    if (value === "plan") setPicked((p) => p.filter(inPlan));
+  };
   // A robot check answer is accepted once: a new box after every send.
   const [round, setRound] = useState(0);
   return (
@@ -61,7 +72,7 @@ export default function ContactForm({
           const data = new FormData(form);
           if (quote) {
             // What was chosen travels in the two fields the inquiry already has: the service line and the message.
-            const asked = (kind === "plan" ? "Monthly plan" : "Services") + (picked.length ? ": " + picked.join(", ") : "");
+            const asked = (kind === "plan" ? "Monthly plan" : "Single project") + (picked.length ? ": " + picked.join(", ") : "");
             const note = String(data.get("message") ?? "").trim();
             data.set("service", asked.slice(0, 150));
             data.set("message", "Quote request. " + asked + "." + (note ? "\n\n" + note : ""));
@@ -92,26 +103,29 @@ export default function ContactForm({
     >
       {quote && (
         <>
-          <div className="quote-kind" role="radiogroup" aria-label="What are you looking for?">
-            {(
-              [
-                ["plan", "A monthly plan", "Ongoing work every month"],
-                ["services", "One or more services", "A single project or task"],
-              ] as const
-            ).map(([value, title, hint]) => (
-              <button key={value} type="button" role="radio" aria-checked={kind === value} className={kind === value ? "is-on" : ""} onClick={() => setKind(value)}>
-                <strong>{title}</strong>
-                <span>{hint}</span>
-              </button>
-            ))}
+          <div className="quote-kind">
+            <div role="radiogroup" aria-label="What are you looking for?">
+              {(
+                [
+                  ["plan", "Monthly plan"],
+                  ["services", "Single project"],
+                ] as const
+              ).map(([value, title]) => (
+                <button key={value} type="button" role="radio" aria-checked={kind === value} className={kind === value ? "is-on" : ""} onClick={() => choose(value)}>
+                  {title}
+                </button>
+              ))}
+            </div>
+            <p>{kind === "plan" ? "Ongoing marketing work, every month." : "One project or task, done once."}</p>
           </div>
-          <fieldset className="quote-chips">
-            <legend>{kind === "plan" ? "What should the plan cover?" : "Which services do you need?"}</legend>
+          <fieldset className="quote-chips quote-chips--pick">
+            <legend>{kind === "plan" ? "What should the plan cover?" : "What do you need done?"}</legend>
             <div>
-              {services.map((s) => {
+              {offered.map((s) => {
                 const on = picked.includes(s);
                 return (
                   <button key={s} type="button" aria-pressed={on} className={on ? "is-on" : ""} onClick={() => setPicked(on ? picked.filter((x) => x !== s) : [...picked, s])}>
+                    {on ? <Check size={15} weight="bold" aria-hidden /> : <ServiceIcon service={s} size={16} />}
                     {s}
                   </button>
                 );
