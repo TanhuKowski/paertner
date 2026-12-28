@@ -85,5 +85,15 @@
  "area-fairfax": "Lit office windows in a modern building at dusk",
  "area-falls-church": "A coffee shop counter with an espresso machine and shelves",
  "area-rockville": "A team working late in a glass-walled meeting room",
- "areas-hub": "The vaulted concourse of a Washington Metro station"
+ "areas-hub": "The vaulted concourse of a Washington Metro station",
+ "sa-cs-arlington-va": "A laptop showing a board of tasks in colored columns beside a keyboard",
+ "sa-cs-alexandria-va": "A hand sketching screen layouts on a tablet with a stylus",
+ "sa-cs-fairfax-va": "A dark screen showing button styles in a design tool",
+ "sa-cs-falls-church-va": "Hands arranging yellow sticky notes on a paper plan",
+ "sa-cs-mclean-tysons-va": "A team sitting at a table in a glass-walled meeting room",
+ "sa-cs-reston-va": "A person wearing headphones working at a wide monitor",
+ "sa-cs-washington-dc": "A tablet showing an app screen with photo cards",
+ "sa-cs-bethesda-md": "Yellow sticky notes with handwriting on a glass wall",
+ "sa-cs-silver-spring-md": "A phone showing the start screen of an assistant app",
+ "sa-cs-rockville-md": "A whiteboard with handwritten notes"
 }

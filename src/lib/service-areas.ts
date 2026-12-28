@@ -19,6 +19,7 @@ export const SERVICE_WORDS: Record<string, { name: string; heading: string; titl
   "social-media": { name: "social media management", heading: "Social media management", title: "Social media management" },
   "paid-media": { name: "paid advertising", heading: "Paid advertising management", title: "Google Ads and paid advertising" },
   "brand-content": { name: "branding and content", heading: "Branding and content production", title: "Branding and content production" },
+  "custom-software": { name: "custom software", heading: "Custom software development", title: "Custom software and CRM development" },
   "business-analysis": { name: "business analysis", heading: "Business analysis services", title: "Business analysis services" },
   "digital-marketing": { name: "digital marketing", heading: "Digital marketing services", title: "Digital marketing" },
 };
@@ -80,6 +81,18 @@ export const LOCAL_ANGLE: Record<string, Record<string, string>> = {
     "bethesda-md": "Readers in Bethesda notice vague claims. Content for a practice or a science company has to be accurate, specific and easy to read, with a brand that looks as careful as the work.",
     "silver-spring-md": "Silver Spring businesses often serve a particular community. Brand and content that speak to that community directly work better than a general message for everyone.",
     "rockville-md": "Biotechnology and technology firms on the I-270 corridor need content that is correct and still readable by a buyer who is not a specialist. Businesses on the Pike need a brand that is remembered after one drive past.",
+  },
+  "custom-software": {
+    "arlington-va": "Firms between Rosslyn and Ballston often track clients, proposals and deadlines across spreadsheets and inboxes. A CRM or an internal tool built around that work puts it in one place.",
+    "alexandria-va": "Shops and firms in Old Town and Carlyle tend to run bookings, orders and client records in separate tools. One system built for the way the business works removes the copying between them.",
+    "fairfax-va": "Service companies in Fairfax handle leads, quotes, scheduling and follow-up every day. A custom CRM keeps each job on one record from the first call to the invoice.",
+    "falls-church-va": "A small team in Falls Church does not need a large software package. A focused tool for one job, such as bookings, quotes or a customer list, is usually enough and can be built as a single task.",
+    "mclean-tysons-va": "Companies in Tysons often pay for enterprise software and still export to spreadsheets. A dashboard or an integration built on top of the systems they already have closes that gap.",
+    "reston-va": "Technology and contracting firms in Reston know what they want from a tool and rarely have spare developers for internal work. We build the internal tool while their own team stays on client projects.",
+    "washington-dc": "Associations and nonprofits in DC manage members, donors and events. A portal or CRM shaped around those records saves staff time that general software does not.",
+    "bethesda-md": "Practices and life science companies in Bethesda handle sensitive records and strict procedures. Custom software lets the tool follow the procedure, with access limited to the people who need it.",
+    "silver-spring-md": "Businesses in Silver Spring often grow with tools added one at a time. Automations and integrations connect them, so the same information is entered once.",
+    "rockville-md": "Companies along the I-270 corridor sell specialist services with long sales cycles. A CRM built around their own stages shows where each opportunity stands.",
   },
   "business-analysis": {
     "arlington-va": "Contractors and technology firms between Rosslyn and Ballston often start new products and systems under time pressure. Agreed requirements and a mapped process before development save rework later.",

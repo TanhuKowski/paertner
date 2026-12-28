@@ -595,5 +595,13 @@ export default buildConfig({
           await payload.update({ collection: "posts", id: post.id, data: { publishedAt: dates[i] + "T14:00:00.000Z" } });
       await payload.updateGlobal({ slug: "site", data: { contentVersion: 7 } });
     }
+    // 2026-12-28: custom software becomes a service of its own. Created once; later edits in the Dashboard stay.
+    if (!existing.contentVersion || existing.contentVersion < 8) {
+      const service = serviceSeeds.find((item) => item.slug === "custom-software")!;
+      const found = await payload.count({ collection: "services", where: { slug: { equals: service.slug } } });
+      if (!found.totalDocs)
+        await payload.create({ collection: "services", data: { ...service, deliverables: service.deliverables.map((label) => ({ label })) } as any });
+      await payload.updateGlobal({ slug: "site", data: { contentVersion: 8 } });
+    }
   },
 });

@@ -1,4 +1,13 @@
 export const serviceGuides: Record<string, { fit: string; example: string; steps: { title: string; body: string }[] }> = {
+  "custom-software": {
+    fit: "For businesses that have outgrown spreadsheets, or that pay for several tools that do not fit the way they work.",
+    example: "A CRM for a service company: leads from the website land in one list, each one has an owner and a next step, quotes and follow-ups are tracked, and the owner sees the week on one dashboard.",
+    steps: [
+      { title: "Map the work", body: "We go through the process with the people who do it, and agree what the first version must do and what can wait." },
+      { title: "Build the first version", body: "A working tool with your real data, shown to you as it grows, so changes are cheap while they are still small." },
+      { title: "Launch and adjust", body: "Your team starts using it, we fix what gets in the way, and further features are added as separate, priced tasks." },
+    ],
+  },
   "business-analysis": {
     fit: "For teams planning a new product, improving an internal process, or aligning stakeholders before investing in development.",
     example: "A customer onboarding review with current and future process maps, agreed business requirements, user stories, acceptance criteria, and a prioritized implementation backlog.",

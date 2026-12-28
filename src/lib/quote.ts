@@ -94,6 +94,7 @@ export const CUSTOM_QUESTIONS: Question[] = [{ key: "goal", label: "What do you 
 
 /** paertner.com's service pages and the group of the form they open. */
 export const SERVICE_GROUP: Record<string, string> = {
+  "custom-software": "custom-software",
   "business-analysis": "custom-software",
   "brand-content": "shoot-day",
   "paid-media": "paid-ads",

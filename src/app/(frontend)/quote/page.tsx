@@ -19,7 +19,7 @@ const NEXT = [
 export default async function Quote({ searchParams }: { searchParams: Promise<{ group?: string }> }) {
   const [site, services, { group }] = await Promise.all([getSite(), getServices(), searchParams]);
   // Links from service pages carry ?group=: it chooses the service, or the monthly plan.
-  const slug = Object.keys(SERVICE_GROUP).find((s) => SERVICE_GROUP[s] === group);
+  const slug = services.some((s) => s.slug === group) ? group : Object.keys(SERVICE_GROUP).find((s) => SERVICE_GROUP[s] === group);
   const plan = group === "monthly-plans";
   const selected = plan ? "" : (services.find((s) => s.slug === slug)?.title ?? "");
   const email = site.email || "hello@paertner.com";

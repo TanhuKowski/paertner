@@ -1,4 +1,4 @@
-import { ChartLineUp, ChatsCircle, Code, MagnifyingGlass, Megaphone, PenNib, Sparkle, Target} from "@phosphor-icons/react/dist/ssr";
+import { AppWindow, ChartLineUp, ChatsCircle, Code, MagnifyingGlass, Megaphone, PenNib, Sparkle, Target} from "@phosphor-icons/react/dist/ssr";
 
 /** One icon per service, found by its web address, so the same picture stands for a service everywhere. */
 const ICONS: Record<string, typeof Megaphone> = {
@@ -9,6 +9,7 @@ const ICONS: Record<string, typeof Megaphone> = {
   "paid-media": Target,
   "brand-content": PenNib,
   "business-analysis": ChartLineUp,
+  "custom-software": AppWindow,
 };
 
 /** Titles as the forms list them, for places that know a service only by its name. */
@@ -20,6 +21,7 @@ const BY_TITLE: Record<string, string> = {
   "paid media": "paid-media",
   "brand & content": "brand-content",
   "business analysis": "business-analysis",
+  "custom software": "custom-software",
 };
 
 export function serviceSlug(value: string) {
