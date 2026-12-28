@@ -26,7 +26,7 @@ export async function llmsText(full: boolean) {
     "",
     "## Key pages",
     "",
-    `- [Get a quote](${origin}/quote): packages, add-ons, an instant estimate and a free 30 minute call`,
+    `- [Get a quote](${origin}/quote): request a quote for a monthly plan or single services; reply by email within one business day`,
     `- [All services](${origin}/services): every service with what it includes`,
     `- [Contact](${origin}/book): send a message to the team`,
     `- [For startups](${origin}/startups): what a startup needs at each stage, from the message and website to growth`,
@@ -52,7 +52,7 @@ export async function llmsText(full: boolean) {
   if (quoteConfigured()) {
     try {
       const catalog = await getQuoteCatalog();
-      out.push("## Packages and prices", "", `Prices are in US dollars and come from the live quote form at ${origin}/quote. "From" prices are starting points; the final price is agreed in the free call.`, "");
+      out.push("## Packages and prices", "", `Prices are in US dollars. "From" prices are starting points; the final price is agreed with the team after a quote request at ${origin}/quote.`, "");
       for (const g of catalog.groups) {
         out.push(`### ${g.name}`, "");
         if (g.description) out.push(g.description, "");

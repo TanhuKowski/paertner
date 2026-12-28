@@ -16,7 +16,7 @@ export type LocalPage = {
   faqs: { question: string; answer: string }[];
 };
 
-const QUOTE = "It depends on the size of the site, the competition and how much content is needed. Choose a package on the quote page to see an estimate, then book a free 30 minute call. The plan and the price are agreed before any work starts.";
+const QUOTE = "It depends on the size of the site, the competition and how much content is needed. Tell us what you need on the quote page and we reply by email within one business day. The plan and the price are agreed before any work starts.";
 
 export const LOCAL_PAGES: LocalPage[] = [
   {

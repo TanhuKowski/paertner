@@ -44,7 +44,7 @@ export default async function Services() {
           </a>
         ))}
       </section>
-      <CtaBand title="One service or the whole plan" body="Pick a package, see the estimate and book a free 30 minute call." />
+      <CtaBand title="One service or the whole plan" body="Choose a monthly plan or single services and request a free quote." />
       <CtaSection site={site} />
       <JsonLd
         nodes={[

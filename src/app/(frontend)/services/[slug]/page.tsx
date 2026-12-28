@@ -74,7 +74,7 @@ export default async function Service({ params }: Props) {
       >
         <QuoteButton service={s.title}>Ask about {name}</QuoteButton>
         <Button href={quote} tone="outline">
-          See packages and prices
+          Open the quote form
         </Button>
       </SceneHero>
       <Marquee items={s.deliverables.map((d) => d.label)} />

@@ -10,6 +10,8 @@ export default function ContactForm({
   sent = false,
   compact = false,
   submitLabel = "Send request",
+  quote = false,
+  plan = false,
 }: {
   services: string[];
   selected?: string;
@@ -17,6 +19,10 @@ export default function ContactForm({
   /** The short version in the home hero: no company field, a shorter message box. */
   compact?: boolean;
   submitLabel?: string;
+  /** The quote form: a choice between a monthly plan and single services, service chips, and an optional note. No prices. */
+  quote?: boolean;
+  /** Start on "A monthly plan". */
+  plan?: boolean;
 }) {
   const statusRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState(sent ? "success" : "");
@@ -30,6 +36,8 @@ export default function ContactForm({
     if (message && !sent) statusRef.current?.scrollIntoView({ block: "nearest" });
   }, [message, sent]);
   const [busy, setBusy] = useState(false);
+  const [kind, setKind] = useState<"plan" | "services">(plan ? "plan" : "services");
+  const [picked, setPicked] = useState<string[]>(services.includes(selected) ? [selected] : []);
   // A robot check answer is accepted once: a new box after every send.
   const [round, setRound] = useState(0);
   return (
@@ -50,9 +58,17 @@ export default function ContactForm({
           return;
         }
         try {
+          const data = new FormData(form);
+          if (quote) {
+            // What was chosen travels in the two fields the inquiry already has: the service line and the message.
+            const asked = (kind === "plan" ? "Monthly plan" : "Services") + (picked.length ? ": " + picked.join(", ") : "");
+            const note = String(data.get("message") ?? "").trim();
+            data.set("service", asked.slice(0, 150));
+            data.set("message", "Quote request. " + asked + "." + (note ? "\n\n" + note : ""));
+          }
           const r = await fetch("/api/inquiry", {
             method: "POST",
-            body: new FormData(form),
+            body: data,
             headers: { Accept: "application/json" },
           });
           const result = await r.json();
@@ -64,6 +80,7 @@ export default function ContactForm({
           setStatus("success");
           setMessage("Thank you. Your request is with our team and we will reply by email, usually within one business day.");
           form.reset();
+          setPicked([]);
         } catch (err) {
           setStatus("error");
           setMessage(err instanceof Error ? err.message : "Please try again.");
@@ -73,6 +90,36 @@ export default function ContactForm({
         }
       }}
     >
+      {quote && (
+        <>
+          <div className="quote-kind" role="radiogroup" aria-label="What are you looking for?">
+            {(
+              [
+                ["plan", "A monthly plan", "Ongoing work every month"],
+                ["services", "One or more services", "A single project or task"],
+              ] as const
+            ).map(([value, title, hint]) => (
+              <button key={value} type="button" role="radio" aria-checked={kind === value} className={kind === value ? "is-on" : ""} onClick={() => setKind(value)}>
+                <strong>{title}</strong>
+                <span>{hint}</span>
+              </button>
+            ))}
+          </div>
+          <fieldset className="quote-chips">
+            <legend>{kind === "plan" ? "What should the plan cover?" : "Which services do you need?"}</legend>
+            <div>
+              {services.map((s) => {
+                const on = picked.includes(s);
+                return (
+                  <button key={s} type="button" aria-pressed={on} className={on ? "is-on" : ""} onClick={() => setPicked(on ? picked.filter((x) => x !== s) : [...picked, s])}>
+                    {s}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        </>
+      )}
       <div className="form-row">
         <label>
           Your name *
@@ -107,7 +154,7 @@ export default function ContactForm({
           />
         </label>
       )}
-      <label>
+      {!quote && <label>
         What do you need?
         <Select
           name="service"
@@ -116,16 +163,16 @@ export default function ContactForm({
           placeholder="Not sure yet"
           options={[{ value: "", label: "Not sure yet" }, ...services.map((s) => ({ value: s, label: s, icon: <ServiceIcon service={s} size={20} /> }))]}
         />
-      </label>
+      </label>}
       <label>
-        About your project *
+        {quote ? "Anything else we should know?" : "About your project *"}
         <textarea
           name="message"
-          required
-          minLength={20}
-          maxLength={5000}
-          rows={compact ? 3 : 5}
-          placeholder="What you want to achieve, and where you are today."
+          required={!quote}
+          minLength={quote ? undefined : 20}
+          maxLength={4800}
+          rows={quote ? 2 : compact ? 3 : 5}
+          placeholder={quote ? "Optional: your goals, your website, your timing." : "What you want to achieve, and where you are today."}
         />
       </label>
       <div className="honeypot" aria-hidden>

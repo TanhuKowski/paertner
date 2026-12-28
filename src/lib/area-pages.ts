@@ -31,7 +31,7 @@ export const STATES: { key: AreaPage["state"]; name: string }[] = [
   { key: "MD", name: "Maryland" },
 ];
 
-const COST = "It depends on which services you need and how much work each month involves. Choose a package on the quote page to see an estimate, then book a free 30 minute call. The plan and the price are agreed before any work starts.";
+const COST = "It depends on which services you need and how much work each month involves. Tell us what you need on the quote page and we reply by email within one business day. The plan and the price are agreed before any work starts.";
 const REMOTE = "We work remotely and meet by video call, so the work is the same wherever your office is.";
 
 export const AREA_PAGES: AreaPage[] = [

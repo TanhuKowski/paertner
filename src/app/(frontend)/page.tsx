@@ -52,10 +52,7 @@ export default async function Home() {
           <div className="hero-card card" id="request" data-quote-cta>
             <h2>Request a free quote</h2>
             <p>Tell us what you need. Our team replies by email.</p>
-            <ContactForm services={services.map((s) => s.title)} compact submitLabel="Request a quote" />
-            <a className="hero-card-alt" href="/quote">
-              Or choose a package and book a call <ArrowIcon />
-            </a>
+            <ContactForm services={services.map((s) => s.title)} compact quote submitLabel="Request a quote" />
           </div>
         </div>
       </section>
@@ -105,7 +102,7 @@ export default async function Home() {
           <a className="service-card service-card--all card" href="/quote">
             <span className="service-card-body">
               <h3>Not sure what you need?</h3>
-              <span>See the packages, get an estimate and pick a time to talk.</span>
+              <span>Tell us about your business and we will suggest where to start.</span>
               <span className="btn btn--main btn--md">
                 Get a quote <ArrowIcon />
               </span>
