@@ -63,7 +63,7 @@ export default async function AreaMarketing({ params }: Props) {
       >
         <QuoteButton service={marketing} />
         <Button href={quote} tone="outline">
-          See packages and prices
+          Open the quote form
         </Button>
       </SceneHero>
       <Marquee items={page.neighborhoods} />

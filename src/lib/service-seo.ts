@@ -5,7 +5,7 @@
  */
 export type ServiceSeo = { heading: string; title: string; description: string; faqs: { question: string; answer: string }[] };
 
-const QUOTE = "Packages and prices are on the quote page. Choose what you need, see the estimate, and pick a time for a free 30 minute call. The plan and the price are agreed with you before any work starts.";
+const QUOTE = "It depends on what you need and how much work is involved. Tell us on the quote page and we reply by email within one business day. The plan and the price are agreed with you before any work starts.";
 
 export const serviceSeo: Record<string, ServiceSeo> = {
   "digital-marketing": {

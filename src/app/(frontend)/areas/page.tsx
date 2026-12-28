@@ -15,7 +15,7 @@ const FAQS = [
   { question: "Where is Paertner based?", answer: "Paertner LLC is based in Arlington, Virginia. We work with businesses across the Washington, DC area and the rest of the United States." },
   { question: "My town is not on this list. Can you still help?", answer: "Yes. These pages cover the places we write about in detail. We work with businesses anywhere in the United States, remotely and by video call." },
   { question: "Do you work with startups and larger companies, or only local businesses?", answer: "All three. Startups usually need a brand, a website and first channels. Larger companies use us for a defined part of the work alongside their own team. Local businesses usually start with search, reviews and social media." },
-  { question: "How do we start?", answer: "Choose a package on the quote page to see an estimate, then book a free 30 minute call. The plan and the price are agreed before any work starts." },
+  { question: "How do we start?", answer: "Tell us what you need on the quote page and we reply by email within one business day. The plan and the price are agreed before any work starts." },
 ];
 
 export const generateMetadata = () => meta(TITLE, DESCRIPTION, "/areas");

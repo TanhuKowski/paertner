@@ -47,7 +47,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ s
               </p>
             </li>
           </ol>
-          <LinkArrow href={scheduler || "/quote"}>{scheduler ? "Choose a time for a call" : "Prefer a price first? See packages and get a quote"}</LinkArrow>
+          <LinkArrow href={scheduler || "/quote"}>{scheduler ? "Choose a time for a call" : "Know what you need? Request a quote"}</LinkArrow>
           <FaqList faqs={site.faqs} title="Before we begin" stack />
         </div>
         <div id="contact-form" className="card contact-panel">

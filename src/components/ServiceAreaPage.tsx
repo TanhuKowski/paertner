@@ -80,7 +80,7 @@ export default async function ServiceAreaPage({ service, area: areaSlug }: { ser
       >
         <QuoteButton service={s.title} />
         <Button href={quote} tone="outline">
-          See packages and prices
+          Open the quote form
         </Button>
       </SceneHero>
       <Marquee items={area.neighborhoods} />

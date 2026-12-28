@@ -1346,6 +1346,98 @@ main {
   margin: 2px 0 0;
   accent-color: var(--lime);
 }
+/* The quote form: a monthly plan or single services, then the services as chips. */
+.quote-kind {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.quote-kind button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.quote-kind button:hover {
+  border-color: var(--text);
+}
+.quote-kind strong {
+  font-size: 16px;
+}
+.quote-kind span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.quote-kind button.is-on {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+.quote-kind button.is-on span {
+  color: var(--ink);
+}
+.contact-form--compact .quote-chips button {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.contact-form--compact .quote-kind button {
+  padding: 10px 12px;
+}
+.contact-form--compact .quote-kind strong {
+  font-size: 15px;
+}
+.quote-simple {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+}
+.quote-simple-form,
+.quote-simple-next {
+  padding: clamp(20px, 3vw, 36px);
+}
+.quote-simple-next h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.quote-simple-next ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.quote-simple-next li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: var(--muted);
+}
+.quote-simple-next svg {
+  margin-top: 4px;
+  color: var(--accent);
+}
+.quote-simple-next strong {
+  color: var(--text);
+}
+@media (max-width: 860px) {
+  .quote-simple {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .quote-kind {
+    grid-template-columns: 1fr;
+  }
+}
 /* The robot check: the same row as the consent box, with its state beside the words. */
 .captcha > span {
   display: flex;

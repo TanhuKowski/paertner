@@ -52,11 +52,8 @@ export default function QuoteDrawer({ services }: { services: string[] }) {
               <X size={22} />
             </button>
           </div>
-          <p>Tell us what you need in a few lines. We reply by email, usually within one business day.</p>
-          <ContactForm key={selected} services={services} selected={selected} compact submitLabel="Request a quote" />
-          <a className="hero-card-alt" href="/quote">
-            Or choose a package and see an estimate <ArrowIcon />
-          </a>
+          <p>Choose what you need. We reply by email, usually within one business day.</p>
+          <ContactForm key={selected} services={services} selected={selected} compact quote submitLabel="Request a quote" />
         </div>
       </dialog>
     </>

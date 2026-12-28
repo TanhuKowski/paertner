@@ -59,7 +59,7 @@ export default async function LocalSeo({ params }: Props) {
       >
         <QuoteButton service={seo?.title}>Ask about SEO</QuoteButton>
         <Button href={quote} tone="outline">
-          See packages and prices
+          Open the quote form
         </Button>
       </SceneHero>
       <Marquee items={page.neighborhoods} />

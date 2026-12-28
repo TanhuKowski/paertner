@@ -35,7 +35,7 @@ const FAQS = [
   { question: "Do you take equity instead of payment?", answer: "No. We work for agreed fees. You can start with a single package and add more as revenue allows." },
   { question: "How fast can a startup website go live?", answer: "It depends on the size of the site and how ready the content is. We give a timeline with the quote, after a free 30 minute call about what you need." },
   { question: "Will we own the website, the code and the accounts?", answer: "Yes. The site, its content, the domain, analytics and advertising accounts are set up in your name or handed over to you." },
-  { question: "How much does it cost?", answer: "Choose a package on the quote page to see an estimate, then book a free 30 minute call. The plan and the price are agreed before any work starts." },
+  { question: "How much does it cost?", answer: "Tell us what you need on the quote page and we reply by email within one business day. The plan and the price are agreed before any work starts." },
 ];
 
 export const generateMetadata = () => meta(TITLE, DESCRIPTION, "/startups");
@@ -81,7 +81,7 @@ export default async function Startups() {
       >
         <QuoteButton />
         <Button href="/quote" tone="outline">
-          See packages and prices
+          Open the quote form
         </Button>
       </SceneHero>
       <Marquee items={NEEDS} />
