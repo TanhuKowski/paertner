@@ -63,6 +63,7 @@ export const stock = {
   "how-to-respond-to-negative-reviews": p("post-negative-reviews", "The Google search page open on a screen"),
   "google-ads-negative-keywords": p("post-negative-keywords", "A laptop on a glass desk showing an analytics dashboard"),
   "core-web-vitals-for-small-business": p("post-core-web-vitals", "Lines of code on a dark screen"),
+  "when-does-a-small-business-need-a-crm": p("post-crm", "Paper notes pinned to a gray board"),
   "how-to-write-title-tags-and-meta-descriptions": p("post-title-tags", "People sketching page layouts on paper with sticky notes beside a laptop"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),
