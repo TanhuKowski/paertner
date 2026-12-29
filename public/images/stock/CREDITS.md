@@ -146,3 +146,4 @@ to WebP with sharp. No generated images are used on the site.
 | sa-cs-bethesda-md.webp | https://images.unsplash.com/photo-1530303263041-b5ca33678f04 (Unsplash, downloaded 2026-12-28) |
 | sa-cs-silver-spring-md.webp | https://images.unsplash.com/photo-1762330467475-a565d04e1808 (Unsplash, downloaded 2026-12-28) |
 | sa-cs-rockville-md.webp | https://images.unsplash.com/photo-1497409988347-cbfaac2f0b12 (Unsplash, downloaded 2026-12-28) |
+| post-crm.webp | https://images.unsplash.com/photo-1503551723145-6c040742065b (Unsplash, downloaded 2026-12-29) |
