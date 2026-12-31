@@ -148,3 +148,4 @@ to WebP with sharp. No generated images are used on the site.
 | sa-cs-rockville-md.webp | https://images.unsplash.com/photo-1497409988347-cbfaac2f0b12 (Unsplash, downloaded 2026-12-28) |
 | post-crm.webp | https://images.unsplash.com/photo-1503551723145-6c040742065b (Unsplash, downloaded 2026-12-29) |
 | post-marketing-audit.webp | https://images.unsplash.com/photo-1477013743164-ffc3a5e556da (Unsplash, downloaded 2026-12-30) |
+| post-short-video.webp | https://images.unsplash.com/photo-1497015289639-54688650d173 (Unsplash, downloaded 2026-12-31) |
