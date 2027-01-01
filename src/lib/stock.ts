@@ -66,6 +66,7 @@ export const stock = {
   "when-does-a-small-business-need-a-crm": p("post-crm", "Paper notes pinned to a gray board"),
   "small-business-marketing-audit": p("post-marketing-audit", "A phone showing Google search results for analytics"),
   "short-video-for-small-business": p("post-short-video", "A video camera filming an interview in a library"),
+  "90-day-marketing-plan-for-small-business": p("post-90-day-plan", "Two blank sticky notes, one orange and one yellow, on a white surface"),
   "how-to-write-title-tags-and-meta-descriptions": p("post-title-tags", "People sketching page layouts on paper with sticky notes beside a laptop"),
     "google-ads-vs-seo-for-small-business": p("post-ads-vs-seo", "A person searching on a smartphone at a cafe table"),
     "local-seo-checklist-for-small-businesses": p("post-local-seo", "A glowing neon open sign in a shop window"),

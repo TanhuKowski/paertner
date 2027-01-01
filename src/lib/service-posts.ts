@@ -5,7 +5,7 @@ export const SERVICE_POSTS: Record<string, string[]> = {
   "websites-web-apps": ["small-business-website-checklist", "how-to-write-a-service-page", "core-web-vitals-for-small-business", "a-better-website-starts-with-a-clearer-brief", "connect-campaigns-to-useful-landing-pages"],
   "social-media": ["which-social-media-platforms-for-small-business", "short-video-for-small-business", "build-a-sustainable-social-content-rhythm", "how-to-get-more-google-reviews", "how-to-optimize-google-business-profile"],
   "brand-content": ["a-recognizable-brand-voice-needs-practical-rules", "how-to-write-a-service-page", "short-video-for-small-business", "build-a-sustainable-social-content-rhythm", "seo-starts-with-customer-questions"],
-  "digital-marketing": ["small-business-marketing-audit", "how-much-does-digital-marketing-cost-for-a-small-business", "how-to-choose-a-digital-marketing-agency", "google-ads-vs-seo-for-small-business"],
+  "digital-marketing": ["small-business-marketing-audit", "90-day-marketing-plan-for-small-business", "how-much-does-digital-marketing-cost-for-a-small-business", "how-to-choose-a-digital-marketing-agency", "google-ads-vs-seo-for-small-business"],
   "custom-software": ["when-does-a-small-business-need-a-crm", "how-to-track-where-leads-come-from", "bring-your-website-and-marketing-into-one-plan", "a-better-website-starts-with-a-clearer-brief"],
   "business-analysis": ["how-to-track-where-leads-come-from", "when-does-a-small-business-need-a-crm", "bring-your-website-and-marketing-into-one-plan", "how-to-choose-a-digital-marketing-agency", "how-much-does-digital-marketing-cost-for-a-small-business"],
 };
